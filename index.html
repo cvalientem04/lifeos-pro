@@ -42,7 +42,7 @@
     }
   </script>
 
-  <link rel="stylesheet" href="css/app.css?v=20261112-2110">
+  <link rel="stylesheet" href="css/app.css?v=20261115-1258">
 </head>
 <body class="min-h-screen pb-24 lg:pb-10 flex flex-col lg:flex-row">
   <div id="headerScrollShade" class="header-scroll-shade" aria-hidden="true"></div>
@@ -580,15 +580,16 @@
     <!-- PESTAÑA 4: HOGAR (PAVOS, COMPRA Y GASTOS)                                 -->
     <!-- ========================================================================= -->
     <section id="view-hogar" class="hidden space-y-4">
-      <div class="studio-card rounded-2xl p-4 space-y-3">
-        <div class="flex items-center justify-between mb-2">
+      <div class="care-hub-card">
+        <div class="care-hub-heading">
+          <span class="care-hub-icon" aria-hidden="true">♡</span>
           <div>
-            <h3 class="text-base font-extrabold text-white" id="hogarCardTitleText">🧡 Cuidados</h3>
-            <p class="text-[11px] text-slate-400">Mascotas, plantas, medicación o cualquier cuidado diario</p>
+            <h3 id="hogarCardTitleText">Cuidados</h3>
+            <p>Mascotas, plantas, medicación o cualquier cuidado diario</p>
           </div>
-          <button onclick="openCareProfileModal()" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[10px] font-bold">+ Añadir</button>
+          <button onclick="openCareProfileModal()" class="care-add-button">＋ Añadir</button>
         </div>
-        <div id="careProfilesContainer" class="space-y-3"></div>
+        <div id="careProfilesContainer" class="care-profiles-grid"></div>
         <p id="careProfilesEmpty" class="hidden text-xs text-slate-500 italic">No tienes cuidados configurados. Añade una mascota, planta o tarea personalizada.</p>
       </div>
 
@@ -912,12 +913,12 @@
   </div>
 
   <!-- ================= LÓGICA JAVASCRIPT 5.5 ================= -->
-  <script src="js/core.js?v=20261108-2115"></script>
+  <script src="js/core.js?v=20261115-1255"></script>
   <script src="js/workouts.js?v=20261112-2106"></script>
   <script src="js/bike.js?v=20261111-1338"></script>
   <script src="js/activity.js?v=20261112-2106"></script>
   <script src="js/voice.js?v=20261111-1255"></script>
-  <script src="js/views.js?v=20261108-2115"></script>
+  <script src="js/views.js?v=20261115-1255"></script>
 </body>
 </html>
 

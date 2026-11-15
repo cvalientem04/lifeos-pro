@@ -899,6 +899,16 @@ const EXERCISE_CATALOG = [
       if (error) setAuthFeedback(`No se pudo eliminar el cuidado: ${error.message}`, 'error', true);
     }
 
+    async function deleteCareTaskFromSupabase(profile, task) {
+      if (!currentAuthSession?.user || !profile?.supabaseId || !task?.label) return;
+      const { error } = await lifeosSupabase
+        .from('care_tasks')
+        .delete()
+        .eq('profile_id', profile.supabaseId)
+        .eq('label', task.label);
+      if (error) setAuthFeedback(`No se pudo eliminar la tarea: ${error.message}`, 'error', true);
+    }
+
     async function syncBikeRouteToSupabase(route) {
       if (!currentAuthSession?.user || route.supabaseId) return false;
       let data;

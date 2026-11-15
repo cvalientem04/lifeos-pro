@@ -171,6 +171,16 @@
       renderHogarView();
     }
 
+    function deleteCareTask(profileId, taskId) {
+      const profile = (appState.careProfiles || []).find(item => item.id === profileId);
+      const task = profile?.tasks.find(item => item.id === taskId);
+      if (!profile || !task) return;
+      profile.tasks = (profile.tasks || []).filter(item => item.id !== taskId);
+      saveToStorage();
+      deleteCareTaskFromSupabase(profile, task);
+      renderHogarView();
+    }
+
     function renderCareProfiles() {
       ensureCareProfiles();
       const box = document.getElementById('careProfilesContainer');
@@ -178,20 +188,36 @@
       if (!box || !empty) return;
       empty.classList.toggle('hidden', appState.careProfiles.length > 0);
       box.innerHTML = appState.careProfiles.map(profile => `
-        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-3">
-          <div class="flex items-center justify-between mb-2">
-            <span class="text-sm font-extrabold text-white">${profile.emoji} ${profile.name}</span>
-            <div class="flex items-center gap-2">
-              <button onclick="openCareProfileModal('${profile.id}')" class="text-[10px] text-emerald-300 hover:text-emerald-200">+ Tarea</button>
-              <button onclick="deleteCareProfile('${profile.id}')" class="text-[10px] text-slate-500 hover:text-rose-300">Eliminar</button>
+        <div class="care-profile-card">
+          <div class="care-profile-heading">
+            <span class="care-profile-icon">${profile.name.toLowerCase().includes('gato') ? '🐱' : profile.name.toLowerCase().includes('pavo') ? '🐾' : profile.emoji}</span>
+            <div class="care-profile-name">
+              <h4>${profile.name}</h4>
+              <p>Cuidados de tus ${profile.name.toLowerCase()}</p>
+            </div>
+            <div class="care-profile-meta">
+              <span>▣ Próximo: <b>Hoy</b></span>
+              <span>${profile.tasks.length} tareas</span>
+            </div>
+            <div class="care-profile-actions">
+              <button onclick="openCareProfileModal('${profile.id}')" class="care-add-task-button">＋ Tarea</button>
+              <button onclick="deleteCareProfile('${profile.id}')" class="care-delete-profile" aria-label="Eliminar ${profile.name}">Eliminar</button>
             </div>
           </div>
-          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+          <div class="care-task-grid">
             ${profile.tasks.map(task => `
-              <button onclick="toggleCareTask('${profile.id}', '${task.id}')" class="p-2 rounded-xl border ${task.completed ? 'border-emerald-500 bg-emerald-500/15' : 'border-slate-800 bg-slate-950'} text-left transition">
-                <span class="text-xs font-bold ${task.completed ? 'text-emerald-300' : 'text-white'}">${task.completed ? '✓ ' : ''}${task.label}</span>
-                <span class="block text-[10px] text-slate-500">${task.completedAt ? new Date(task.completedAt).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' }) : 'Pendiente'}</span>
-              </button>
+              <div class="care-task-card ${task.completed ? 'is-completed' : ''}">
+                <button onclick="toggleCareTask('${profile.id}', '${task.id}')" class="care-task-toggle">
+                  <span class="care-task-icon">${task.label.toLowerCase().includes('agua')
+                    ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3S6 10 6 14a6 6 0 0 0 12 0c0-4-6-11-6-11Z"/></svg>'
+                    : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v7M4 3v4m4-4v4M4 7h4m-2 0v14M16 3v18m0-18c3 2 4 5 4 8h-4"/></svg>'}</span>
+                  <span class="care-task-copy">
+                    <b>${task.label}</b>
+                    <small>${task.completedAt ? new Date(task.completedAt).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' }) : '◷ Pendiente'}</small>
+                  </span>
+                </button>
+                <button onclick="deleteCareTask('${profile.id}', '${task.id}')" class="care-delete-task" aria-label="Eliminar ${task.label}">×</button>
+              </div>
             `).join('')}
           </div>
         </div>
@@ -257,7 +283,7 @@
       const currentObj = day.animalTasks[activeAnimalType] || {};
 
       const titleEl = document.getElementById('hogarCardTitleText');
-      if (titleEl) titleEl.textContent = '🧡 Cuidados';
+      if (titleEl) titleEl.textContent = 'Cuidados';
       const feedButton = document.getElementById('careFeedButton');
       if (feedButton) {
         feedButton.classList.toggle('hidden', activeAnimalType !== 'pavos');
