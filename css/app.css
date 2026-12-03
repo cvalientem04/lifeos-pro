@@ -66,6 +66,147 @@ body {
     .shop-expenses-action:active {
       transform: scale(0.97);
     }
+    .journal-title {
+      font-size: clamp(1.05rem, 3vw, 1.7rem);
+    }
+    .journal-editor-shell,
+    .journal-history-shell {
+      background:
+        radial-gradient(ellipse at 100% 100%, rgba(9, 120, 92, 0.27), transparent 44%),
+        linear-gradient(135deg, rgba(17, 27, 46, 0.98) 0%, rgba(15, 28, 51, 0.98) 62%, rgba(10, 23, 45, 0.99) 100%) !important;
+    }
+    .journal-subtitle {
+      margin-top: 0.3rem;
+      color: #b4c3d4;
+      font-size: clamp(0.72rem, 1.8vw, 0.95rem);
+    }
+    .journal-mic-button {
+      border: 1px solid rgba(45, 212, 191, 0.72) !important;
+      border-radius: 9999px !important;
+      background: rgba(15, 118, 110, 0.2) !important;
+      color: #6ee7c2 !important;
+      padding: 0.55rem 1rem !important;
+      font-size: 0.82rem !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+    .journal-metric-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      padding-top: 0.25rem;
+    }
+    .journal-metric-pills > span {
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 9999px !important;
+      background: linear-gradient(135deg, rgba(51, 65, 85, 0.72), rgba(30, 41, 59, 0.7)) !important;
+      padding: 0.3rem 0.65rem !important;
+      font-size: 0.72rem !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    #moodSelectorRow {
+      gap: 0.35rem;
+    }
+    #moodSelectorRow .journal-mood-button {
+      width: 2rem;
+      height: 2rem;
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 0.8rem !important;
+      background: rgba(51, 65, 85, 0.62) !important;
+      opacity: 1 !important;
+      font-size: 0.95rem !important;
+    }
+    #moodSelectorRow .journal-mood-button.is-selected {
+      border-color: rgba(52, 211, 153, 0.8);
+      background: linear-gradient(135deg, #34d399, #10b981) !important;
+      box-shadow: 0 5px 14px rgba(16, 185, 129, 0.3);
+    }
+    .journal-textarea {
+      min-height: 5.5rem;
+      border: 1px solid rgba(210, 228, 249, 0.42) !important;
+      border-radius: 1.3rem !important;
+      background: linear-gradient(135deg, rgba(51, 65, 85, 0.74), rgba(30, 41, 59, 0.82)) !important;
+      padding: 1rem !important;
+      color: #e2e8f0 !important;
+      font-size: 0.9rem !important;
+      line-height: 1.45;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.12),
+        0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+    .journal-actions {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.5rem;
+    }
+    .journal-actions button {
+      min-height: 2.7rem;
+      width: 100%;
+      border-radius: 1.4rem !important;
+      padding: 0.55rem 0.6rem !important;
+      font-size: 0.74rem !important;
+      font-weight: 850 !important;
+      line-height: 1.35;
+      white-space: nowrap;
+    }
+    .journal-save-button {
+      background: linear-gradient(135deg, #34d399 0%, #10b981 56%, #0d9f7a 100%) !important;
+      color: #052e22 !important;
+      box-shadow:
+        0 7px 18px rgba(5, 150, 105, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+    .journal-summary-button {
+      border: 1px solid rgba(210, 228, 249, 0.38) !important;
+      background: linear-gradient(135deg, rgba(51, 65, 85, 0.76), rgba(30, 41, 59, 0.8)) !important;
+      color: #8fe1f2 !important;
+      box-shadow:
+        0 8px 18px rgba(0, 0, 0, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+    .journal-archive-title {
+      color: #a9bad0;
+      font-size: 0.9rem;
+      letter-spacing: 0.015em;
+    }
+    .journal-history-date {
+      font-size: 0.9rem;
+    }
+    .journal-history-shell > div:first-child {
+      border-color: rgba(210, 228, 249, 0.16) !important;
+      padding-bottom: 0.75rem;
+    }
+    .journal-history-pills {
+      gap: 0.4rem;
+    }
+    .journal-history-pill {
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: 9999px !important;
+      background: rgba(30, 41, 59, 0.74) !important;
+      padding: 0.28rem 0.55rem !important;
+      font-size: 0.68rem !important;
+    }
+    .journal-history-note {
+      border: 1px solid rgba(210, 228, 249, 0.28) !important;
+      border-radius: 1.25rem !important;
+      background:
+        radial-gradient(ellipse at 100% 100%, rgba(20, 207, 151, 0.12), transparent 46%),
+        linear-gradient(135deg, rgba(51, 65, 85, 0.48), rgba(30, 41, 59, 0.66)) !important;
+      padding: 0.9rem !important;
+      color: #b4c3d4 !important;
+      font-size: 0.86rem !important;
+    }
+    @media (max-width: 420px) {
+      .journal-mic-button {
+        padding: 0.45rem 0.65rem !important;
+        font-size: 0.75rem !important;
+        white-space: nowrap;
+      }
+      #moodSelectorRow { gap: 0.2rem; }
+      #moodSelectorRow .journal-mood-button {
+        width: 1.75rem;
+        height: 1.75rem;
+      }
+    }
     .lifeos-header {
       background: linear-gradient(135deg, #121923 0%, #0e141e 100%);
     }

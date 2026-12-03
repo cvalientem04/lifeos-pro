@@ -470,7 +470,7 @@
 
       const moods = ['🤩', '😄', '🙂', '😐', '😴', '💪'];
       document.getElementById('moodSelectorRow').innerHTML = moods.map(m => `
-        <button onclick="getDayData('${currentDate}').mood='${m}';saveToStorage();" class="w-7 h-7 rounded-lg text-sm ${day.mood === m ? 'bg-emerald-500 text-slate-950' : 'bg-slate-900 opacity-50'}">${m}</button>
+        <button onclick="getDayData('${currentDate}').mood='${m}';saveToStorage();" class="journal-mood-button ${day.mood === m ? 'is-selected' : ''}">${m}</button>
       `).join('');
 
       document.getElementById('personalJournalTextarea').value = day.journal || '';
@@ -484,20 +484,20 @@
         const spent = (dObj.expenses || []).reduce((a, b) => a + Number(b.amount || 0), 0);
 
         return `
-          <div class="studio-card rounded-2xl p-4 space-y-2.5">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
-              <span class="text-xs font-extrabold text-white capitalize">📅 ${formatHumanDate(dStr)} (${dStr})</span>
+          <div class="studio-card shop-expenses-shell journal-history-shell rounded-2xl p-4 space-y-2.5">
+            <div class="journal-history-header flex items-center justify-between border-b border-slate-800 pb-2">
+              <span class="journal-history-date font-extrabold text-white capitalize">📅 ${formatHumanDate(dStr)} (${dStr})</span>
               <span class="text-base">${dObj.mood || '😄'}</span>
             </div>
-            <div class="flex flex-wrap gap-1.5 text-[11px]">
-              <span class="px-2 py-0.5 rounded bg-slate-900 text-emerald-400 font-semibold">🏋️ ${wDay ? wDay.title + ' (' + wDay.volumeKg + 'kg)' : 'Descanso'}</span>
-              <span class="px-2 py-0.5 rounded bg-slate-900 text-orange-300">👣 ${(dObj.steps || 0).toLocaleString()} pasos</span>
-              <span class="px-2 py-0.5 rounded bg-slate-900 text-cyan-300">🚴 ${(dObj.bikeKm || 0).toFixed(1)} km</span>
-              <span class="px-2 py-0.5 rounded bg-slate-900 text-violet-300">📚 ${dObj.studyMinutes || 0}m estudio</span>
-              <span class="px-2 py-0.5 rounded bg-slate-900 text-amber-300">🦃 Pavos ${tCount}/3</span>
-              <span class="px-2 py-0.5 rounded bg-slate-900 text-emerald-300">💶 ${spent.toFixed(2)}€</span>
+            <div class="journal-history-pills flex flex-wrap text-[11px]">
+              <span class="journal-history-pill px-2 py-0.5 rounded bg-slate-900 text-emerald-400 font-semibold">🏋️ ${wDay ? wDay.title + ' (' + wDay.volumeKg + 'kg)' : 'Descanso'}</span>
+              <span class="journal-history-pill px-2 py-0.5 rounded bg-slate-900 text-orange-300">👣 ${(dObj.steps || 0).toLocaleString()} pasos</span>
+              <span class="journal-history-pill px-2 py-0.5 rounded bg-slate-900 text-cyan-300">🚴 ${(dObj.bikeKm || 0).toFixed(1)} km</span>
+              <span class="journal-history-pill px-2 py-0.5 rounded bg-slate-900 text-violet-300">📚 ${dObj.studyMinutes || 0}m estudio</span>
+              <span class="journal-history-pill px-2 py-0.5 rounded bg-slate-900 text-amber-300">🦃 Pavos ${tCount}/3</span>
+              <span class="journal-history-pill px-2 py-0.5 rounded bg-slate-900 text-emerald-300">💶 ${spent.toFixed(2)}€</span>
             </div>
-            <p class="text-xs text-slate-200 leading-relaxed bg-slate-900/70 p-3 rounded-xl border border-slate-800/80">
+            <p class="journal-history-note leading-relaxed">
               ${dObj.journal ? dObj.journal : '<i class="text-slate-500">Sin nota escrita este día.</i>'}
             </p>
           </div>

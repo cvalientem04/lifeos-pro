@@ -42,7 +42,7 @@
     }
   </script>
 
-  <link rel="stylesheet" href="css/app.css?v=20261203-2034">
+  <link rel="stylesheet" href="css/app.css?v=20261203-2345">
 </head>
 <body class="min-h-screen pb-24 lg:pb-10 flex flex-col lg:flex-row">
   <div id="headerScrollShade" class="header-scroll-shade" aria-hidden="true"></div>
@@ -696,37 +696,37 @@
     <!-- PESTAÑA 6: DIARIO PRIVADO CON DICTADO POR VOZ + HISTORIAL UNIDO           -->
     <!-- ========================================================================= -->
     <section id="view-journal" class="hidden space-y-4">
-      <div class="studio-card rounded-2xl p-4 space-y-3">
+      <div class="studio-card shop-expenses-shell journal-editor-shell rounded-2xl p-4 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 class="text-base font-extrabold text-white">📓 Diario Personal (<span id="journalDateLabel">Hoy</span>)</h3>
-            <p class="text-[11px] text-slate-400">Escribe o pulsa el micrófono para dictar lo que has hecho hoy</p>
+            <h3 class="journal-title font-extrabold text-white">📓 Diario Personal (<span id="journalDateLabel">Hoy</span>)</h3>
+            <p class="journal-subtitle">Escribe o pulsa el micrófono para dictar lo que has hecho hoy</p>
           </div>
           <div class="flex items-center gap-2">
             <!-- NUEVO BOTÓN DE MICRÓFONO DIRECTO PARA DICTAR EL DIARIO -->
-            <button onclick="startJournalVoiceDictation()" id="btnJournalMic" class="px-3 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 text-xs font-extrabold flex items-center gap-1.5">
+            <button onclick="startJournalVoiceDictation()" id="btnJournalMic" class="journal-mic-button px-3 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 text-xs font-extrabold flex items-center gap-1.5">
               <span>🎙️</span> <span id="journalMicLabel">Dictar mi Día</span>
             </button>
             <div class="flex gap-1" id="moodSelectorRow"></div>
           </div>
         </div>
 
-        <div id="journalTodayAttachedBadges" class="flex flex-wrap gap-1.5 pt-1"></div>
+        <div id="journalTodayAttachedBadges" class="journal-metric-pills"></div>
 
-        <textarea id="personalJournalTextarea" rows="4" placeholder="Escribe o dicta con el micrófono cómo te has sentido hoy, qué has aprendido o tus reflexiones..." class="w-full studio-input rounded-xl p-3 text-xs"></textarea>
+        <textarea id="personalJournalTextarea" rows="4" placeholder="Escribe o dicta con el micrófono cómo te has sentido hoy, qué has aprendido o tus reflexiones..." class="journal-textarea w-full studio-input rounded-xl p-3 text-xs"></textarea>
 
-        <div class="flex gap-2">
-          <button onclick="saveJournalEntryToHistory()" class="flex-1 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs">
-            💾 Guardar Diario Unido a mis Datos del Día
+        <div class="journal-actions flex gap-2">
+          <button onclick="saveJournalEntryToHistory()" class="journal-save-button flex-1 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs">
+            💾 Guardar
           </button>
-          <button onclick="speakDaySummaryAloud()" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 font-bold text-xs" title="Que la aplicación me lea en voz alta el resumen de mi día">
+          <button onclick="speakDaySummaryAloud()" class="journal-summary-button px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 font-bold text-xs" title="Que la aplicación me lea en voz alta el resumen de mi día">
             🔊 Escuchar Resumen
           </button>
         </div>
       </div>
 
       <div class="space-y-2.5">
-        <h4 class="text-xs font-extrabold uppercase text-slate-400 px-1">📚 Archivo de Días (Diario + Lo que hiciste cada día)</h4>
+        <h4 class="journal-archive-title font-extrabold uppercase px-1">📚 Archivo de Días (Diario + Lo que hiciste cada día)</h4>
         <div id="journalCombinedHistoryList" class="space-y-3"></div>
       </div>
     </section>
@@ -979,7 +979,7 @@
   <script src="js/bike.js?v=20261111-1338"></script>
   <script src="js/activity.js?v=20261112-2106"></script>
   <script src="js/voice.js?v=20261111-1255"></script>
-  <script src="js/views.js?v=20261203-2034"></script>
+  <script src="js/views.js?v=20261203-2340"></script>
 </body>
 </html>
 
