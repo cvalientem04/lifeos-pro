@@ -238,7 +238,7 @@ Deno.serve(async (request) => {
       month: "short",
       timeZone: "UTC",
     }).format(new Date(`${task.task_date}T12:00:00Z`));
-    const notificationBody = `${actorName} ha completado «${task.label}» para ${profile.name}. Hecho el ${completedDate}: ${summaryText}.`
+    const notificationBody = `${actorName} ha marcado "${task.label}" como hecha. Completadas hoy (${completedDate}): ${summaryText}.`
       .slice(0, 240);
 
     const { data: subscriptions, error: subscriptionsError } = await admin
@@ -257,7 +257,7 @@ Deno.serve(async (request) => {
     webpush.setVapidDetails(vapidSubject, vapidPublicKey, vapidPrivateKey);
     const tag = `care-${task.id}-${Date.parse(task.completed_at || "") || Date.now()}`;
     const payload = JSON.stringify({
-      title: `Tarea completada · ${profile.name}`,
+      title: "✅ Tarea Completada",
       body: notificationBody,
       tag,
       url: "./index.html?tab=hogar",
