@@ -1266,14 +1266,19 @@ const EXERCISE_CATALOG = [
         return;
       }
       const resetOptions = window.location.protocol === 'http:' || window.location.protocol === 'https:'
-        ? { redirectTo: window.location.href.split('#')[0] }
+        ? { redirectTo: new URL('./', window.location.href).href }
         : undefined;
-      const { error } = await lifeosSupabase.auth.resetPasswordForEmail(email, resetOptions);
-      if (error) {
-        setAuthFeedback(`No se pudo enviar el enlace: ${error.message}`, 'error');
-        return;
+      try {
+        const { error } = await lifeosSupabase.auth.resetPasswordForEmail(email, resetOptions);
+        if (error) {
+          setAuthFeedback(`No se pudo enviar el enlace: ${error.message}`, 'error');
+          return;
+        }
+        setAuthFeedback('Te hemos enviado un enlace para restablecer la contraseña.');
+      } catch (error) {
+        const message = error instanceof Error ? error.message : 'Error de conexión.';
+        setAuthFeedback(`No se pudo enviar el enlace: ${message}`, 'error');
       }
-      setAuthFeedback('Te hemos enviado un enlace para restablecer la contraseña.');
     }
 
     async function signOutFromLifeOS() {
