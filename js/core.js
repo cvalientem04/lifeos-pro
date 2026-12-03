@@ -1657,6 +1657,7 @@ const EXERCISE_CATALOG = [
       const dockRect = dock.getBoundingClientRect();
       const buttonRect = activeButton.getBoundingClientRect();
       if (!buttonRect.width || !buttonRect.height) return;
-      bubble.style.width = `${buttonRect.width}px`;
-      bubble.style.setProperty('--dock-bubble-x', `${buttonRect.left - dockRect.left}px`);
+      const bubbleWidth = buttonRect.width * 1.1;
+      bubble.style.width = `${bubbleWidth}px`;
+      bubble.style.setProperty('--dock-bubble-x', `${buttonRect.left - dockRect.left - (bubbleWidth - buttonRect.width) / 2}px`);
     }

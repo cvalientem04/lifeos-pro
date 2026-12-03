@@ -604,20 +604,29 @@
         bubble.style.setProperty('--dock-bubble-x', `${offsetX}px`);
 
         const bubbleCenter = dragGeometry.dockRect.left + offsetX + (dragGeometry.bubbleWidth / 2);
+        let hoveredTab = null;
         dragGeometry.buttons.forEach(({ element, rect }) => {
           if (bubbleCenter >= rect.left && bubbleCenter <= rect.right) {
             const onclickAttr = element.getAttribute('onclick');
             const match = onclickAttr && onclickAttr.match(/switchTab\(['"]([^'"]+)['"]\)/);
             if (match && match[1]) {
-              targetTabMatch = match[1];
+              hoveredTab = match[1];
             }
           }
+        });
+        targetTabMatch = hoveredTab;
+        dockButtons.forEach(button => {
+          const onclickAttr = button.getAttribute('onclick');
+          const match = onclickAttr && onclickAttr.match(/switchTab\(['"]([^'"]+)['"]\)/);
+          button.classList.toggle('dock-preview-active', Boolean(hoveredTab && match && match[1] === hoveredTab));
         });
       }
 
       dock.addEventListener('touchstart', event => {
         isDragging = true;
+        targetTabMatch = null;
         dragGeometry = null;
+        dockButtons.forEach(button => button.classList.remove('dock-preview-active'));
         dock.classList.add('dock-dragging');
         const touch = event.touches[0];
         if (touch) updateBubblePosition(touch.clientX);
@@ -645,6 +654,7 @@
           dragFrame = 0;
         }
         dock.classList.remove('dock-dragging');
+        dockButtons.forEach(button => button.classList.remove('dock-preview-active'));
         if (targetTabMatch) {
           window.switchTab(targetTabMatch);
           targetTabMatch = null;
