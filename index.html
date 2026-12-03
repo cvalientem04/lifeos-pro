@@ -42,7 +42,7 @@
     }
   </script>
 
-  <link rel="stylesheet" href="css/app.css?v=20261115-1258">
+  <link rel="stylesheet" href="css/app.css?v=20261203-1945">
 </head>
 <body class="min-h-screen pb-24 lg:pb-10 flex flex-col lg:flex-row">
   <div id="headerScrollShade" class="header-scroll-shade" aria-hidden="true"></div>
@@ -589,6 +589,14 @@
           </div>
           <button onclick="openCareProfileModal()" class="care-add-button">＋ Añadir</button>
         </div>
+        <div class="care-push-panel">
+          <div class="care-push-copy">
+            <strong>🔔 Avisos familiares</strong>
+            <span>Recibe un aviso cuando otro miembro complete un cuidado.</span>
+          </div>
+          <button id="carePushToggle" type="button" class="care-push-button" onclick="toggleCarePushNotifications()" disabled>Preparando…</button>
+          <p id="carePushStatus" class="care-push-status" aria-live="polite">Comprobando compatibilidad del dispositivo…</p>
+        </div>
         <div id="careProfilesContainer" class="care-profiles-grid"></div>
         <p id="careProfilesEmpty" class="hidden text-xs text-slate-500 italic">No tienes cuidados configurados. Añade una mascota, planta o tarea personalizada.</p>
       </div>
@@ -913,12 +921,13 @@
   </div>
 
   <!-- ================= LÓGICA JAVASCRIPT 5.5 ================= -->
-  <script src="js/core.js?v=20261115-1255"></script>
+  <script src="js/push-config.js?v=20261203-1945"></script>
+  <script src="js/core.js?v=20261203-1945"></script>
   <script src="js/workouts.js?v=20261112-2106"></script>
   <script src="js/bike.js?v=20261111-1338"></script>
   <script src="js/activity.js?v=20261112-2106"></script>
   <script src="js/voice.js?v=20261111-1255"></script>
-  <script src="js/views.js?v=20261115-1255"></script>
+  <script src="js/views.js?v=20261203-1945"></script>
 </body>
 </html>
 

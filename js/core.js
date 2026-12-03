@@ -165,6 +165,152 @@ const EXERCISE_CATALOG = [
       ['expenses', 'Gastos']
     ];
 
+    function setCarePushStatus(message, tone = 'info') {
+      const status = document.getElementById('carePushStatus');
+      if (!status) return;
+      status.textContent = message;
+      status.dataset.tone = tone;
+    }
+
+    function decodeVapidPublicKey(value) {
+      const base64 = value.replace(/-/g, '+').replace(/_/g, '/');
+      const padded = base64 + '='.repeat((4 - base64.length % 4) % 4);
+      return Uint8Array.from(atob(padded), character => character.charCodeAt(0));
+    }
+
+    async function refreshCarePushControls() {
+      const button = document.getElementById('carePushToggle');
+      if (!button) return;
+      button.disabled = true;
+      button.dataset.subscribed = 'false';
+
+      if (!currentAuthSession?.user) {
+        button.textContent = 'Inicia sesión';
+        setCarePushStatus('Inicia sesión para activar avisos familiares.');
+        return;
+      }
+      if (!familyState.household) {
+        button.textContent = 'Configura tu hogar';
+        setCarePushStatus('Crea o únete a un hogar para recibir avisos de la familia.');
+        return;
+      }
+      if (
+        !window.isSecureContext
+        || window.location.protocol === 'file:'
+        || !('serviceWorker' in navigator)
+        || !('PushManager' in window)
+        || !('Notification' in window)
+      ) {
+        button.textContent = 'No disponible';
+        setCarePushStatus('Las notificaciones requieren una web publicada con HTTPS y un navegador compatible.', 'error');
+        return;
+      }
+      const isAppleMobile = /iPhone|iPad|iPod/i.test(navigator.userAgent)
+        || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      const isInstalled = navigator.standalone === true
+        || window.matchMedia('(display-mode: standalone)').matches;
+      if (isAppleMobile && !isInstalled) {
+        button.textContent = 'Añadir a inicio';
+        setCarePushStatus('En iPhone o iPad, añade primero LifeOS a la pantalla de inicio y ábrelo desde su icono.', 'error');
+        return;
+      }
+      if (!(window.LIFEOS_PUSH_VAPID_PUBLIC_KEY || '').trim()) {
+        button.textContent = 'Avisos no configurados';
+        setCarePushStatus('Falta configurar la clave pública de notificaciones para este sitio.', 'error');
+        return;
+      }
+      if (Notification.permission === 'denied') {
+        button.textContent = 'Permiso bloqueado';
+        setCarePushStatus('Activa las notificaciones de LifeOS desde los ajustes del navegador o del teléfono.', 'error');
+        return;
+      }
+
+      try {
+        const registration = await navigator.serviceWorker.register('./service-worker.js?v=20261203-1945', { scope: './' });
+        const subscription = await registration.pushManager.getSubscription();
+        button.dataset.subscribed = subscription ? 'true' : 'false';
+        button.textContent = subscription ? 'Desactivar avisos' : 'Activar avisos familiares';
+        button.disabled = false;
+        if (subscription) {
+          setCarePushStatus('Este dispositivo está preparado para recibir avisos cuando otro familiar complete una tarea.');
+        } else {
+          setCarePushStatus('Actívalos en cada móvil de la familia. No hace falta dejar LifeOS abierto.');
+        }
+      } catch (error) {
+        console.error('Could not prepare family push notifications.', error);
+        button.textContent = 'No disponible';
+        setCarePushStatus(`No se pudo preparar este dispositivo: ${error.message}`, 'error');
+      }
+    }
+
+    async function toggleCarePushNotifications() {
+      const button = document.getElementById('carePushToggle');
+      if (!button || button.disabled) return;
+
+      const isSubscribed = button.dataset.subscribed === 'true';
+      let permissionRequest = null;
+      if (!isSubscribed && Notification.permission === 'default') {
+        permissionRequest = Notification.requestPermission();
+      }
+
+      button.disabled = true;
+      try {
+        const registration = await navigator.serviceWorker.ready;
+        const existingSubscription = await registration.pushManager.getSubscription();
+        if (isSubscribed && existingSubscription) {
+          const { error } = await lifeosSupabase.functions.invoke('family-care-push', {
+            body: { action: 'unsubscribe', endpoint: existingSubscription.endpoint }
+          });
+          if (error) throw error;
+          await existingSubscription.unsubscribe();
+          setCarePushStatus('Avisos desactivados en este dispositivo.');
+        } else {
+          const permission = permissionRequest ? await permissionRequest : Notification.permission;
+          if (permission !== 'granted') {
+            setCarePushStatus('No se concedió permiso para mostrar notificaciones.', 'error');
+            await refreshCarePushControls();
+            return;
+          }
+
+          const publicKey = window.LIFEOS_PUSH_VAPID_PUBLIC_KEY.trim();
+          const subscription = existingSubscription || await registration.pushManager.subscribe({
+            userVisibleOnly: true,
+            applicationServerKey: decodeVapidPublicKey(publicKey)
+          });
+          const { error } = await lifeosSupabase.functions.invoke('family-care-push', {
+            body: { action: 'subscribe', subscription: subscription.toJSON() }
+          });
+          if (error) {
+            if (!existingSubscription) await subscription.unsubscribe();
+            throw error;
+          }
+          setCarePushStatus('Avisos familiares activados en este dispositivo.');
+        }
+      } catch (error) {
+        console.error('Could not update family push subscription.', error);
+        setCarePushStatus(`No se pudo cambiar la suscripción: ${error.message}`, 'error');
+      } finally {
+        await refreshCarePushControls();
+      }
+    }
+
+    async function notifyFamilyCareTaskCompleted(taskId, taskDate) {
+      try {
+        const { data, error } = await lifeosSupabase.functions.invoke('family-care-push', {
+          body: { action: 'task_completed', taskId, taskDate }
+        });
+        if (error) {
+          console.error('Could not send family care notification.', error);
+          setCarePushStatus(`La tarea se guardó, pero no se pudo enviar el aviso: ${error.message}`, 'error');
+          return;
+        }
+        setCarePushStatus(data?.message || `Aviso enviado a ${data?.sent || 0} dispositivo(s).`, data?.sent ? 'info' : 'error');
+      } catch (error) {
+        console.error('Could not send family care notification.', error);
+        setCarePushStatus(`La tarea se guardó, pero no se pudo enviar el aviso: ${error.message}`, 'error');
+      }
+    }
+
     function showFamilyFeedback(message, tone = 'info') {
       const box = document.getElementById('familyFeedback');
       if (!box) return;
@@ -282,6 +428,7 @@ const EXERCISE_CATALOG = [
         document.getElementById('familyDetailsPanel')?.classList.add('hidden');
         renderHomeFamilySummary();
         renderFamilyActivityFeed();
+        await refreshCarePushControls();
         return;
       }
       const [{ data: household, error: householdError }, { data: members, error: membersError }, { data: preferences, error: preferencesError }] = await Promise.all([
@@ -318,6 +465,7 @@ const EXERCISE_CATALOG = [
       renderFamilyOptions();
       renderHomeFamilySummary();
       await loadFamilyActivityFeed();
+      await refreshCarePushControls();
     }
 
     async function createFamilyHousehold() {
@@ -1291,10 +1439,14 @@ const EXERCISE_CATALOG = [
         await syncPendingBikeRoutesToSupabase();
         await loadMealsFromSupabase();
       }
+      if (new URLSearchParams(window.location.search).get('tab') === 'hogar') {
+        switchTab('hogar');
+      }
       if (window.location.hash.includes('type=recovery')) openPasswordRecoveryModal();
       lifeosSupabase.auth.onAuthStateChange((event, session) => {
         currentAuthSession = session;
         renderAuthState(session);
+        refreshCarePushControls();
         if (event === 'SIGNED_IN') {
           setTimeout(async () => {
             switchToUserStorage(session);

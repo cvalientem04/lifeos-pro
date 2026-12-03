@@ -1,0 +1,1 @@
+window.LIFEOS_PUSH_VAPID_PUBLIC_KEY = '';

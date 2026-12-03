@@ -1,0 +1,2 @@
+[functions.family-care-push]
+verify_jwt = true

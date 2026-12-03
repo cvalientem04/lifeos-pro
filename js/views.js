@@ -152,15 +152,27 @@
       renderHogarView();
     }
 
-    function toggleCareTask(profileId, taskId) {
+    async function toggleCareTask(profileId, taskId) {
       const profile = (appState.careProfiles || []).find(item => item.id === profileId);
       const task = profile?.tasks.find(item => item.id === taskId);
       if (!task) return;
+      const wasCompleted = !!task.completed;
       task.completed = !task.completed;
       task.completedAt = task.completed ? new Date().toISOString() : '';
       saveToStorage();
-      syncCareProfileToSupabase(profile);
       renderHogarView();
+      const synced = await syncCareProfileToSupabase(profile, currentDate);
+      if (
+        synced
+        && !wasCompleted
+        && task.completed
+        && currentAuthSession?.user
+        && familyState.household
+        && familyState.members.length > 1
+        && task.supabaseId
+      ) {
+        await notifyFamilyCareTaskCompleted(task.supabaseId, currentDate);
+      }
     }
 
     function deleteCareProfile(profileId) {
