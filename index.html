@@ -653,16 +653,16 @@
         <p id="careProfilesEmpty" class="hidden text-xs text-slate-500 italic">No tienes cuidados configurados. Añade una mascota, planta o tarea personalizada.</p>
       </div>
 
-      <div class="studio-card rounded-2xl p-4 space-y-3">
+      <div class="studio-card shop-expenses-shell rounded-2xl p-4 space-y-3">
         <h3 class="text-base font-extrabold text-white">🛒 Lista de la Compra</h3>
         <div class="flex gap-2">
           <input type="text" id="shopItemInput" onkeydown="if(event.key==='Enter') addShoppingItem()" placeholder="Añadir producto (ej. Leche, Huevos, Pienso)..." class="flex-1 studio-input rounded-xl px-3 py-2 text-xs">
-          <button onclick="addShoppingItem()" class="px-2.5 py-1.5 rounded-lg bg-emerald-500 text-slate-950 font-extrabold text-[10px]">+ Añadir</button>
+          <button onclick="addShoppingItem()" class="shop-expenses-action px-2.5 py-1.5 rounded-lg bg-emerald-500 text-slate-950 font-extrabold text-[10px]">+ Añadir</button>
         </div>
         <div id="shoppingListContainer" class="space-y-1.5"></div>
       </div>
 
-      <div class="studio-card rounded-2xl p-4 space-y-3">
+      <div class="studio-card shop-expenses-shell rounded-2xl p-4 space-y-3">
         <div class="flex items-center justify-between">
           <h3 class="text-base font-extrabold text-white">💶 Gastos del Día (€)</h3>
           <span id="todaySpentTotalLabel" class="text-sm font-extrabold font-mono text-emerald-400">0.00 €</span>
@@ -670,7 +670,7 @@
         <div class="expense-entry-row flex gap-2">
           <input type="number" step="0.01" id="expenseAmountInput" placeholder="€" class="w-24 studio-input rounded-xl px-3 py-2 text-xs font-mono">
           <input type="text" id="expenseDescInput" placeholder="Concepto (ej. Mercadona, Gasolina)..." class="flex-1 studio-input rounded-xl px-3 py-2 text-xs">
-          <button onclick="addExpense()" class="px-2.5 py-1.5 rounded-lg bg-emerald-500 text-slate-950 font-extrabold text-[10px]">+ Gasto</button>
+          <button onclick="addExpense()" class="shop-expenses-action px-2.5 py-1.5 rounded-lg bg-emerald-500 text-slate-950 font-extrabold text-[10px]">+ Gasto</button>
         </div>
         <div id="expensesListContainer" class="space-y-1.5"></div>
       </div>
