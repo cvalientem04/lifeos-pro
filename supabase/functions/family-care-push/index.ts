@@ -29,6 +29,16 @@ function requiredEnv(name: string) {
   return value;
 }
 
+function defaultKey(legacyName: string, keyCollectionName: string) {
+  const legacyKey = Deno.env.get(legacyName);
+  if (legacyKey) return legacyKey;
+  const keyCollection = Deno.env.get(keyCollectionName);
+  if (!keyCollection) throw new Error(`Missing Supabase environment variable: ${keyCollectionName}`);
+  const defaultKeyValue = JSON.parse(keyCollection).default;
+  if (!defaultKeyValue) throw new Error(`Missing default key in ${keyCollectionName}`);
+  return defaultKeyValue;
+}
+
 Deno.serve(async (request) => {
   if (request.method === "OPTIONS") {
     return new Response("ok", { headers: corsHeaders });
@@ -40,8 +50,8 @@ Deno.serve(async (request) => {
 
   try {
     const supabaseUrl = requiredEnv("SUPABASE_URL");
-    const anonKey = requiredEnv("SUPABASE_ANON_KEY");
-    const serviceRoleKey = requiredEnv("SUPABASE_SERVICE_ROLE_KEY");
+    const anonKey = defaultKey("SUPABASE_ANON_KEY", "SUPABASE_PUBLISHABLE_KEYS");
+    const serviceRoleKey = defaultKey("SUPABASE_SERVICE_ROLE_KEY", "SUPABASE_SECRET_KEYS");
     const authClient = createClient(supabaseUrl, anonKey, {
       global: { headers: { Authorization: authorization } },
       auth: { persistSession: false, autoRefreshToken: false },
