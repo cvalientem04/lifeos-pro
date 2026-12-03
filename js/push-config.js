@@ -1,1 +1,1 @@
-window.LIFEOS_PUSH_VAPID_PUBLIC_KEY = '';
+window.LIFEOS_PUSH_VAPID_PUBLIC_KEY = 'BD_BjsvH0bypW35by4Tr3hvl2-bGbtzUPgTl1MlSrN6XwzygvaTWye6TRs80ocL-8O-celff3y36VUvqeeaC6Ws';
