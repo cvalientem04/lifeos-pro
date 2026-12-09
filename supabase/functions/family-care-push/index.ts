@@ -260,7 +260,7 @@ Deno.serve(async (request) => {
       title: "✅ Tarea Completada",
       body: notificationBody,
       tag,
-      url: "./index.html?tab=hogar",
+      url: `./index.html?tab=hogar&careDate=${encodeURIComponent(task.task_date)}&careProfile=${encodeURIComponent(task.profile_id)}&careTask=${encodeURIComponent(task.id)}`,
     });
 
     const deliveries = await Promise.all(subscriptions.map(async (subscription) => {

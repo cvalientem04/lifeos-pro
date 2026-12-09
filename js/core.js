@@ -100,7 +100,16 @@ const EXERCISE_CATALOG = [
     const STORAGE_KEY = 'LIFEOS_PRO_V55_STUDIO';
     const USER_STORAGE_PREFIX = `${STORAGE_KEY}_USER_`;
     function getTodayISO() { return new Date().toISOString().split('T')[0]; }
-    let currentDate = getTodayISO();
+    function getCareNotificationDate() {
+      const date = new URLSearchParams(window.location.search).get('careDate');
+      if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return '';
+      const parsed = new Date(`${date}T12:00:00`);
+      const [year, month, day] = date.split('-').map(Number);
+      return parsed.getFullYear() === year && parsed.getMonth() + 1 === month && parsed.getDate() === day
+        ? date
+        : '';
+    }
+    let currentDate = getCareNotificationDate() || getTodayISO();
     let currentAppMode = 'ALL';
     let currentActiveTab = 'home';
     let currentAuthSession = null;
@@ -109,6 +118,8 @@ const EXERCISE_CATALOG = [
     let familyActivityFeed = [];
     let shoppingItemsRealtimeChannel = null;
     let shoppingItemsRealtimeUserId = null;
+    let familyCareRealtimeChannel = null;
+    let familyCareRealtimeUserId = null;
 
     let appState = {
       workoutCount: 0,
@@ -1042,7 +1053,7 @@ const EXERCISE_CATALOG = [
       return true;
     }
 
-    async function loadCareProfilesFromSupabase(dateStr = currentDate) {
+    async function loadCareProfilesFromSupabase(dateStr = currentDate, subscribeRealtime = true) {
       if (!currentAuthSession?.user) return;
       const userId = currentAuthSession.user.id;
       const { data: profiles, error: profilesError } = await lifeosSupabase
@@ -1112,6 +1123,87 @@ const EXERCISE_CATALOG = [
       });
       SafeStorage.set(getUserStorageKey(), JSON.stringify(appState));
       refreshCurrentActiveView();
+      if (subscribeRealtime) subscribeToFamilyCareRealtime();
+    }
+
+    function persistRealtimeCareChanges() {
+      SafeStorage.set(getUserStorageKey(), JSON.stringify(appState));
+      refreshCurrentActiveView();
+    }
+
+    function applyCareTaskRealtimeChange(payload) {
+      const row = payload.eventType === 'DELETE' ? payload.old : payload.new;
+      if (!row?.id) return;
+
+      if (payload.eventType === 'DELETE') {
+        let changed = false;
+        appState.careProfiles.forEach(profile => {
+          const taskCount = profile.tasks.length;
+          profile.tasks = profile.tasks.filter(task => task.supabaseId !== row.id);
+          if (profile.tasks.length !== taskCount) changed = true;
+        });
+        if (changed) persistRealtimeCareChanges();
+        return;
+      }
+
+      if (row.task_date !== currentDate) return;
+      const profile = appState.careProfiles.find(item => item.supabaseId === row.profile_id);
+      if (!profile) {
+        loadCareProfilesFromSupabase();
+        return;
+      }
+      let task = profile.tasks.find(item => item.supabaseId === row.id || item.label === row.label);
+      if (!task) {
+        task = { id: `task-${row.id}`, label: row.label };
+        profile.tasks.push(task);
+      }
+      task.supabaseId = row.id;
+      task.ownerId = row.user_id;
+      task.householdId = row.household_id;
+      task.completed = !!row.completed;
+      task.completedAt = row.completed_at || '';
+      persistRealtimeCareChanges();
+    }
+
+    function stopFamilyCareRealtime() {
+      if (!familyCareRealtimeChannel) return;
+      lifeosSupabase.removeChannel(familyCareRealtimeChannel);
+      familyCareRealtimeChannel = null;
+      familyCareRealtimeUserId = null;
+    }
+
+    function subscribeToFamilyCareRealtime() {
+      const userId = currentAuthSession?.user?.id;
+      if (!userId) {
+        stopFamilyCareRealtime();
+        return;
+      }
+      if (familyCareRealtimeChannel && familyCareRealtimeUserId === userId) return;
+      stopFamilyCareRealtime();
+      familyCareRealtimeUserId = userId;
+      familyCareRealtimeChannel = lifeosSupabase
+        .channel(`family-care-${userId}`)
+        .on('postgres_changes', {
+          event: '*',
+          schema: 'public',
+          table: 'care_tasks'
+        }, payload => {
+          if (currentAuthSession?.user?.id === userId) applyCareTaskRealtimeChange(payload);
+        })
+        .on('postgres_changes', {
+          event: '*',
+          schema: 'public',
+          table: 'care_profiles'
+        }, () => {
+          if (currentAuthSession?.user?.id === userId) loadCareProfilesFromSupabase(currentDate, false);
+        })
+        .subscribe(status => {
+          if (currentAuthSession?.user?.id !== userId) return;
+          if (status === 'SUBSCRIBED') loadCareProfilesFromSupabase(currentDate, false);
+          if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
+            setAuthFeedback('No se pudieron mantener los cuidados familiares en tiempo real.', 'error', true);
+          }
+        });
     }
 
     async function syncPendingCareProfilesToSupabase() {
@@ -1535,7 +1627,10 @@ const EXERCISE_CATALOG = [
         currentAuthSession = session;
         renderAuthState(session);
         refreshCarePushControls();
-        if (!session?.user) stopShoppingItemsRealtime();
+        if (!session?.user) {
+          stopShoppingItemsRealtime();
+          stopFamilyCareRealtime();
+        }
         if (event === 'SIGNED_IN') {
           setTimeout(async () => {
             switchToUserStorage(session);

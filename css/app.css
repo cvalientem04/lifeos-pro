@@ -1195,6 +1195,11 @@ body {
       border-color: rgba(0, 231, 173, 0.6);
       background: linear-gradient(145deg, rgba(9, 70, 65, 0.75), rgba(9, 31, 43, 0.96));
     }
+    .care-task-card.is-notification-target {
+      outline: 2px solid rgba(251, 191, 36, 0.9);
+      outline-offset: 3px;
+      box-shadow: 0 0 18px rgba(251, 191, 36, 0.35);
+    }
     .care-task-toggle {
       display: flex;
       align-items: center;

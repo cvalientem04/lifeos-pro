@@ -218,7 +218,7 @@
           </div>
           <div class="care-task-grid">
             ${profile.tasks.map(task => `
-              <div class="care-task-card ${task.completed ? 'is-completed' : ''}">
+              <div class="care-task-card ${task.completed ? 'is-completed' : ''}" data-care-task-id="${task.supabaseId || ''}">
                 <button onclick="toggleCareTask('${profile.id}', '${task.id}')" class="care-task-toggle">
                   <span class="care-task-icon">${task.label.toLowerCase().includes('agua')
                     ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3S6 10 6 14a6 6 0 0 0 12 0c0-4-6-11-6-11Z"/></svg>'
@@ -234,6 +234,27 @@
           </div>
         </div>
       `).join('');
+      focusCareTaskFromNotification();
+    }
+
+    function focusCareTaskFromNotification() {
+      const params = new URLSearchParams(window.location.search);
+      const taskId = params.get('careTask');
+      if (!taskId) return;
+      const target = [...document.querySelectorAll('.care-task-card[data-care-task-id]')]
+        .find(card => card.dataset.careTaskId === taskId);
+      if (!target) return;
+
+      target.classList.add('is-notification-target');
+      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      window.setTimeout(() => target.classList.remove('is-notification-target'), 5000);
+      ['careTask', 'careProfile', 'careDate'].forEach(key => params.delete(key));
+      const query = params.toString();
+      window.history.replaceState(
+        window.history.state,
+        '',
+        `${window.location.pathname}${query ? `?${query}` : ''}${window.location.hash}`
+      );
     }
 
     function ensureAnimalTasks(day) {
