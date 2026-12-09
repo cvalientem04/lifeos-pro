@@ -107,6 +107,8 @@ const EXERCISE_CATALOG = [
     let dailyLogSaveTimer = null;
     let familyState = { household: null, members: [], preferences: null };
     let familyActivityFeed = [];
+    let shoppingItemsRealtimeChannel = null;
+    let shoppingItemsRealtimeUserId = null;
 
     let appState = {
       workoutCount: 0,
@@ -828,8 +830,89 @@ const EXERCISE_CATALOG = [
       return true;
     }
 
-    async function loadShoppingItemsFromSupabase() {
-      if (!currentAuthSession?.user) return;
+    function mapSupabaseShoppingItem(item) {
+      return {
+        id: `supabase-${item.id}`,
+        supabaseId: item.id,
+        ownerId: item.user_id,
+        householdId: item.household_id,
+        text: item.text,
+        done: item.done,
+        doneAt: item.done_at ? Date.parse(item.done_at) : 0
+      };
+    }
+
+    function findPendingLocalShoppingItem(remoteItem) {
+      if (remoteItem.ownerId !== currentAuthSession?.user?.id) return null;
+      return appState.shoppingList.find(item =>
+        !item.supabaseId && item.text === remoteItem.text
+      );
+    }
+
+    function applyShoppingItemsRealtimeChange(payload) {
+      const row = payload.eventType === 'DELETE' ? payload.old : payload.new;
+      if (!row?.id) return;
+
+      if (payload.eventType === 'DELETE') {
+        const remainingItems = appState.shoppingList.filter(item => item.supabaseId !== row.id);
+        if (remainingItems.length === appState.shoppingList.length) return;
+        appState.shoppingList = remainingItems;
+      } else {
+        const remoteItem = mapSupabaseShoppingItem(row);
+        const existingItem = appState.shoppingList.find(item => item.supabaseId === remoteItem.supabaseId);
+        if (existingItem) {
+          Object.assign(existingItem, remoteItem);
+        } else {
+          const pendingLocalItem = findPendingLocalShoppingItem(remoteItem);
+          if (pendingLocalItem) Object.assign(pendingLocalItem, remoteItem);
+          else appState.shoppingList.unshift(remoteItem);
+        }
+      }
+
+      SafeStorage.set(getUserStorageKey(), JSON.stringify(appState));
+      refreshCurrentActiveView();
+      scheduleShopCleanup();
+    }
+
+    function stopShoppingItemsRealtime() {
+      if (!shoppingItemsRealtimeChannel) return;
+      lifeosSupabase.removeChannel(shoppingItemsRealtimeChannel);
+      shoppingItemsRealtimeChannel = null;
+      shoppingItemsRealtimeUserId = null;
+    }
+
+    function subscribeToShoppingItemsRealtime() {
+      const userId = currentAuthSession?.user?.id;
+      if (!userId) {
+        stopShoppingItemsRealtime();
+        return;
+      }
+      if (shoppingItemsRealtimeChannel && shoppingItemsRealtimeUserId === userId) return;
+      stopShoppingItemsRealtime();
+      shoppingItemsRealtimeUserId = userId;
+      shoppingItemsRealtimeChannel = lifeosSupabase
+        .channel(`shopping-items-${userId}`)
+        .on('postgres_changes', {
+          event: '*',
+          schema: 'public',
+          table: 'shopping_items'
+        }, payload => {
+          if (currentAuthSession?.user?.id === userId) applyShoppingItemsRealtimeChange(payload);
+        })
+        .subscribe(status => {
+          if (currentAuthSession?.user?.id !== userId) return;
+          if (status === 'SUBSCRIBED') loadShoppingItemsFromSupabase(false);
+          if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
+            setAuthFeedback('No se pudo mantener la lista de la compra en tiempo real.', 'error', true);
+          }
+        });
+    }
+
+    async function loadShoppingItemsFromSupabase(subscribeRealtime = true) {
+      if (!currentAuthSession?.user) {
+        stopShoppingItemsRealtime();
+        return;
+      }
       const { data, error } = await lifeosSupabase
         .from('shopping_items')
         .select('id, user_id, household_id, text, done, done_at')
@@ -840,24 +923,23 @@ const EXERCISE_CATALOG = [
         return;
       }
 
-      const remoteItems = data.map(item => ({
-        id: `supabase-${item.id}`,
-        supabaseId: item.id,
-        ownerId: item.user_id,
-        householdId: item.household_id,
-        text: item.text,
-        done: item.done,
-        doneAt: item.done_at ? Date.parse(item.done_at) : 0
-      }));
+      const remoteItems = data.map(mapSupabaseShoppingItem);
       const remoteById = new Map(remoteItems.map(item => [item.supabaseId, item]));
       appState.shoppingList = appState.shoppingList
         .filter(item => !item.supabaseId || remoteById.has(item.supabaseId))
         .map(item => item.supabaseId ? { ...item, ...remoteById.get(item.supabaseId) } : item);
       const localIds = new Set(appState.shoppingList.map(item => item.supabaseId).filter(Boolean));
-      appState.shoppingList.push(...remoteItems.filter(item => !localIds.has(item.supabaseId)));
+      remoteItems.forEach(item => {
+        if (localIds.has(item.supabaseId)) return;
+        const pendingLocalItem = findPendingLocalShoppingItem(item);
+        if (pendingLocalItem) Object.assign(pendingLocalItem, item);
+        else appState.shoppingList.push(item);
+        localIds.add(item.supabaseId);
+      });
       SafeStorage.set(getUserStorageKey(), JSON.stringify(appState));
       refreshCurrentActiveView();
       scheduleShopCleanup();
+      if (subscribeRealtime) subscribeToShoppingItemsRealtime();
     }
 
     async function syncAnimalTasksToSupabase(day, dateStr = currentDate) {
@@ -1453,6 +1535,7 @@ const EXERCISE_CATALOG = [
         currentAuthSession = session;
         renderAuthState(session);
         refreshCarePushControls();
+        if (!session?.user) stopShoppingItemsRealtime();
         if (event === 'SIGNED_IN') {
           setTimeout(async () => {
             switchToUserStorage(session);
