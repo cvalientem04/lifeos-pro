@@ -330,17 +330,21 @@
         }
       });
 
-      scheduleShopFadeRefresh();
-      document.getElementById('shoppingListContainer').innerHTML = appState.shoppingList.map(item => {
-        const faded = isShopItemFaded(item);
-        const stateClass = faded ? 'is-faded' : (item.done ? 'is-done' : 'hover:bg-slate-800');
+      scheduleShopCleanup();
+      const completedShopCount = appState.shoppingList.filter(item => item.done).length;
+      const deleteCompletedButton = document.getElementById('deleteCompletedShoppingItemsButton');
+      document.getElementById('completedShoppingItemsCount').textContent = completedShopCount;
+      deleteCompletedButton.classList.toggle('hidden', completedShopCount === 0);
+      deleteCompletedButton.disabled = deletingCompletedShopItems;
+      document.getElementById('shoppingListContainer').innerHTML = appState.shoppingList.map((item, index) => {
+        const stateClass = item.done ? 'is-done' : 'hover:bg-slate-800';
         return `
-        <div onclick="toggleShopItem(${item.id})" class="shop-item cursor-pointer flex items-center justify-between bg-slate-900 px-3 py-2.5 rounded-xl border border-slate-800 text-xs ${stateClass}">
+        <div onclick="toggleShopItemAtIndex(${index})" class="shop-item cursor-pointer flex items-center justify-between bg-slate-900 px-3 py-2.5 rounded-xl border border-slate-800 text-xs ${stateClass}">
           <div class="flex items-center gap-2.5">
             <span class="w-5 h-5 rounded border flex items-center justify-center transition-colors ${item.done ? 'bg-emerald-500 border-emerald-500 text-slate-950 font-bold' : 'border-slate-700 text-transparent'}">✓</span>
-            <span class="font-semibold ${item.done ? 'text-slate-500' : 'text-white'}">${item.text}</span>
+            <span class="font-semibold ${item.done ? 'text-slate-500 line-through' : 'text-white'}">${item.text}</span>
           </div>
-          <button type="button" onclick="event.stopPropagation(); deleteShoppingItem(${item.id})" class="ml-3 shrink-0 text-slate-500 hover:text-rose-300" aria-label="Eliminar ${item.text}">✕</button>
+          <button type="button" onclick="event.stopPropagation(); deleteShoppingItemAtIndex(${index})" class="ml-3 shrink-0 text-slate-500 hover:text-rose-300" aria-label="Eliminar ${item.text}">✕</button>
         </div>`;
       }).join('');
 
@@ -353,40 +357,100 @@
         </div>
       `).join('');
     }
-    function quickAddTurkeyFeedToShop() {
-      appState.shoppingList.unshift({ id: Date.now(), text: 'Saco de pienso para los pavos', done: false });
+    let shoppingFeedbackTimer = null;
+
+    function showShoppingItemFeedback(message) {
+      const feedback = document.getElementById('shopItemFeedback');
+      if (!feedback) return;
+      clearTimeout(shoppingFeedbackTimer);
+      if (!message) {
+        feedback.textContent = '';
+        feedback.className = 'hidden rounded-lg border px-3 py-2 text-[11px]';
+        return;
+      }
+      feedback.textContent = message;
+      feedback.className = 'rounded-lg border border-amber-400/30 bg-amber-500/10 px-3 py-2 text-[11px] text-amber-200';
+      shoppingFeedbackTimer = setTimeout(() => feedback.classList.add('hidden'), 4000);
+    }
+
+    function normalizeShoppingItemName(text) {
+      return text
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .toLocaleLowerCase('es-ES');
+    }
+
+    function addShoppingItemToList(text) {
+      const cleanText = text.replace(/\s+/g, ' ').trim();
+      if (!cleanText) return false;
+      const normalizedText = normalizeShoppingItemName(cleanText);
+      const alreadyExists = appState.shoppingList.some(item =>
+        normalizeShoppingItemName(item.text) === normalizedText
+      );
+      if (alreadyExists) {
+        showShoppingItemFeedback(`«${cleanText}» ya está en la lista.`);
+        return false;
+      }
+
+      const item = { id: Date.now(), text: cleanText, done: false };
+      appState.shoppingList.unshift(item);
       saveToStorage();
-      syncShoppingItemToSupabase(appState.shoppingList[0]);
+      syncShoppingItemToSupabase(item);
+      showShoppingItemFeedback('');
+      return true;
+    }
+
+    function quickAddTurkeyFeedToShop() {
+      addShoppingItemToList('Saco de pienso para los pavos');
     }
 
     function addShoppingItem() {
       const inp = document.getElementById('shopItemInput');
-      const text = inp.value.trim();
-      if (!text) return;
-      appState.shoppingList.unshift({ id: Date.now(), text, done: false });
-      inp.value = '';
-      saveToStorage();
-      syncShoppingItemToSupabase(appState.shoppingList[0]);
+      if (addShoppingItemToList(inp.value)) inp.value = '';
     }
 
-    const SHOP_FADE_AFTER_MS = 6 * 60 * 60 * 1000;
-    let shopFadeTimer = null;
+    const SHOP_ITEM_DELETE_AFTER_MS = 6 * 60 * 60 * 1000;
+    const SHOP_DELETE_RETRY_MS = 60 * 1000;
+    let shopCleanupTimer = null;
+    let cleaningExpiredShopItems = false;
+    let deletingCompletedShopItems = false;
 
-    function isShopItemFaded(item) {
-      return !!(item && item.done && item.doneAt && (Date.now() - item.doneAt >= SHOP_FADE_AFTER_MS));
-    }
-
-    function scheduleShopFadeRefresh() {
-      clearTimeout(shopFadeTimer);
+    function scheduleShopCleanup(retryDelay = 0) {
+      clearTimeout(shopCleanupTimer);
+      if (cleaningExpiredShopItems) return;
+      if (retryDelay > 0) {
+        shopCleanupTimer = setTimeout(cleanupExpiredShopItems, retryDelay);
+        return;
+      }
       const now = Date.now();
       const waits = appState.shoppingList
-        .filter(i => i.done && i.doneAt && (now - i.doneAt < SHOP_FADE_AFTER_MS))
-        .map(i => i.doneAt + SHOP_FADE_AFTER_MS - now);
+        .filter(i => i.done && i.doneAt)
+        .map(i => i.doneAt + SHOP_ITEM_DELETE_AFTER_MS - now);
+      if (waits.some(wait => wait <= 0)) {
+        cleanupExpiredShopItems();
+        return;
+      }
       if (!waits.length) return;
-      shopFadeTimer = setTimeout(() => {
-        if (currentActiveTab === 'hogar') renderHogarView();
-        else scheduleShopFadeRefresh();
-      }, Math.min(...waits) + 50);
+      shopCleanupTimer = setTimeout(
+        cleanupExpiredShopItems,
+        Math.max(retryDelay, Math.min(...waits)) + 50
+      );
+    }
+
+    async function cleanupExpiredShopItems() {
+      if (cleaningExpiredShopItems) return;
+      cleaningExpiredShopItems = true;
+      const expiredIds = appState.shoppingList
+        .filter(item => item.done && item.doneAt && Date.now() - item.doneAt >= SHOP_ITEM_DELETE_AFTER_MS)
+        .map(item => item.id);
+      let failed = false;
+      for (const id of expiredIds) {
+        if (!await deleteShoppingItem(id)) failed = true;
+      }
+      cleaningExpiredShopItems = false;
+      scheduleShopCleanup(failed ? SHOP_DELETE_RETRY_MS : 0);
     }
 
     function toggleShopItem(id) {
@@ -398,17 +462,47 @@
       updateShoppingItemInSupabase(it);
     }
 
+    function toggleShopItemAtIndex(index) {
+      const item = appState.shoppingList[index];
+      if (item) toggleShopItem(item.id);
+    }
+
+    function deleteShoppingItemAtIndex(index) {
+      const item = appState.shoppingList[index];
+      if (item) return deleteShoppingItem(item.id);
+    }
+
+    async function deleteCompletedShoppingItems() {
+      if (deletingCompletedShopItems) return;
+      const completedIds = appState.shoppingList
+        .filter(item => item.done)
+        .map(item => item.id);
+      if (!completedIds.length) return;
+
+      deletingCompletedShopItems = true;
+      refreshCurrentActiveView();
+      try {
+        for (const id of completedIds) {
+          await deleteShoppingItem(id);
+        }
+      } finally {
+        deletingCompletedShopItems = false;
+        refreshCurrentActiveView();
+      }
+    }
+
     async function deleteShoppingItem(id) {
       const index = appState.shoppingList.findIndex(item => item.id === id);
-      if (index < 0) return;
+      if (index < 0) return true;
       const [item] = appState.shoppingList.splice(index, 1);
       saveToStorage();
       refreshCurrentActiveView();
 
-      if (await deleteShoppingItemFromSupabase(item)) return;
-      appState.shoppingList.splice(index, 0, item);
+      if (await deleteShoppingItemFromSupabase(item)) return true;
+      appState.shoppingList.splice(Math.min(index, appState.shoppingList.length), 0, item);
       saveToStorage();
       refreshCurrentActiveView();
+      return false;
     }
 
     function addExpense() {

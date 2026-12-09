@@ -42,7 +42,7 @@
     }
   </script>
 
-  <link rel="stylesheet" href="css/app.css?v=20261203-2345">
+  <link rel="stylesheet" href="css/app.css?v=20261209-2001">
 </head>
 <body class="min-h-screen pb-24 lg:pb-10 flex flex-col lg:flex-row">
   <div id="headerScrollShade" class="header-scroll-shade" aria-hidden="true"></div>
@@ -654,11 +654,17 @@
       </div>
 
       <div class="studio-card shop-expenses-shell rounded-2xl p-4 space-y-3">
-        <h3 class="text-base font-extrabold text-white">🛒 Lista de la Compra</h3>
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-base font-extrabold text-white">🛒 Lista de la Compra</h3>
+          <button id="deleteCompletedShoppingItemsButton" type="button" onclick="deleteCompletedShoppingItems()" class="shop-delete-completed hidden shrink-0 px-3 py-1.5 text-[10px] font-extrabold disabled:opacity-50">
+            🗑️ Eliminar marcados (<span id="completedShoppingItemsCount">0</span>)
+          </button>
+        </div>
         <div class="flex gap-2">
           <input type="text" id="shopItemInput" onkeydown="if(event.key==='Enter') addShoppingItem()" placeholder="Añadir producto (ej. Leche, Huevos, Pienso)..." class="flex-1 studio-input rounded-xl px-3 py-2 text-xs">
           <button onclick="addShoppingItem()" class="shop-expenses-action px-2.5 py-1.5 rounded-lg bg-emerald-500 text-slate-950 font-extrabold text-[10px]">+ Añadir</button>
         </div>
+        <p id="shopItemFeedback" class="hidden rounded-lg border px-3 py-2 text-[11px]" role="status" aria-live="polite"></p>
         <div id="shoppingListContainer" class="space-y-1.5"></div>
       </div>
 
@@ -974,12 +980,12 @@
 
   <!-- ================= LÓGICA JAVASCRIPT 5.5 ================= -->
   <script src="js/push-config.js?v=20261203-2008"></script>
-  <script src="js/core.js?v=20261203-2105"></script>
+  <script src="js/core.js?v=20261209-1945"></script>
   <script src="js/workouts.js?v=20261112-2106"></script>
   <script src="js/bike.js?v=20261111-1338"></script>
   <script src="js/activity.js?v=20261112-2106"></script>
-  <script src="js/voice.js?v=20261111-1255"></script>
-  <script src="js/views.js?v=20261203-2340"></script>
+  <script src="js/voice.js?v=20261209-2002"></script>
+  <script src="js/views.js?v=20261209-2002"></script>
 </body>
 </html>
 

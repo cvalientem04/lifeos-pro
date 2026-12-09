@@ -177,9 +177,11 @@
         itemText = itemText.replace(/\s+(para|par|en|a|de|la)$/i, '').replace(/^[¿?¡!.,;:\s]+|[¿?¡!.,;:\s]+$/g, '').trim();
 
         if (itemText) {
-          appState.shoppingList.unshift({ id: Date.now(), text: itemText, done: false });
-          syncShoppingItemToSupabase(appState.shoppingList[0]);
-          actionsDone.push(`añadido "${itemText}" a la compra`);
+          if (addShoppingItemToList(itemText)) {
+            actionsDone.push(`añadido "${itemText}" a la compra`);
+          } else {
+            actionsDone.push(`"${itemText}" ya está en la lista de la compra`);
+          }
         }
       }
 

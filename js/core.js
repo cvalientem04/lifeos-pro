@@ -857,6 +857,7 @@ const EXERCISE_CATALOG = [
       appState.shoppingList.push(...remoteItems.filter(item => !localIds.has(item.supabaseId)));
       SafeStorage.set(getUserStorageKey(), JSON.stringify(appState));
       refreshCurrentActiveView();
+      scheduleShopCleanup();
     }
 
     async function syncAnimalTasksToSupabase(day, dateStr = currentDate) {
