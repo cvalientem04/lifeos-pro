@@ -2,6 +2,7 @@
     // --- GPS REAL DE BICICLETA + HISTORIAL GUARDADO POR DÍA ---
     // =========================================================================
     let bikeMap = null, currentTileLayer = null, riderMarker = null, gpsWatchId = null, rideClockId = null;
+    const BIKE_LOCATION_STORAGE_KEY = 'LIFEOS_BIKE_LAST_LOCATION';
     let previewRouteLayerGroup = null;
     let liveRide = {
       active: false,
@@ -23,13 +24,51 @@
         && (!accuracy || accuracy <= 100);
     }
 
+    function getSavedBikeLocation() {
+      const raw = SafeStorage.get(BIKE_LOCATION_STORAGE_KEY);
+      if (!raw) return null;
+      try {
+        const location = JSON.parse(raw);
+        if (!Number.isFinite(location.lat) || !Number.isFinite(location.lng)
+          || location.lat < -90 || location.lat > 90
+          || location.lng < -180 || location.lng > 180) return null;
+        const zoom = Number(location.zoom);
+        return {
+          ...location,
+          zoom: Number.isFinite(zoom) ? Math.min(19, Math.max(3, zoom)) : 14
+        };
+      } catch (error) {
+        console.error('Could not restore the saved bike map location.', error);
+        return null;
+      }
+    }
+
+    function saveBikeLocation(lat, lng, accuracy) {
+      if (!Number.isFinite(lat) || !Number.isFinite(lng)
+        || lat < -90 || lat > 90 || lng < -180 || lng > 180) return;
+      SafeStorage.set(BIKE_LOCATION_STORAGE_KEY, JSON.stringify({
+        lat,
+        lng,
+        accuracy: Number.isFinite(accuracy) ? accuracy : null,
+        zoom: bikeMap?.getZoom() || 16,
+        savedAt: Date.now()
+      }));
+    }
+
     function initBikeMapIfNeeded() {
       if (bikeMap) return;
       const el = document.getElementById('bike-map');
       if (!el) return;
-      bikeMap = L.map('bike-map').setView([39.5696, 2.6502], 14);
+      const savedLocation = getSavedBikeLocation();
+      const initialCenter = savedLocation ? [savedLocation.lat, savedLocation.lng] : [39.5696, 2.6502];
+      bikeMap = L.map('bike-map').setView(initialCenter, savedLocation?.zoom || 14);
       previewRouteLayerGroup = L.layerGroup().addTo(bikeMap);
       changeBikeMapStyle('esri_sat');
+      if (savedLocation) {
+        updateLiveRiderDot(initialCenter);
+        const badge = document.getElementById('gpsLiveStatusBadge');
+        if (badge) badge.textContent = '📍 Última ubicación guardada';
+      }
     }
 
     function changeBikeMapStyle(k) {
@@ -53,6 +92,7 @@
         (pos) => {
           const latlng = [pos.coords.latitude, pos.coords.longitude];
           bikeMap.setView(latlng, 16);
+          saveBikeLocation(pos.coords.latitude, pos.coords.longitude, pos.coords.accuracy);
           updateLiveRiderDot(latlng);
           if (badge) badge.textContent = `🟢 GPS Activo (±${Math.round(pos.coords.accuracy)}m)`;
         },
@@ -167,6 +207,7 @@
           }
 
           liveRide.points.push({ lat, lng, timeMs: nowMs });
+          saveBikeLocation(lat, lng, pos.coords.accuracy);
           updateLiveRiderDot([lat, lng]);
           bikeMap.panTo([lat, lng]);
 
@@ -202,6 +243,16 @@
       document.getElementById('btnStartLiveGPS').classList.remove('hidden');
       document.getElementById('btnStopSaveGPS').classList.add('hidden');
 
+      liveRide.elapsedSeconds = Math.max(
+        liveRide.elapsedSeconds,
+        Math.floor((Date.now() - liveRide.startTimeMs) / 1000)
+      );
+      if (liveRide.points.length < 2) {
+        document.getElementById('gpsLiveStatusBadge').textContent =
+          '⚠️ Ruta no guardada: hacen falta al menos dos puntos GPS válidos.';
+        return;
+      }
+
       const km = Number(liveRide.totalDistKm.toFixed(2));
       const mins = Math.max(1, Math.round(liveRide.elapsedSeconds / 60));
       const avgSpeed = liveRide.speedSamples.length > 0
@@ -227,6 +278,7 @@
         avgSpeed,
         maxSpeed,
         segments: savedSegments,
+        points: fallbackPoints,
         syncPending: true
       };
       day.bikeRoutes.unshift(savedRoute);

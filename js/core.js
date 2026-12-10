@@ -1246,6 +1246,7 @@ const EXERCISE_CATALOG = [
             distance_km: Math.max(0, Number(route.km) || 0),
             duration_minutes: Math.max(0, Number(route.mins) || 0),
             average_speed_kmh: Math.max(0, Number(route.avgSpeed) || 0),
+            max_speed_kmh: Math.max(0, Number(route.maxSpeed) || 0),
             segments: Array.isArray(route.segments) ? route.segments : []
           })
           .select('id')
