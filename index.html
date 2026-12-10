@@ -42,7 +42,7 @@
     }
   </script>
 
-  <link rel="stylesheet" href="css/app.css?v=20261209-2029">
+  <link rel="stylesheet" href="css/app.css?v=20261211-0145">
 </head>
 <body class="min-h-screen pb-24 lg:pb-10 flex flex-col lg:flex-row">
   <div id="headerScrollShade" class="header-scroll-shade" aria-hidden="true"></div>
@@ -339,7 +339,25 @@
     <!-- PESTAÑA 2: ESTUDIO DE FUERZA (DISEÑO PROPIO, SOFISTICADO Y 100% ORIGINAL) -->
     <!-- ========================================================================= -->
     <section id="view-gym" class="hidden space-y-4">
-
+      <div id="forceLayout" class="force-layout">
+        <nav id="gymSubnav" class="force-subnav" aria-label="Secciones de Fuerza">
+          <button id="gymSubnavDragHandle" type="button" class="force-subnav-drag-handle" aria-label="Arrastrar el menú de Fuerza" title="Arrastrar el menú">
+            <svg viewBox="0 0 24 12" aria-hidden="true"><circle cx="7" cy="3" r="1.5"></circle><circle cx="12" cy="3" r="1.5"></circle><circle cx="17" cy="3" r="1.5"></circle><circle cx="7" cy="9" r="1.5"></circle><circle cx="12" cy="9" r="1.5"></circle><circle cx="17" cy="9" r="1.5"></circle></svg>
+          </button>
+          <button type="button" class="force-subnav-button is-active" data-gym-target="hub" aria-label="Rutinas" title="Rutinas" onclick="navigateGymSection('hub')">
+            <span class="force-subnav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"></rect><path d="M8 2v4m8-4v4M3 9h18m-13 4h3m-3 4h3m3-4h3"></path></svg></span><span class="force-subnav-label">Rutinas</span>
+          </button>
+          <button type="button" class="force-subnav-button" data-gym-target="library" aria-label="Ejercicios" title="Ejercicios" onclick="navigateGymSection('library')">
+            <span class="force-subnav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 8v8m-3-6v4m18-4v4m-3-6v8M6 12h12m-9-4v8m6-8v8"></path></svg></span><span class="force-subnav-label">Ejercicios</span>
+          </button>
+          <button type="button" class="force-subnav-button" data-gym-target="history" aria-label="Historial" title="Historial" onclick="navigateGymSection('history')">
+            <span class="force-subnav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span><span class="force-subnav-label">Historial</span>
+          </button>
+          <button type="button" class="force-subnav-button" data-gym-target="progress" aria-label="Progreso" title="Progreso" onclick="navigateGymSection('progress')">
+            <span class="force-subnav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 20h18M5 16l5-5 4 3 6-8"></path><path d="M15 6h5v5"></path></svg></span><span class="force-subnav-label">Progreso</span>
+          </button>
+        </nav>
+        <div class="force-content">
       <!-- SUB-VISTA A: PANEL DE PLANES DE ENTRENAMIENTO (RUTINAS) -->
       <div id="gym-subview-hub" class="space-y-4">
         <div class="force-hub-header">
@@ -364,8 +382,39 @@
 
         <!-- Tarjetas de Días de Entrenamiento -->
         <div id="hevyRoutinesList" class="space-y-3"></div>
+      </div>
 
-        <!-- Evolución Histórica Explicada con Claridad -->
+      <div id="gym-subview-library" class="hidden space-y-4">
+        <div class="force-section-heading">
+          <div>
+            <h2>Biblioteca de <span>ejercicios</span></h2>
+            <p>Busca por nombre, grupo muscular o equipamiento.</p>
+          </div>
+          <span id="exerciseLibraryCount" class="force-library-count"></span>
+        </div>
+        <div class="force-library-filters">
+          <input id="exerciseLibrarySearch" type="search" class="studio-input" placeholder="Buscar ejercicio..." oninput="renderExerciseLibrary()">
+          <select id="exerciseLibraryMuscle" class="studio-input" onchange="renderExerciseLibrary()">
+            <option value="ALL">Todos los músculos</option>
+          </select>
+          <select id="exerciseLibraryEquipment" class="studio-input" onchange="renderExerciseLibrary()">
+            <option value="ALL">Todo el equipamiento</option>
+          </select>
+        </div>
+        <div id="exerciseLibraryList" class="force-library-list"></div>
+      </div>
+
+      <div id="gym-subview-history" class="hidden space-y-4">
+        <div class="force-section-heading">
+          <div>
+            <h2>Historial de <span>entrenamientos</span></h2>
+            <p>Tus sesiones guardadas, con sus ejercicios y marcas.</p>
+          </div>
+        </div>
+        <div id="workoutHistoryList" class="force-history-list"></div>
+      </div>
+
+      <div id="gym-subview-progress" class="hidden space-y-4">
         <div class="force-progress-card">
           <div class="force-progress-heading">
             <div>
@@ -432,13 +481,14 @@
         </button>
 
         <div class="grid grid-cols-2 gap-3">
-          <button onclick="openExercisePickerModal('ROUTINE')" class="py-3 rounded-xl studio-card text-slate-300 font-bold text-xs">
-            📌 Guardar en Plantilla
+          <button type="button" onclick="openSaveRoutineModal()" class="py-3 rounded-xl studio-card text-slate-300 font-bold text-xs">
+            📌 Guardar plantilla
           </button>
-          <button onclick="discardActiveWorkout()" class="py-3 rounded-xl studio-card text-rose-400 hover:bg-rose-500/10 font-extrabold text-xs">
+          <button type="button" onclick="discardActiveWorkout()" class="py-3 rounded-xl studio-card text-rose-400 hover:bg-rose-500/10 font-extrabold text-xs">
             🗑️ Descartar Sesión
           </button>
         </div>
+        <p id="activeWorkoutRoutineFeedback" class="min-h-4 text-center text-xs text-emerald-300" aria-live="polite"></p>
       </div>
 
       <!-- SUB-VISTA C: PANTALLA DE CIERRE Y FOTO DE PROGRESO -->
@@ -498,11 +548,21 @@
           <div class="w-24 sm:w-28 shrink-0 flex flex-col items-center" id="goodJobAnatomyBox"></div>
         </div>
 
-        <button onclick="finishGoodJobAndGoHome()" class="w-full py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm shadow-lg">
-          Continuar al Resumen Principal ➔
-        </button>
+        <div class="rounded-2xl border border-amber-400/25 bg-amber-400/5 p-4 text-left">
+          <h3 class="text-sm font-extrabold text-amber-200">🏆 Récords personales</h3>
+          <ul id="goodJobRecords" class="mt-2 space-y-1 text-xs text-slate-300"></ul>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="openSavedWorkoutHistory()" class="rounded-2xl border border-emerald-500/40 bg-emerald-500/10 px-3 py-3.5 text-xs font-extrabold text-emerald-200">
+            Ver historial
+          </button>
+          <button type="button" onclick="finishGoodJobAndGoHome()" class="rounded-2xl bg-emerald-500 px-3 py-3.5 text-xs font-extrabold text-slate-950 shadow-lg">
+            Ir al resumen ➔
+          </button>
+        </div>
       </div>
-
+        </div>
+      </div>
     </section>
 
     <!-- ========================================================================= -->
@@ -753,12 +813,49 @@
       </div>
 
       <div class="p-3 space-y-2.5 border-b border-slate-800">
+        <div id="pickerRoutineTarget" class="hidden">
+          <label for="pickerRoutineSelect" class="mb-1.5 block text-[11px] font-bold text-slate-300">Añadir a esta rutina</label>
+          <select id="pickerRoutineSelect" class="studio-input w-full rounded-xl px-3 py-2 text-xs">
+            <option value="">Elige una rutina</option>
+          </select>
+        </div>
+        <p id="pickerTargetSummary" class="hidden text-[11px] font-bold text-emerald-300"></p>
+        <p id="pickerFeedback" class="hidden text-[11px] text-amber-300" aria-live="polite"></p>
         <input type="text" id="pickerSearchInput" oninput="renderPickerExercisesList()" placeholder="🔍 Buscar ejercicio (ej. banca, sentadilla, remo, bíceps)..." class="w-full studio-input rounded-xl px-3.5 py-2 text-xs">
         <!-- Botones de Músculo que SE ILUMINAN al seleccionarlos y muestran cuántos llevas marcados -->
         <div class="flex gap-1.5 overflow-x-auto pb-1" id="pickerMusclePills"></div>
       </div>
 
       <div id="pickerExercisesListContainer" class="flex-1 overflow-y-auto divide-y divide-slate-800/70 p-2"></div>
+    </div>
+  </div>
+
+  <div id="exerciseDetailModal" class="fixed inset-0 bg-black/90 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+    <div class="studio-card w-full max-w-md rounded-3xl border border-slate-700 p-5 space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h3 id="exerciseDetailTitle" class="text-lg font-extrabold text-white"></h3>
+          <p id="exerciseDetailMeta" class="mt-1 text-xs text-emerald-300"></p>
+        </div>
+        <button type="button" onclick="closeExerciseDetails()" class="rounded-xl bg-slate-800 px-3 py-1.5 text-slate-300" aria-label="Cerrar ficha">✕</button>
+      </div>
+      <div class="force-exercise-detail">
+        <span>Última marca de referencia</span>
+        <strong id="exerciseDetailPrevious"></strong>
+      </div>
+      <label class="block space-y-1.5 text-xs font-bold text-slate-300" for="exerciseDetailRoutineSelect">
+        Añadir a una rutina
+        <select id="exerciseDetailRoutineSelect" class="studio-input w-full rounded-xl px-3 py-2.5"></select>
+      </label>
+      <p id="exerciseDetailFeedback" class="min-h-4 text-xs text-emerald-300" aria-live="polite"></p>
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" onclick="addLibraryExerciseToRoutine()" class="rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-3 py-2.5 text-xs font-extrabold text-emerald-300">
+          Añadir a rutina
+        </button>
+        <button type="button" onclick="startLibraryExerciseWorkout()" class="rounded-xl bg-emerald-500 px-3 py-2.5 text-xs font-extrabold text-slate-950">
+          Entrenar ahora
+        </button>
+      </div>
     </div>
   </div>
 
@@ -831,6 +928,75 @@
   </div>
 
   <!-- MODAL CREAR NUEVA RUTINA -->
+  <div id="routineEditorModal" class="fixed inset-0 bg-black/90 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+    <div class="studio-card flex max-h-[88vh] w-full max-w-lg flex-col overflow-hidden rounded-3xl border border-slate-700">
+      <div class="flex items-center justify-between border-b border-slate-800 p-4">
+        <div>
+          <h3 class="text-sm font-extrabold text-white">Editar rutina</h3>
+          <p class="mt-1 text-[11px] text-slate-400">Cambia el nombre, orden o ejercicios.</p>
+        </div>
+        <button type="button" onclick="closeRoutineEditor()" class="rounded-xl bg-slate-800 px-3 py-1.5 text-slate-300" aria-label="Cerrar editor de rutina">✕</button>
+      </div>
+      <div class="space-y-3 overflow-y-auto p-4">
+        <label for="routineEditorName" class="block text-xs font-bold text-slate-300">Nombre de la rutina</label>
+        <input id="routineEditorName" type="text" maxlength="60" class="studio-input w-full rounded-xl px-3 py-2.5 text-sm" placeholder="Ej. Día de Pierna">
+        <div id="routineEditorExerciseList" class="force-routine-editor-list"></div>
+        <p id="routineEditorFeedback" class="min-h-4 text-xs text-amber-300" aria-live="polite"></p>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="addExerciseToActiveRoutine()" class="rounded-xl border border-cyan-500/40 bg-cyan-500/10 px-3 py-2.5 text-xs font-extrabold text-cyan-200">
+            + Añadir ejercicios
+          </button>
+          <button type="button" onclick="saveRoutineEditor()" class="rounded-xl bg-emerald-500 px-3 py-2.5 text-xs font-extrabold text-slate-950">
+            Guardar cambios
+          </button>
+        </div>
+        <button type="button" onclick="deleteRoutineFromEditor()" class="w-full rounded-xl border border-rose-500/30 bg-rose-500/10 px-3 py-2.5 text-xs font-bold text-rose-300">
+          Eliminar rutina
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="saveRoutineFromWorkoutModal" class="fixed inset-0 bg-black/90 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+    <div class="studio-card w-full max-w-md space-y-4 rounded-3xl border border-emerald-500/30 p-5">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h3 class="text-base font-extrabold text-white">Guardar plantilla</h3>
+          <p class="mt-1 text-xs text-slate-400">Guarda los ejercicios y el número de series para volver a empezar desde ellos.</p>
+        </div>
+        <button type="button" onclick="closeSaveRoutineModal()" class="rounded-xl bg-slate-800 px-3 py-1.5 text-slate-300" aria-label="Cerrar">✕</button>
+      </div>
+      <label for="saveRoutineFromWorkoutName" class="block text-xs font-bold text-slate-300">Nombre</label>
+      <input id="saveRoutineFromWorkoutName" type="text" maxlength="60" class="studio-input w-full rounded-xl px-3 py-2.5 text-sm">
+      <p id="saveRoutineFromWorkoutFeedback" class="min-h-4 text-xs text-amber-300" aria-live="polite"></p>
+      <button id="updateWorkoutRoutineButton" type="button" onclick="saveWorkoutAsRoutine(true)" class="hidden w-full rounded-xl border border-cyan-400/40 bg-cyan-400/10 px-3 py-2.5 text-xs font-extrabold text-cyan-200">
+        Actualizar rutina original
+      </button>
+      <button type="button" onclick="saveWorkoutAsRoutine(false)" class="w-full rounded-xl bg-emerald-500 px-3 py-2.5 text-xs font-extrabold text-slate-950">
+        Guardar como plantilla nueva
+      </button>
+      <button type="button" onclick="closeSaveRoutineModal()" class="w-full rounded-xl bg-slate-800 px-3 py-2.5 text-xs font-bold text-slate-300">
+        Cancelar
+      </button>
+    </div>
+  </div>
+
+  <div id="routineUpdatePromptModal" class="fixed inset-0 bg-black/90 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="studio-card w-full max-w-sm space-y-4 rounded-3xl border border-cyan-400/35 p-5">
+      <div>
+        <h3 class="text-base font-extrabold text-white">¿Actualizar la plantilla?</h3>
+        <p class="mt-1 text-xs leading-relaxed text-slate-300">Has cambiado ejercicios u orden/series respecto a <strong id="routineUpdatePromptName" class="text-cyan-200"></strong>. Puedes actualizarla o conservarla como estaba.</p>
+      </div>
+      <p id="routineUpdatePromptFeedback" class="min-h-4 text-xs text-amber-300" aria-live="polite"></p>
+      <button type="button" onclick="applyPendingRoutineUpdate()" class="w-full rounded-xl bg-cyan-400 px-3 py-2.5 text-xs font-extrabold text-slate-950">
+        Actualizar rutina
+      </button>
+      <button type="button" onclick="closeRoutineUpdatePrompt()" class="w-full rounded-xl bg-slate-800 px-3 py-2.5 text-xs font-bold text-slate-300">
+        Mantener rutina original
+      </button>
+    </div>
+  </div>
+
   <div id="createRoutineModal" class="fixed inset-0 bg-black/85 hidden items-center justify-center z-50 p-4">
     <div class="studio-card rounded-2xl p-5 max-w-sm w-full space-y-4">
       <div class="flex justify-between items-center">
@@ -980,8 +1146,8 @@
 
   <!-- ================= LÓGICA JAVASCRIPT 5.5 ================= -->
   <script src="js/push-config.js?v=20261203-2008"></script>
-  <script src="js/core.js?v=20261209-2029"></script>
-  <script src="js/workouts.js?v=20261112-2106"></script>
+  <script src="js/core.js?v=20261211-0145"></script>
+  <script src="js/workouts.js?v=20261211-0145"></script>
   <script src="js/bike.js?v=20261210-2340"></script>
   <script src="js/activity.js?v=20261112-2106"></script>
   <script src="js/voice.js?v=20261209-2002"></script>

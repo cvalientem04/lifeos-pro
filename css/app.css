@@ -721,6 +721,331 @@ body {
     .gym-action-button-exercise .gym-action-arrow {
       color: #67e8f9;
     }
+    .force-layout {
+      display: grid;
+      grid-template-columns: 11rem minmax(0, 1fr);
+      align-items: start;
+      gap: 1rem;
+    }
+    .force-layout-session {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .force-content { min-width: 0; }
+    .force-subnav {
+      position: sticky;
+      top: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      padding: 0.55rem;
+      border: 1px solid rgba(51, 79, 101, 0.72);
+      border-radius: 1rem;
+      background: rgba(8, 20, 34, 0.94);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.04), 0 8px 20px rgba(0,0,0,.2);
+    }
+    .force-subnav-button {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      min-height: 2.8rem;
+      padding: 0.65rem 0.8rem;
+      border: 1px solid transparent;
+      border-radius: 0.75rem;
+      background: transparent;
+      color: #9aabc0;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-align: left;
+      transition: background .18s ease, color .18s ease, border-color .18s ease;
+    }
+    .force-subnav-drag-handle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      border: 0;
+      background: transparent;
+      color: #64748b;
+      cursor: grab;
+    }
+    .force-subnav-drag-handle svg {
+      width: 1.4rem;
+      height: 0.75rem;
+      fill: currentColor;
+    }
+    .force-subnav-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.15rem;
+      height: 1.15rem;
+      flex: 0 0 1.15rem;
+      color: #52dcb4;
+    }
+    .force-subnav-icon svg {
+      width: 100%;
+      height: 100%;
+      fill: none;
+      stroke: currentColor;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 1.8;
+    }
+    .force-subnav-button:hover,
+    .force-subnav-button.is-active {
+      border-color: rgba(45, 212, 191, 0.3);
+      background: linear-gradient(110deg, rgba(16, 185, 129, 0.2), rgba(8, 47, 57, 0.5));
+      color: #eafff8;
+    }
+    .force-section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.35rem 0.2rem;
+    }
+    .force-section-heading h2 {
+      color: #f8fafc;
+      font-size: 1.2rem;
+      font-weight: 900;
+    }
+    .force-section-heading h2 span { color: #00e9a6; }
+    .force-section-heading p {
+      margin-top: 0.2rem;
+      color: #9aa8be;
+      font-size: 0.75rem;
+    }
+    .force-library-count {
+      flex: 0 0 auto;
+      padding: 0.4rem 0.65rem;
+      border: 1px solid rgba(45, 212, 191, 0.3);
+      border-radius: 9999px;
+      background: rgba(8, 47, 57, 0.45);
+      color: #75e8cc;
+      font-size: 0.68rem;
+      font-weight: 800;
+    }
+    .force-library-filters {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(10rem, 1fr) minmax(10rem, 1fr);
+      gap: 0.6rem;
+    }
+    .force-library-filters input,
+    .force-library-filters select {
+      min-width: 0;
+      min-height: 2.7rem;
+      padding: 0 0.85rem;
+      border-radius: 0.8rem;
+      color: #e2e8f0;
+      font-size: 0.75rem;
+    }
+    .force-library-list,
+    .force-history-list {
+      display: grid;
+      gap: 0.65rem;
+    }
+    .force-library-card {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      width: 100%;
+      min-width: 0;
+      padding: 0.75rem;
+      border: 1px solid rgba(51, 79, 101, 0.68);
+      border-radius: 0.95rem;
+      background: linear-gradient(135deg, rgba(16, 35, 51, 0.96), rgba(8, 18, 31, 0.98));
+      text-align: left;
+      transition: border-color .18s ease, transform .18s ease, background .18s ease;
+    }
+    .force-library-card:hover {
+      transform: translateY(-1px);
+      border-color: rgba(45, 212, 191, 0.58);
+      background: linear-gradient(135deg, rgba(17, 54, 59, 0.96), rgba(8, 25, 38, 0.98));
+    }
+    .force-library-card-copy {
+      display: grid;
+      min-width: 0;
+      flex: 1;
+      gap: 0.2rem;
+    }
+    .force-library-card-copy strong {
+      overflow: hidden;
+      color: #f1f5f9;
+      font-size: 0.78rem;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .force-library-card-copy > span {
+      color: #9aabc0;
+      font-size: 0.67rem;
+    }
+    .force-library-card-arrow {
+      color: #6ee7c6;
+      font-size: 1.2rem;
+    }
+    .force-empty-state {
+      padding: 1.1rem;
+      border: 1px dashed rgba(100, 116, 139, 0.55);
+      border-radius: 0.95rem;
+      color: #a7b5ca;
+      font-size: 0.78rem;
+      line-height: 1.5;
+      text-align: center;
+    }
+    .force-exercise-detail {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      padding: 0.9rem;
+      border: 1px solid rgba(45, 212, 191, 0.28);
+      border-radius: 0.9rem;
+      background: rgba(8, 47, 57, 0.35);
+    }
+    .force-exercise-detail span {
+      color: #9aabc0;
+      font-size: 0.68rem;
+    }
+    .force-exercise-detail strong {
+      color: #eafff8;
+      font-size: 0.9rem;
+    }
+    .force-history-card {
+      padding: 0.9rem;
+      border: 1px solid rgba(51, 79, 101, 0.68);
+      border-radius: 1rem;
+      background: linear-gradient(135deg, rgba(16, 35, 51, 0.96), rgba(8, 18, 31, 0.98));
+    }
+    .force-history-heading,
+    .force-history-metrics {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+    }
+    .force-history-heading h3 {
+      color: #f8fafc;
+      font-size: 0.88rem;
+      font-weight: 900;
+    }
+    .force-history-heading p,
+    .force-history-heading > span {
+      color: #9aabc0;
+      font-size: 0.68rem;
+    }
+    .force-history-heading p { margin-top: 0.15rem; }
+    .force-history-metrics {
+      justify-content: flex-start;
+      margin-top: 0.7rem;
+      color: #67e8c1;
+      font-size: 0.7rem;
+      font-weight: 800;
+    }
+    .force-history-card ul {
+      display: grid;
+      gap: 0.25rem;
+      margin-top: 0.65rem;
+      color: #cbd5e1;
+      font-size: 0.69rem;
+      list-style: none;
+    }
+    .force-history-card li::before {
+      content: "•";
+      margin-right: 0.4rem;
+      color: #34d399;
+    }
+    .force-history-note {
+      margin-top: 0.6rem;
+      color: #9aabc0;
+      font-size: 0.69rem;
+      line-height: 1.45;
+      overflow-wrap: anywhere;
+    }
+    .force-history-details {
+      margin-top: 0.7rem;
+      border-top: 1px solid rgba(51, 65, 85, 0.75);
+      padding-top: 0.55rem;
+      color: #9aabc0;
+      font-size: 0.7rem;
+    }
+    .force-history-details summary,
+    .force-progress-session summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      cursor: pointer;
+      list-style: none;
+    }
+    .force-history-details summary::-webkit-details-marker,
+    .force-progress-session summary::-webkit-details-marker { display: none; }
+    .force-history-exercise {
+      margin-top: 0.55rem;
+      padding-left: 0.6rem;
+      border-left: 2px solid rgba(45, 212, 191, 0.38);
+    }
+    .force-history-exercise strong { color: #d7e5ef; }
+    .force-history-exercise ul,
+    .force-progress-session ul {
+      display: grid;
+      gap: 0.2rem;
+      margin-top: 0.35rem;
+      color: #9aabc0;
+      font-size: 0.68rem;
+    }
+    .force-routine-editor-list {
+      display: grid;
+      gap: 0.5rem;
+    }
+    .force-routine-editor-row {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      min-width: 0;
+      padding: 0.6rem;
+      border: 1px solid rgba(51, 79, 101, 0.68);
+      border-radius: 0.8rem;
+      background: rgba(8, 20, 34, 0.75);
+    }
+    .force-routine-editor-copy {
+      display: grid;
+      flex: 1;
+      min-width: 0;
+      gap: 0.15rem;
+    }
+    .force-routine-editor-copy strong {
+      overflow: hidden;
+      color: #e2e8f0;
+      font-size: 0.72rem;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .force-routine-editor-copy span {
+      color: #94a3b8;
+      font-size: 0.64rem;
+    }
+    .force-routine-editor-action {
+      display: inline-flex;
+      width: 2rem;
+      height: 2rem;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 2rem;
+      border: 1px solid rgba(71, 85, 105, 0.65);
+      border-radius: 0.6rem;
+      background: rgba(30, 41, 59, 0.8);
+      color: #cbd5e1;
+      font-size: 0.8rem;
+      font-weight: 900;
+    }
+    .force-routine-editor-action:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+    .force-routine-editor-action-remove {
+      border-color: rgba(244, 63, 94, 0.35);
+      color: #fda4af;
+    }
+    #exercisePickerModal { z-index: 60; }
+    #routineUpdatePromptModal { z-index: 70; }
     .force-hub-header {
       position: relative;
       overflow: hidden;
@@ -857,10 +1182,99 @@ body {
       background: rgba(9, 40, 48, 0.72);
       color: #19e7b5;
     }
+    @media (max-width: 1023px) {
+      .force-layout { grid-template-columns: minmax(0, 1fr); gap: 0.7rem; }
+      .force-layout-session { grid-template-columns: minmax(0, 1fr); }
+      .force-content.force-subnav-reserve-left { margin-left: 4.1rem; }
+      .force-content.force-subnav-reserve-right { margin-right: 4.1rem; }
+      .force-subnav {
+        position: fixed;
+        z-index: 45;
+        width: 3.65rem;
+        box-sizing: border-box;
+        flex-direction: column;
+        gap: 0.35rem;
+        overflow: visible;
+        padding: 0.4rem;
+        backdrop-filter: blur(14px);
+      }
+      .force-subnav-button {
+        width: 2.8rem;
+        min-height: 2.8rem;
+        flex: 0 0 2.8rem;
+        justify-content: center;
+        gap: 0;
+        padding: 0.45rem;
+      }
+      .force-subnav-label { display: none; }
+      .force-subnav-drag-handle {
+        display: flex;
+        width: 100%;
+        height: 1.35rem;
+        touch-action: none;
+      }
+      .force-subnav-dragging { user-select: none; }
+      .force-subnav-dragging .force-subnav-drag-handle { cursor: grabbing; }
+      .force-subnav-horizontal {
+        position: relative;
+        top: auto;
+        left: auto;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0.3rem;
+        width: 100%;
+        margin: 0 0 0.7rem;
+        padding: 1.45rem 0.35rem 0.35rem;
+      }
+      .force-subnav-horizontal .force-subnav-drag-handle {
+        position: absolute;
+        top: 0.1rem;
+        left: 50%;
+        width: 3rem;
+        height: 1.1rem;
+        transform: translateX(-50%);
+      }
+      .force-subnav-horizontal .force-subnav-button {
+        flex: initial;
+        flex-direction: column;
+        gap: 0.25rem;
+        width: auto;
+        min-width: 0;
+        min-height: 3.2rem;
+        padding: 0.3rem 0.1rem;
+      }
+      .force-subnav-horizontal .force-subnav-icon {
+        width: 1.1rem;
+        height: 1.1rem;
+      }
+      .force-subnav-horizontal .force-subnav-label {
+        display: block;
+        font-size: 0.58rem;
+        line-height: 1;
+        white-space: nowrap;
+      }
+      .force-library-filters { grid-template-columns: minmax(0, 1fr); }
+      .force-section-heading h2 { font-size: 1rem; }
+      .force-section-heading p { font-size: 0.68rem; }
+      .force-library-filters { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+      .force-library-filters input { grid-column: 1 / -1; }
+    }
     @media (max-width: 480px) {
-      .force-hub-header { padding: 0.8rem 0.75rem; }
+      .force-hub-header {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.7rem;
+        padding: 0.8rem 0.75rem;
+      }
       .force-hub-heading h2 { font-size: 1rem; }
-      .force-free-session { display: none; }
+      .force-free-session {
+        position: static;
+        display: inline-flex;
+        align-self: flex-end;
+        padding: 0.45rem 0.7rem;
+        font-size: 0.66rem;
+      }
       .force-routine-card { padding: 0.7rem 0.68rem 0.6rem; }
       .force-routine-heading h4 { font-size: 0.78rem; }
       .force-routine-exercises { margin-left: 2.35rem; font-size: 0.59rem; }
@@ -984,6 +1398,69 @@ body {
     }
     .force-progress-current span:last-child {
       font-size: 1rem;
+    }
+    .force-progress-pr-count {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 0.8rem;
+      padding: 0.65rem 0.8rem;
+      border: 1px solid rgba(245, 158, 11, 0.24);
+      border-radius: 0.8rem;
+      background: rgba(245, 158, 11, 0.06);
+      color: #fcd34d;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+    .force-progress-pr-count strong {
+      color: #fff7cc;
+      font-size: 0.9rem;
+    }
+    .force-progress-record-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.5rem;
+      margin-top: 0.8rem;
+    }
+    .force-progress-record-grid > div {
+      display: grid;
+      gap: 0.25rem;
+      padding: 0.65rem;
+      border: 1px solid rgba(51, 65, 85, 0.7);
+      border-radius: 0.75rem;
+      background: rgba(8, 20, 34, 0.7);
+    }
+    .force-progress-record-grid span {
+      color: #94a3b8;
+      font-size: 0.63rem;
+    }
+    .force-progress-record-grid strong {
+      color: #a7f3d0;
+      font-size: 0.78rem;
+    }
+    .force-progress-session {
+      padding: 0.65rem 0.7rem;
+      border: 1px solid rgba(51, 79, 101, 0.65);
+      border-radius: 0.8rem;
+      background: rgba(8, 20, 34, 0.68);
+      color: #cbd5e1;
+    }
+    .force-progress-session summary {
+      font-size: 0.68rem;
+    }
+    .force-progress-session summary span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .force-progress-session summary strong {
+      flex: 0 0 auto;
+      color: #6ee7c6;
+      font-size: 0.67rem;
+    }
+    .force-progress-session ul {
+      padding-top: 0.5rem;
+      border-top: 1px solid rgba(51, 65, 85, 0.58);
     }
     @media (max-width: 480px) {
       .force-progress-card { padding: 0.7rem 0.55rem; }

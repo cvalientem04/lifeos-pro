@@ -17,7 +17,32 @@ const EXERCISE_CATALOG = [
       { id: 'calf_raise', name: 'Elevación de Gemelos', muscle: 'Piernas', equip: 'Máquina', prev: '50kg x 15', defaultKg: 50, defaultReps: 15 },
       { id: 'hammer_curl', name: 'Curl Martillo con Mancuernas', muscle: 'Brazos', equip: 'Mancuernas', prev: '16kg x 10', defaultKg: 16, defaultReps: 10 },
       { id: 'tricep_rope', name: 'Extensión de Tríceps en Polea', muscle: 'Brazos', equip: 'Polea', prev: '25kg x 12', defaultKg: 25, defaultReps: 12 },
-      { id: 'bicep_bar', name: 'Curl de Bíceps con Barra Z', muscle: 'Brazos', equip: 'Barra Z', prev: '32.5kg x 10', defaultKg: 32.5, defaultReps: 10 }
+      { id: 'bicep_bar', name: 'Curl de Bíceps con Barra Z', muscle: 'Brazos', equip: 'Barra Z', prev: '32.5kg x 10', defaultKg: 32.5, defaultReps: 10 },
+      { id: 'bench_db', name: 'Press de Banca con Mancuernas', muscle: 'Pecho', equip: 'Mancuernas', prev: 'Sin historial', defaultKg: 0, defaultReps: 10 },
+      { id: 'incline_bar', name: 'Press Inclinado con Barra', muscle: 'Pecho', equip: 'Barra', prev: 'Sin historial', defaultKg: 0, defaultReps: 10 },
+      { id: 'chest_press_machine', name: 'Press de Pecho en Máquina', muscle: 'Pecho', equip: 'Máquina', prev: 'Sin historial', defaultKg: 0, defaultReps: 10 },
+      { id: 'push_up', name: 'Flexiones', muscle: 'Pecho', equip: 'Peso Corporal', prev: 'Sin historial', defaultKg: 0, defaultReps: 10 },
+      { id: 'low_cable_fly', name: 'Aperturas en Polea Baja', muscle: 'Pecho', equip: 'Polea', prev: 'Sin historial', defaultKg: 0, defaultReps: 10 },
+      { id: 'one_arm_db_row', name: 'Remo con Mancuerna a una Mano', muscle: 'Espalda', equip: 'Mancuernas', prev: 'Sin historial', defaultKg: 0, defaultReps: 10 },
+      { id: 'chest_supported_row', name: 'Remo con Pecho Apoyado', muscle: 'Espalda', equip: 'Máquina', prev: 'Sin historial', defaultKg: 0, defaultReps: 10 },
+      { id: 'straight_arm_pulldown', name: 'Jalón con Brazos Rectos', muscle: 'Espalda', equip: 'Polea', prev: 'Sin historial', defaultKg: 0, defaultReps: 10 },
+      { id: 'face_pull', name: 'Face Pull', muscle: 'Espalda', equip: 'Polea', prev: 'Sin historial', defaultKg: 0, defaultReps: 10 },
+      { id: 'deadlift', name: 'Peso Muerto', muscle: 'Espalda', equip: 'Barra', prev: 'Sin historial', defaultKg: 0, defaultReps: 8 },
+      { id: 'romanian_deadlift', name: 'Peso Muerto Rumano', muscle: 'Piernas', equip: 'Barra', prev: 'Sin historial', defaultKg: 0, defaultReps: 10 },
+      { id: 'leg_extension', name: 'Extensión de Cuádriceps', muscle: 'Piernas', equip: 'Máquina', prev: 'Sin historial', defaultKg: 0, defaultReps: 12 },
+      { id: 'hip_thrust', name: 'Hip Thrust', muscle: 'Piernas', equip: 'Barra', prev: 'Sin historial', defaultKg: 0, defaultReps: 10 },
+      { id: 'goblet_squat', name: 'Sentadilla Goblet', muscle: 'Piernas', equip: 'Mancuernas', prev: 'Sin historial', defaultKg: 0, defaultReps: 10 },
+      { id: 'hack_squat', name: 'Sentadilla Hack', muscle: 'Piernas', equip: 'Máquina', prev: 'Sin historial', defaultKg: 0, defaultReps: 10 },
+      { id: 'adductor_machine', name: 'Aductores en Máquina', muscle: 'Piernas', equip: 'Máquina', prev: 'Sin historial', defaultKg: 0, defaultReps: 12 },
+      { id: 'seated_calf_raise', name: 'Elevación de Gemelos Sentado', muscle: 'Piernas', equip: 'Máquina', prev: 'Sin historial', defaultKg: 0, defaultReps: 12 },
+      { id: 'arnold_press', name: 'Press Arnold', muscle: 'Hombros', equip: 'Mancuernas', prev: 'Sin historial', defaultKg: 0, defaultReps: 10 },
+      { id: 'front_raise', name: 'Elevaciones Frontales', muscle: 'Hombros', equip: 'Mancuernas', prev: 'Sin historial', defaultKg: 0, defaultReps: 12 },
+      { id: 'cable_lateral_raise', name: 'Elevación Lateral en Polea', muscle: 'Hombros', equip: 'Polea', prev: 'Sin historial', defaultKg: 0, defaultReps: 12 },
+      { id: 'preacher_curl', name: 'Curl Predicador', muscle: 'Brazos', equip: 'Máquina', prev: 'Sin historial', defaultKg: 0, defaultReps: 10 },
+      { id: 'incline_db_curl', name: 'Curl Inclinado con Mancuernas', muscle: 'Brazos', equip: 'Mancuernas', prev: 'Sin historial', defaultKg: 0, defaultReps: 10 },
+      { id: 'overhead_tricep_extension', name: 'Extensión de Tríceps sobre la Cabeza', muscle: 'Brazos', equip: 'Polea', prev: 'Sin historial', defaultKg: 0, defaultReps: 10 },
+      { id: 'skull_crusher', name: 'Extensión de Tríceps Tumbado', muscle: 'Brazos', equip: 'Barra Z', prev: 'Sin historial', defaultKg: 0, defaultReps: 10 },
+      { id: 'close_grip_bench', name: 'Press de Banca con Agarre Cerrado', muscle: 'Brazos', equip: 'Barra', prev: 'Sin historial', defaultKg: 0, defaultReps: 10 }
     ];
 
     function getRoundExerciseAvatar(muscle) {
@@ -719,21 +744,48 @@ const EXERCISE_CATALOG = [
         return;
       }
 
-      const remoteWorkouts = data.map(workout => ({
-        id: `supabase-${workout.id}`,
-        supabaseId: workout.id,
-        user: 'Tú',
-        date: workout.workout_date,
-        title: workout.title,
-        duration: `${workout.duration_minutes || 0}min`,
-        volumeKg: Number(workout.volume_kg) || 0,
-        setsCount: workout.sets_count || 0,
-        muscles: [...new Set((workout.workout_sets || []).map(set => set.muscle).filter(Boolean))],
-        summaryLines: [...new Set((workout.workout_sets || []).map(set => `${set.exercise_name} (${set.weight_kg}kg x ${set.reps})`))],
-        note: workout.notes || '',
-        photoUrl: workout.photo_url || '',
-        likes: 1
-      }));
+      const remoteWorkouts = data.map(workout => {
+        const setsByExercise = new Map();
+        const workoutSets = Array.isArray(workout.workout_sets) ? workout.workout_sets : [];
+        workoutSets
+          .filter(set => set.completed !== false)
+          .sort((a, b) => (Number(a.set_number) || 0) - (Number(b.set_number) || 0))
+          .forEach(set => {
+            const name = set.exercise_name || 'Ejercicio';
+            if (!setsByExercise.has(name)) setsByExercise.set(name, []);
+            setsByExercise.get(name).push({
+              kg: Number(set.weight_kg) || 0,
+              reps: Number(set.reps) || 0
+            });
+          });
+        const catalog = typeof getExerciseCatalog === 'function' ? getExerciseCatalog() : [];
+        const exerciseDetails = [...setsByExercise.entries()].map(([name, sets]) => ({
+          id: catalog.find(exercise => exercise.name === name)?.id || '',
+          name,
+          muscle: workoutSets.find(set => set.exercise_name === name)?.muscle || '',
+          sets
+        }));
+        const summaryLines = exerciseDetails.map(exercise => {
+          const bestKg = Math.max(...exercise.sets.map(set => set.kg), 0);
+          return `${exercise.sets.length}x ${exercise.name} (${bestKg}kg)`;
+        });
+        return {
+          id: `supabase-${workout.id}`,
+          supabaseId: workout.id,
+          user: 'Tú',
+          date: workout.workout_date,
+          title: workout.title,
+          duration: `${workout.duration_minutes || 0}min`,
+          volumeKg: Number(workout.volume_kg) || 0,
+          setsCount: workout.sets_count || 0,
+          muscles: [...new Set(exerciseDetails.map(exercise => exercise.muscle).filter(Boolean))],
+          summaryLines,
+          exerciseDetails,
+          note: workout.notes || '',
+          photoUrl: workout.photo_url || '',
+          likes: 1
+        };
+      });
 
       const localRemoteIds = new Set(appState.workoutFeed.map(workout => workout.supabaseId).filter(Boolean));
       appState.workoutFeed.push(...remoteWorkouts.filter(workout => !localRemoteIds.has(workout.supabaseId)));
@@ -1766,8 +1818,12 @@ const EXERCISE_CATALOG = [
       return `${date.getFullYear()}-${Math.ceil((((date - yearStart) / 86400000) + 1) / 7)}`;
     }
 
+    function isOwnWorkoutFeedEntry(workout) {
+      return String(workout?.user || '').startsWith('Tú');
+    }
+
     function isWorkoutDay(dateStr) {
-      return appState.workoutFeed.some(w => w.date === dateStr && w.user.startsWith('Tú'));
+      return appState.workoutFeed.some(w => w.date === dateStr && isOwnWorkoutFeedEntry(w));
     }
 
     function isStreakDay(dateStr) {

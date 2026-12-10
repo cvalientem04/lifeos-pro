@@ -3,9 +3,9 @@
     // =========================================================================
     function renderHomeView() {
       const day = getDayData(currentDate);
-      const myWorkoutsToday = appState.workoutFeed.filter(w => w.date === currentDate && w.user.startsWith('Tú'));
+      const myWorkoutsToday = appState.workoutFeed.filter(w => w.date === currentDate && isOwnWorkoutFeedEntry(w));
       document.getElementById('homeGymStat').textContent = myWorkoutsToday.length > 0
-        ? `${myWorkoutsToday[0].volumeKg.toLocaleString()} kg`
+        ? `${(Number(myWorkoutsToday[0].volumeKg) || 0).toLocaleString()} kg`
         : '0 kg hoy';
 
       document.getElementById('homeStepsStat').textContent = `${(day.steps || 0).toLocaleString()} pasos`;
@@ -36,8 +36,8 @@
         <div class="home-workout-card studio-card rounded-2xl p-4 space-y-3">
           <div class="flex items-center justify-between">
             <div>
-              <span class="text-xs font-extrabold text-white">${w.user}</span>
-              <span class="text-[11px] text-slate-400 block capitalize">${formatHumanDate(w.date)}</span>
+              <span class="text-xs font-extrabold text-white">${w.user || 'Entrenamiento'}</span>
+              <span class="text-[11px] text-slate-400 block capitalize">${formatHumanDate(w.date || currentDate)}</span>
             </div>
             <button onclick="likeFeedWorkout(${w.id})" class="home-workout-like px-3 py-1 rounded-xl bg-slate-900 text-emerald-400 text-xs font-bold border border-slate-800">
               💪🏼 ${w.likes || 0}
@@ -45,11 +45,11 @@
           </div>
           <div class="home-workout-summary bg-slate-900/90 border border-slate-800 rounded-2xl p-3.5 flex items-center justify-between gap-3">
             <div class="space-y-1 min-w-0 flex-1">
-              <h4 class="text-base font-extrabold text-white">${w.title}</h4>
+              <h4 class="text-base font-extrabold text-white">${w.title || 'Entrenamiento'}</h4>
               <div class="flex gap-3 text-xs font-mono text-slate-400 pb-1">
-                <span>⏱️ ${w.duration}</span>
-                <span>📦 <b class="text-emerald-400">${w.volumeKg.toLocaleString()} kg</b></span>
-                <span>✔ ${w.setsCount} series</span>
+                <span>⏱️ ${w.duration || '—'}</span>
+                <span>📦 <b class="text-emerald-400">${(Number(w.volumeKg) || 0).toLocaleString()} kg</b></span>
+                <span>✔ ${Number(w.setsCount) || 0} series</span>
               </div>
               ${(w.summaryLines || []).map(l => `<p class="text-xs text-slate-300 truncate">• ${l}</p>`).join('')}
             </div>
@@ -547,7 +547,7 @@
         const iso = d.toISOString().split('T')[0];
         const day = getDayData(iso);
         const tc = (day.turkeys.fedMorning ? 1 : 0) + (day.turkeys.waterGiven ? 1 : 0) + (day.turkeys.fedEvening ? 1 : 0);
-        const wDone = appState.workoutFeed.some(w => w.date === iso && w.user.startsWith('Tú'));
+        const wDone = appState.workoutFeed.some(w => w.date === iso && isOwnWorkoutFeedEntry(w));
         if (tc >= 2 || wDone || day.steps >= 6000) goodDays++;
 
         rows.push(`
@@ -573,7 +573,7 @@
       const day = getDayData(currentDate);
       document.getElementById('journalDateLabel').textContent = formatHumanDate(currentDate);
       const tc = (day.turkeys.fedMorning ? 1 : 0) + (day.turkeys.waterGiven ? 1 : 0) + (day.turkeys.fedEvening ? 1 : 0);
-      const wToday = appState.workoutFeed.find(w => w.date === currentDate && w.user.startsWith('Tú'));
+      const wToday = appState.workoutFeed.find(w => w.date === currentDate && isOwnWorkoutFeedEntry(w));
 
       document.getElementById('journalTodayAttachedBadges').innerHTML = `
         <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-[11px] font-bold">🏋️ ${wToday ? wToday.title + ' (' + wToday.volumeKg + 'kg)' : 'Sin gym'}</span>
@@ -595,7 +595,7 @@
       histBox.innerHTML = dates.map(dStr => {
         const dObj = appState.days[dStr];
         const tCount = (dObj.turkeys.fedMorning ? 1 : 0) + (dObj.turkeys.waterGiven ? 1 : 0) + (dObj.turkeys.fedEvening ? 1 : 0);
-        const wDay = appState.workoutFeed.find(w => w.date === dStr && w.user.startsWith('Tú'));
+        const wDay = appState.workoutFeed.find(w => w.date === dStr && isOwnWorkoutFeedEntry(w));
         const spent = (dObj.expenses || []).reduce((a, b) => a + Number(b.amount || 0), 0);
 
         return `
