@@ -1,11 +1,12 @@
 <!DOCTYPE html>
 <html lang="es" class="dark">
+
 <head>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
-  const supabaseUrl = 'https://upguromuvzoueznxpavz.supabase.co';
-  const supabaseKey = 'sb_publishable_n1LW5oSdlZ9oRMeaoosCnQ_2T-1f9YA';
-  const lifeosSupabase = window.supabase.createClient(supabaseUrl, supabaseKey);
+    const supabaseUrl = 'https://upguromuvzoueznxpavz.supabase.co';
+    const supabaseKey = 'sb_publishable_n1LW5oSdlZ9oRMeaoosCnQ_2T-1f9YA';
+    const lifeosSupabase = window.supabase.createClient(supabaseUrl, supabaseKey);
   </script>
 
   <meta charset="UTF-8">
@@ -16,14 +17,16 @@
   <meta name="apple-mobile-web-app-title" content="LifeOS">
   <meta name="theme-color" content="#070a0f">
   <link rel="icon" type="image/png" href="img/app-icon-192.png?v=20261226-2350">
-  <link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=20261226-2350">
+  <link rel="apple-touch-icon" href="img/app-icon-512.png?v=20261226-2350">
   <link rel="manifest" href="manifest.json?v=20261226-2350">
   <title>LifeOS 5.5 — Performance Studio, Live GPS & Family OS</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap"
+    rel="stylesheet">
   <!-- Leaflet CSS & JS -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -44,14 +47,17 @@
 
   <link rel="stylesheet" href="css/app.css?v=20261226-2350">
 </head>
+
 <body class="min-h-screen pb-24 lg:pb-10 flex flex-col lg:flex-row">
   <div id="headerScrollShade" class="header-scroll-shade" aria-hidden="true"></div>
 
   <!-- ================= SIDEBAR ORDENADOR ================= -->
-  <aside class="hidden lg:flex lg:w-64 bg-[#0b0f17] border-r border-slate-800/80 flex-col justify-between p-4 lg:fixed lg:h-screen z-30">
+  <aside
+    class="hidden lg:flex lg:w-64 bg-[#0b0f17] border-r border-slate-800/80 flex-col justify-between p-4 lg:fixed lg:h-screen z-30">
     <div>
       <div class="flex items-center gap-2.5 mb-6 px-1">
-        <div class="logo-shell w-9 h-9 rounded-xl flex items-center justify-center shadow-lg overflow-hidden"><img src="img/Logo_aplicacion.webp" alt="Logo LifeOS" class="logo-mark header-logo-img rounded-lg"></div>
+        <div class="logo-shell w-9 h-9 rounded-xl flex items-center justify-center shadow-lg overflow-hidden"><img
+            src="img/Logo_aplicacion.webp" alt="Logo LifeOS" class="logo-mark header-logo-img rounded-lg"></div>
         <div>
           <h1 class="text-base font-extrabold text-white leading-none">LifeOS 5.5</h1>
           <span class="text-[10px] text-emerald-400 font-semibold">Performance Studio</span>
@@ -61,112 +67,140 @@
       <div class="mb-5">
         <label class="text-[10px] font-bold uppercase text-slate-500 block mb-1.5 px-1">Filtro de Interfaz</label>
         <div class="grid grid-cols-3 gap-1 bg-slate-900 p-1 rounded-xl border border-slate-800 text-[11px] font-bold">
-          <button onclick="setAppMode('ALL')" id="mode-btn-ALL" class="py-1.5 rounded-lg bg-emerald-500 text-slate-950">Todo</button>
-          <button onclick="setAppMode('CLUB')" id="mode-btn-CLUB" class="py-1.5 rounded-lg text-slate-400 hover:text-white">🏋️ Gym</button>
-          <button onclick="setAppMode('HOME')" id="mode-btn-HOME" class="py-1.5 rounded-lg text-slate-400 hover:text-white">🏠 Casa</button>
+          <button onclick="setAppMode('ALL')" id="mode-btn-ALL"
+            class="py-1.5 rounded-lg bg-emerald-500 text-slate-950">Todo</button>
+          <button onclick="setAppMode('CLUB')" id="mode-btn-CLUB"
+            class="py-1.5 rounded-lg text-slate-400 hover:text-white">🏋️ Gym</button>
+          <button onclick="setAppMode('HOME')" id="mode-btn-HOME"
+            class="py-1.5 rounded-lg text-slate-400 hover:text-white">🏠 Casa</button>
         </div>
       </div>
 
       <nav class="space-y-1">
-        <button onclick="switchTab('home')" id="dtab-home" data-scope="ALL" class="side-nav-btn active w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-bold text-slate-300 hover:bg-slate-900 transition">
+        <button onclick="switchTab('home')" id="dtab-home" data-scope="ALL"
+          class="side-nav-btn active w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-bold text-slate-300 hover:bg-slate-900 transition">
           <span>🏠</span> <span>Resumen & Amigos</span>
         </button>
-        <button onclick="switchTab('gym')" id="dtab-gym" data-scope="CLUB" class="side-nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-bold text-slate-300 hover:bg-slate-900 transition">
+        <button onclick="switchTab('gym')" id="dtab-gym" data-scope="CLUB"
+          class="side-nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-bold text-slate-300 hover:bg-slate-900 transition">
           <span>🏋️</span> <span>Estudio de Fuerza</span>
         </button>
-        <button onclick="switchTab('bikemap')" id="dtab-bikemap" data-scope="CLUB" class="side-nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-bold text-slate-300 hover:bg-slate-900 transition">
+        <button onclick="switchTab('bikemap')" id="dtab-bikemap" data-scope="CLUB"
+          class="side-nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-bold text-slate-300 hover:bg-slate-900 transition">
           <span>🚴</span> <span>GPS Bici & Reloj</span>
         </button>
-        <button onclick="switchTab('hogar')" id="dtab-hogar" data-scope="HOME" class="side-nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-bold text-slate-300 hover:bg-slate-900 transition">
+        <button onclick="switchTab('hogar')" id="dtab-hogar" data-scope="HOME"
+          class="side-nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-bold text-slate-300 hover:bg-slate-900 transition">
           <span>🛒</span> <span>Cuidados y Gastos</span>
         </button>
-        <button onclick="switchTab('weekly')" id="dtab-weekly" data-scope="ALL" class="side-nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-bold text-slate-300 hover:bg-slate-900 transition">
+        <button onclick="switchTab('weekly')" id="dtab-weekly" data-scope="ALL"
+          class="side-nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-bold text-slate-300 hover:bg-slate-900 transition">
           <span>📊</span> <span>Balance Semanal</span>
         </button>
-        <button onclick="switchTab('journal')" id="dtab-journal" data-scope="ALL" class="side-nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-bold text-slate-300 hover:bg-slate-900 transition">
+        <button onclick="switchTab('journal')" id="dtab-journal" data-scope="ALL"
+          class="side-nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-bold text-slate-300 hover:bg-slate-900 transition">
           <span>📓</span> <span>Diario & Archivo</span>
         </button>
       </nav>
     </div>
 
     <div class="pt-3 border-t border-slate-800">
-      <button onclick="loadDemoData()" class="w-full py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 text-xs font-bold border border-slate-800">
+      <button onclick="loadDemoData()"
+        class="w-full py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 text-xs font-bold border border-slate-800">
         ✨ Cargar Demo 5 Días
       </button>
     </div>
   </aside>
 
   <!-- ================= BARRA INFERIOR MÓVIL ================= -->
-  <nav class="lg:hidden fixed bottom-3 left-3 right-3 z-40 bottom-dock rounded-3xl p-1.5 flex items-center justify-around">
+  <nav
+    class="lg:hidden fixed bottom-3 left-3 right-3 z-40 bottom-dock rounded-3xl p-1.5 flex items-center justify-around">
     <div id="ios-floating-bubble"></div>
-    <button onclick="switchTab('home')" id="mtab-home" data-scope="ALL" class="dock-btn active ios-spring flex-1 py-2 rounded-2xl flex flex-col items-center justify-center border border-transparent transition">
+    <button onclick="switchTab('home')" id="mtab-home" data-scope="ALL"
+      class="dock-btn active ios-spring flex-1 py-2 rounded-2xl flex flex-col items-center justify-center border border-transparent transition">
       <svg viewBox="0 0 24 24" class="dock-icon dock-icon-home" aria-hidden="true">
-        <g class="dock-icon-outline" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="m3 10 9-7 9 7"/>
-          <path d="M5.5 9v12h13V9"/>
+        <g class="dock-icon-outline" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+          stroke-linejoin="round">
+          <path d="m3 10 9-7 9 7" />
+          <path d="M5.5 9v12h13V9" />
         </g>
-        <path class="dock-icon-filled" fill="currentColor" d="M12 2.2 2 10l1.4 1.8 2.1-1.6V21.5h13V10.2l2.1 1.6L22 10 12 2.2Z"/>
+        <path class="dock-icon-filled" fill="currentColor"
+          d="M12 2.2 2 10l1.4 1.8 2.1-1.6V21.5h13V10.2l2.1 1.6L22 10 12 2.2Z" />
       </svg>
       <span class="dock-label">Inicio</span>
     </button>
-    <button onclick="switchTab('gym')" id="mtab-gym" data-scope="CLUB" class="dock-btn ios-spring flex-1 py-2 rounded-2xl flex flex-col items-center justify-center border border-transparent text-slate-400 transition">
+    <button onclick="switchTab('gym')" id="mtab-gym" data-scope="CLUB"
+      class="dock-btn ios-spring flex-1 py-2 rounded-2xl flex flex-col items-center justify-center border border-transparent text-slate-400 transition">
       <svg viewBox="0 0 48 48" class="dock-icon" aria-hidden="true">
-        <g class="dock-icon-outline" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M4 9h40M7 5v8M11 6v6M37 6v6M41 5v8"/>
-          <circle cx="24" cy="17" r="2.8"/>
-          <path d="m20 21 4 2 4-2m-8 0-3-3-3-8-3-1m17 12 3-3 3-8 3-1m-16 0 3-1 3 1m-7 10 1 8 3 2 3-2 1-8m-8 8-4 5 1 5-3 2m10-12 4 5-1 5 3 2"/>
+        <g class="dock-icon-outline" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"
+          stroke-linejoin="round">
+          <path d="M4 9h40M7 5v8M11 6v6M37 6v6M41 5v8" />
+          <circle cx="24" cy="17" r="2.8" />
+          <path
+            d="m20 21 4 2 4-2m-8 0-3-3-3-8-3-1m17 12 3-3 3-8 3-1m-16 0 3-1 3 1m-7 10 1 8 3 2 3-2 1-8m-8 8-4 5 1 5-3 2m10-12 4 5-1 5 3 2" />
         </g>
-        <g class="dock-icon-filled" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M4 9h40" stroke-width="2.8"/>
-          <path d="M7 5v8M11 6v6M37 6v6M41 5v8" stroke-width="3"/>
-          <circle cx="24" cy="17" r="2.8" fill="currentColor" stroke="none"/>
-          <path d="m20 21 4 2 4-2m-8 0-3-3-3-8-3-1m17 12 3-3 3-8 3-1m-16 0 3-1 3 1m-7 10 1 8 3 2 3-2 1-8m-8 8-4 5 1 5-3 2m10-12 4 5-1 5 3 2"/>
-          <path d="m20 21 4 2 4-2-1 8-3 2-3-2z" fill="currentColor" stroke="none"/>
+        <g class="dock-icon-filled" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"
+          stroke-linejoin="round">
+          <path d="M4 9h40" stroke-width="2.8" />
+          <path d="M7 5v8M11 6v6M37 6v6M41 5v8" stroke-width="3" />
+          <circle cx="24" cy="17" r="2.8" fill="currentColor" stroke="none" />
+          <path
+            d="m20 21 4 2 4-2m-8 0-3-3-3-8-3-1m17 12 3-3 3-8 3-1m-16 0 3-1 3 1m-7 10 1 8 3 2 3-2 1-8m-8 8-4 5 1 5-3 2m10-12 4 5-1 5 3 2" />
+          <path d="m20 21 4 2 4-2-1 8-3 2-3-2z" fill="currentColor" stroke="none" />
         </g>
       </svg>
       <span class="dock-label">Fuerza</span>
     </button>
-    <button onclick="switchTab('bikemap')" id="mtab-bikemap" data-scope="CLUB" class="dock-btn ios-spring flex-1 py-2 rounded-2xl flex flex-col items-center justify-center border border-transparent text-slate-400 transition">
+    <button onclick="switchTab('bikemap')" id="mtab-bikemap" data-scope="CLUB"
+      class="dock-btn ios-spring flex-1 py-2 rounded-2xl flex flex-col items-center justify-center border border-transparent text-slate-400 transition">
       <svg viewBox="0 0 24 24" class="dock-icon" aria-hidden="true">
-        <g class="dock-icon-outline" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="5" cy="17" r="3.2"/>
-          <circle cx="19" cy="17" r="3.2"/>
-          <path d="m5 17 4.2-7h4.2l5.6 7h-7.5l-2.3-7m5.7 0h3.2l1.1 2.3M8 7.2h3.4"/>
+        <g class="dock-icon-outline" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"
+          stroke-linejoin="round">
+          <circle cx="5" cy="17" r="3.2" />
+          <circle cx="19" cy="17" r="3.2" />
+          <path d="m5 17 4.2-7h4.2l5.6 7h-7.5l-2.3-7m5.7 0h3.2l1.1 2.3M8 7.2h3.4" />
         </g>
-        <g class="dock-icon-filled" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="5" cy="17" r="3.2"/>
-          <circle cx="19" cy="17" r="3.2"/>
-          <path d="m5 17 4.2-7h4.2l5.6 7h-7.5l-2.3-7m5.7 0h3.2l1.1 2.3M8 7.2h3.4"/>
-          <circle cx="12" cy="17" r="1.1" fill="currentColor" stroke="none"/>
+        <g class="dock-icon-filled" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+          stroke-linejoin="round">
+          <circle cx="5" cy="17" r="3.2" />
+          <circle cx="19" cy="17" r="3.2" />
+          <path d="m5 17 4.2-7h4.2l5.6 7h-7.5l-2.3-7m5.7 0h3.2l1.1 2.3M8 7.2h3.4" />
+          <circle cx="12" cy="17" r="1.1" fill="currentColor" stroke="none" />
         </g>
       </svg>
       <span class="dock-label">Bici</span>
     </button>
-    <button onclick="switchTab('hogar')" id="mtab-hogar" data-scope="HOME" class="dock-btn ios-spring flex-1 py-2 rounded-2xl flex flex-col items-center justify-center border border-transparent text-slate-400 transition">
+    <button onclick="switchTab('hogar')" id="mtab-hogar" data-scope="HOME"
+      class="dock-btn ios-spring flex-1 py-2 rounded-2xl flex flex-col items-center justify-center border border-transparent text-slate-400 transition">
       <svg viewBox="0 0 24 24" class="dock-icon" aria-hidden="true">
-        <g class="dock-icon-outline" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M2.5 3h2.2l2.1 12.2a2 2 0 0 0 2 1.7h9.4a2 2 0 0 0 2-1.6l1.5-8.1H5.4"/>
-          <circle cx="9" cy="20" r="1"/>
-          <circle cx="18" cy="20" r="1"/>
+        <g class="dock-icon-outline" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"
+          stroke-linejoin="round">
+          <path d="M2.5 3h2.2l2.1 12.2a2 2 0 0 0 2 1.7h9.4a2 2 0 0 0 2-1.6l1.5-8.1H5.4" />
+          <circle cx="9" cy="20" r="1" />
+          <circle cx="18" cy="20" r="1" />
         </g>
-        <g class="dock-icon-filled" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M2.5 3h2.2l2.1 12.2a2 2 0 0 0 2 1.7h9.4a2 2 0 0 0 2-1.6l1.5-8.1H5.4l-.4-2H2.5Z"/>
-          <circle cx="9" cy="20" r="1.5"/>
-          <circle cx="18" cy="20" r="1.5"/>
+        <g class="dock-icon-filled" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"
+          stroke-linejoin="round">
+          <path d="M2.5 3h2.2l2.1 12.2a2 2 0 0 0 2 1.7h9.4a2 2 0 0 0 2-1.6l1.5-8.1H5.4l-.4-2H2.5Z" />
+          <circle cx="9" cy="20" r="1.5" />
+          <circle cx="18" cy="20" r="1.5" />
         </g>
       </svg>
       <span class="dock-label">Hogar</span>
     </button>
-    <button onclick="switchTab('journal')" id="mtab-journal" data-scope="ALL" class="dock-btn ios-spring flex-1 py-2 rounded-2xl flex flex-col items-center justify-center border border-transparent text-slate-400 transition">
+    <button onclick="switchTab('journal')" id="mtab-journal" data-scope="ALL"
+      class="dock-btn ios-spring flex-1 py-2 rounded-2xl flex flex-col items-center justify-center border border-transparent text-slate-400 transition">
       <svg viewBox="0 0 24 24" class="dock-icon" aria-hidden="true">
-        <g class="dock-icon-outline" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="6" y="3" width="15" height="18" rx="1.8"/>
-          <path d="M4 6h4M4 10h4M4 14h4M4 18h4M10 7h7M10 11h7"/>
+        <g class="dock-icon-outline" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"
+          stroke-linejoin="round">
+          <rect x="6" y="3" width="15" height="18" rx="1.8" />
+          <path d="M4 6h4M4 10h4M4 14h4M4 18h4M10 7h7M10 11h7" />
         </g>
-        <g class="dock-icon-filled" fill="currentColor" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="6" y="3" width="15" height="18" rx="1.8"/>
-          <path d="M4 6h4M4 10h4M4 14h4M4 18h4" fill="none"/>
-          <path d="M10 7h7M10 11h7" fill="none" stroke="#111827" stroke-width="1.2"/>
+        <g class="dock-icon-filled" fill="currentColor" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"
+          stroke-linejoin="round">
+          <rect x="6" y="3" width="15" height="18" rx="1.8" />
+          <path d="M4 6h4M4 10h4M4 14h4M4 18h4" fill="none" />
+          <path d="M10 7h7M10 11h7" fill="none" stroke="#111827" stroke-width="1.2" />
         </g>
       </svg>
       <span class="dock-label">Diario</span>
@@ -181,51 +215,67 @@
       <!-- Fila 1: Marca + Racha + Botón de Voz -->
       <div class="lifeos-header-row flex items-center justify-between gap-2">
         <div class="lifeos-header-brand flex items-center gap-2.5 min-w-0">
-          <span class="logo-shell header-logo-squircle shrink-0 overflow-hidden"><img src="img/Logo_aplicacion.webp" alt="Logo LifeOS" class="logo-mark header-logo-img"></span>
+          <span class="logo-shell header-logo-squircle shrink-0 overflow-hidden"><img src="img/Logo_aplicacion.webp"
+              alt="Logo LifeOS" class="logo-mark header-logo-img"></span>
           <div class="min-w-0 truncate">
-            <h2 class="lifeos-brand-title text-white leading-tight truncate">LifeOS <span class="brand-pro">Pro</span></h2>
+            <h2 class="lifeos-brand-title text-white leading-tight truncate">LifeOS <span class="brand-pro">Pro</span>
+            </h2>
             <p id="headerReadableDate" class="lifeos-brand-date truncate">Hoy (Sáb, 26 dic)</p>
           </div>
         </div>
 
         <div class="header-floating-left flex items-center justify-end shrink-0">
           <div class="lifeos-header-streak header-floating-streak flex items-center justify-end shrink-0">
-            <button type="button" onclick="switchTab('weekly')" class="header-action header-pill header-float header-streak-pill flex items-center">
+            <button type="button" onclick="switchTab('weekly')"
+              class="header-action header-pill header-float header-streak-pill flex items-center">
               <svg viewBox="0 0 24 24" class="header-streak-flame" aria-hidden="true">
                 <defs>
                   <linearGradient id="lifeosFlameOuter" x1="0.5" y1="0" x2="0.5" y2="1">
-                    <stop offset="0%" stop-color="#ffbe55"/>
-                    <stop offset="48%" stop-color="#ff7a22"/>
-                    <stop offset="100%" stop-color="#d94612"/>
+                    <stop offset="0%" stop-color="#ffbe55" />
+                    <stop offset="48%" stop-color="#ff7a22" />
+                    <stop offset="100%" stop-color="#d94612" />
                   </linearGradient>
                   <linearGradient id="lifeosFlameInner" x1="0.5" y1="0" x2="0.5" y2="1">
-                    <stop offset="0%" stop-color="#fff4b8"/>
-                    <stop offset="100%" stop-color="#ffaa2c"/>
+                    <stop offset="0%" stop-color="#fff4b8" />
+                    <stop offset="100%" stop-color="#ffaa2c" />
                   </linearGradient>
                 </defs>
-                <path d="M12.7 2.4c.5 2.7-1.1 4.6-2.5 6.2-.9 1-1.7 2-1.8 3.2-.8-.6-1.2-1.5-1.3-2.5C5.2 11 4.6 13.1 4.6 14.8 4.6 18.8 7.9 22 12 22s7.4-3.2 7.4-7.2c0-4.3-2.6-6.9-4.1-8.8-.8-1-1.6-2.2-2.6-3.6Z" fill="url(#lifeosFlameOuter)"/>
-                <path d="M12.2 10.6c.4 1.6-.6 2.8-1.4 3.8-.8 1-1.2 1.8-1.2 2.9 0 1.8 1.3 3.2 2.9 3.2s2.9-1.4 2.9-3.2c0-2-1.1-3.3-2-4.6-.5-.7-.9-1.3-1.2-2.1Z" fill="url(#lifeosFlameInner)"/>
+                <path
+                  d="M12.7 2.4c.5 2.7-1.1 4.6-2.5 6.2-.9 1-1.7 2-1.8 3.2-.8-.6-1.2-1.5-1.3-2.5C5.2 11 4.6 13.1 4.6 14.8 4.6 18.8 7.9 22 12 22s7.4-3.2 7.4-7.2c0-4.3-2.6-6.9-4.1-8.8-.8-1-1.6-2.2-2.6-3.6Z"
+                  fill="url(#lifeosFlameOuter)" />
+                <path
+                  d="M12.2 10.6c.4 1.6-.6 2.8-1.4 3.8-.8 1-1.2 1.8-1.2 2.9 0 1.8 1.3 3.2 2.9 3.2s2.9-1.4 2.9-3.2c0-2-1.1-3.3-2-4.6-.5-.7-.9-1.3-1.2-2.1Z"
+                  fill="url(#lifeosFlameInner)" />
               </svg>
-              <span class="header-streak-text"><span id="topStreakNum">14</span><span class="header-streak-unit"> d</span></span>
+              <span class="header-streak-text"><span id="topStreakNum">14</span><span class="header-streak-unit">
+                  d</span></span>
             </button>
           </div>
-          <button type="button" onclick="toggleGhostMode()" id="ghostModeButton" aria-label="Modo fantasma" class="header-action header-icon header-float header-glass-orb header-ghost-btn flex items-center justify-center transition" title="Disponible al llegar a 5.000 pasos">
-            <svg viewBox="0 0 24 24" class="header-orb-icon header-orb-icon-ghost" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M5.6 18.8v-7.6a6.4 6.4 0 0 1 12.8 0v7.6c0 .8-.9 1.2-1.5.7l-1-.8a1.2 1.2 0 0 0-1.5 0l-.8.7a1.2 1.2 0 0 1-1.5 0l-.8-.7a1.2 1.2 0 0 0-1.5 0l-1 .8c-.6.5-1.5.1-1.5-.7Z"/>
-              <circle cx="9.6" cy="11.2" r="0.95" fill="currentColor" stroke="none"/>
-              <circle cx="14.4" cy="11.2" r="0.95" fill="currentColor" stroke="none"/>
+          <button type="button" onclick="toggleGhostMode()" id="ghostModeButton" aria-label="Modo fantasma"
+            class="header-action header-icon header-float header-glass-orb header-ghost-btn flex items-center justify-center transition"
+            title="Disponible al llegar a 5.000 pasos">
+            <svg viewBox="0 0 24 24" class="header-orb-icon header-orb-icon-ghost" aria-hidden="true" fill="none"
+              stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+              <path
+                d="M5.6 18.8v-7.6a6.4 6.4 0 0 1 12.8 0v7.6c0 .8-.9 1.2-1.5.7l-1-.8a1.2 1.2 0 0 0-1.5 0l-.8.7a1.2 1.2 0 0 1-1.5 0l-.8-.7a1.2 1.2 0 0 0-1.5 0l-1 .8c-.6.5-1.5.1-1.5-.7Z" />
+              <circle cx="9.6" cy="11.2" r="0.95" fill="currentColor" stroke="none" />
+              <circle cx="14.4" cy="11.2" r="0.95" fill="currentColor" stroke="none" />
             </svg>
           </button>
         </div>
         <div class="lifeos-header-actions header-floating-actions flex items-center justify-end shrink-0">
-          <button type="button" onclick="openVoiceModal('GLOBAL')" aria-label="Abrir comandos de voz" title="Voz" class="header-action header-icon header-float header-glass-orb header-mic-btn flex items-center justify-center">
-            <svg viewBox="0 0 24 24" class="header-orb-icon header-orb-icon-mic" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <button type="button" onclick="openVoiceModal('GLOBAL')" aria-label="Abrir comandos de voz" title="Voz"
+            class="header-action header-icon header-float header-glass-orb header-mic-btn flex items-center justify-center">
+            <svg viewBox="0 0 24 24" class="header-orb-icon header-orb-icon-mic" aria-hidden="true" fill="none"
+              stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
               <rect x="9" y="3.5" width="6" height="10.2" rx="3"></rect>
               <path d="M6.2 10.6a5.8 5.8 0 0 0 11.6 0M12 16.4V20M9 20h6"></path>
             </svg>
           </button>
-          <button type="button" onclick="openAuthModal()" id="authHeaderButton" aria-label="Abrir cuenta" title="Cuenta" class="header-action header-icon header-float header-glass-orb header-user-btn flex items-center justify-center">
-            <svg viewBox="0 0 24 24" class="header-orb-icon header-orb-icon-user" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <button type="button" onclick="openAuthModal()" id="authHeaderButton" aria-label="Abrir cuenta" title="Cuenta"
+            class="header-action header-icon header-float header-glass-orb header-user-btn flex items-center justify-center">
+            <svg viewBox="0 0 24 24" class="header-orb-icon header-orb-icon-user" aria-hidden="true" fill="none"
+              stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="8.2" r="3.4"></circle>
               <path d="M5.4 19.2c.6-3.2 3.3-5.2 6.6-5.2s6 2 6.6 5.2H5.4Z"></path>
             </svg>
@@ -238,42 +288,49 @@
         <div class="header-date-bar w-full">
           <button type="button" onclick="changeDay(-1)" aria-label="Día anterior" class="header-date-nav-btn shrink-0">
             <svg viewBox="0 0 24 24" class="header-date-chevron" aria-hidden="true">
-              <path d="M14.5 6.5 9 12l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M14.5 6.5 9 12l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.6"
+                stroke-linecap="round" stroke-linejoin="round" />
             </svg>
           </button>
           <div class="header-date-display-wrap">
             <span id="currentDateDisplay" class="header-date-display">--/--/----</span>
-            <input type="date" id="currentDatePicker" aria-label="Elegir fecha" onclick="if (this.showPicker) this.showPicker()" onchange="onDateChange(this.value)" class="date-picker header-date-input">
+            <input type="date" id="currentDatePicker" aria-label="Elegir fecha"
+              onclick="if (this.showPicker) this.showPicker()" onchange="onDateChange(this.value)"
+              class="date-picker header-date-input">
           </div>
           <button type="button" onclick="changeDay(1)" aria-label="Día siguiente" class="header-date-nav-btn shrink-0">
             <svg viewBox="0 0 24 24" class="header-date-chevron" aria-hidden="true">
-              <path d="M9.5 6.5 15 12l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M9.5 6.5 15 12l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.6"
+                stroke-linecap="round" stroke-linejoin="round" />
             </svg>
           </button>
         </div>
 
         <!-- Selector Todo / Gym / Casa repartido en 3 columnas iguales y centrado -->
         <div class="header-mode-switch grid grid-cols-3 w-full text-center">
-          <button type="button" onclick="setAppMode('ALL')" id="top-mode-ALL" class="header-mode-btn is-active truncate">
+          <button type="button" onclick="setAppMode('ALL')" id="top-mode-ALL"
+            class="header-mode-btn is-active truncate">
             <span>Todo</span>
           </button>
           <button type="button" onclick="setAppMode('CLUB')" id="top-mode-CLUB" class="header-mode-btn truncate">
-            <svg viewBox="0 0 26 16" class="header-mode-icon header-mode-icon-gym" aria-hidden="true" fill="currentColor">
-              <rect x="0.5" y="6.6" width="2.2" height="2.8" rx="0.9"/>
-              <rect x="3.2" y="3.2" width="2.6" height="9.6" rx="1.1"/>
-              <rect x="6.5" y="1.6" width="2.9" height="12.8" rx="1.2"/>
-              <rect x="9.2" y="6.8" width="7.6" height="2.4" rx="0.8"/>
-              <rect x="16.6" y="1.6" width="2.9" height="12.8" rx="1.2"/>
-              <rect x="20.2" y="3.2" width="2.6" height="9.6" rx="1.1"/>
-              <rect x="23.3" y="6.6" width="2.2" height="2.8" rx="0.9"/>
+            <svg viewBox="0 0 26 16" class="header-mode-icon header-mode-icon-gym" aria-hidden="true"
+              fill="currentColor">
+              <rect x="0.5" y="6.6" width="2.2" height="2.8" rx="0.9" />
+              <rect x="3.2" y="3.2" width="2.6" height="9.6" rx="1.1" />
+              <rect x="6.5" y="1.6" width="2.9" height="12.8" rx="1.2" />
+              <rect x="9.2" y="6.8" width="7.6" height="2.4" rx="0.8" />
+              <rect x="16.6" y="1.6" width="2.9" height="12.8" rx="1.2" />
+              <rect x="20.2" y="3.2" width="2.6" height="9.6" rx="1.1" />
+              <rect x="23.3" y="6.6" width="2.2" height="2.8" rx="0.9" />
             </svg>
             <span>Gym</span>
           </button>
           <button type="button" onclick="setAppMode('HOME')" id="top-mode-HOME" class="header-mode-btn truncate">
-            <svg viewBox="0 0 24 24" class="header-mode-icon header-mode-icon-home" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M3 10.6 12 3.5l9 7.1"/>
-              <path d="M5.5 9.2V19a1.2 1.2 0 0 0 1.2 1.2h10.6a1.2 1.2 0 0 0 1.2-1.2V9.2"/>
-              <path d="M9.8 20.2v-5.2a1 1 0 0 1 1-1h2.4a1 1 0 0 1 1 1v5.2"/>
+            <svg viewBox="0 0 24 24" class="header-mode-icon header-mode-icon-home" aria-hidden="true" fill="none"
+              stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 10.6 12 3.5l9 7.1" />
+              <path d="M5.5 9.2V19a1.2 1.2 0 0 0 1.2 1.2h10.6a1.2 1.2 0 0 0 1.2-1.2V9.2" />
+              <path d="M9.8 20.2v-5.2a1 1 0 0 1 1-1h2.4a1 1 0 0 1 1 1v5.2" />
             </svg>
             <span>Casa</span>
           </button>
@@ -281,7 +338,8 @@
       </div>
     </header>
     <!-- BANNER SI HAY UN ENTRENAMIENTO EN CURSO Y SALES DE LA PESTAÑA -->
-    <div id="minimizedWorkoutBanner" onclick="switchTab('gym')" class="hidden cursor-pointer bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 px-4 py-2.5 rounded-2xl flex items-center justify-between shadow-lg">
+    <div id="minimizedWorkoutBanner" onclick="switchTab('gym')"
+      class="hidden cursor-pointer bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 px-4 py-2.5 rounded-2xl flex items-center justify-between shadow-lg">
       <div class="flex items-center gap-2">
         <span class="w-2.5 h-2.5 rounded-full bg-slate-950 animate-ping"></span>
         <span class="text-xs font-black" id="minBannerTitle">Sesión en curso</span>
@@ -294,36 +352,44 @@
     <!-- ========================================================================= -->
     <section id="view-home" class="space-y-4">
       <div class="home-summary-grid grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-        <div onclick="switchTab('gym')" data-card-scope="CLUB" class="home-summary-card studio-card rounded-2xl p-3 cursor-pointer hover:border-emerald-500/40 transition">
+        <div onclick="switchTab('gym')" data-card-scope="CLUB"
+          class="home-summary-card studio-card rounded-2xl p-3 cursor-pointer hover:border-emerald-500/40 transition">
           <span class="text-[10px] font-bold uppercase text-emerald-400 block">🏋️ Fuerza Hoy</span>
           <span id="homeGymStat" class="text-sm sm:text-base font-extrabold text-white block mt-0.5">0 kg</span>
           <span class="text-[10px] text-slate-500">Abrir Estudio ➔</span>
         </div>
 
-        <div class="home-summary-card studio-card rounded-2xl p-4 border border-cyan-500/25 bg-gradient-to-br from-cyan-500/10 to-slate-900">
+        <div
+          class="home-summary-card studio-card rounded-2xl p-4 border border-cyan-500/25 bg-gradient-to-br from-cyan-500/10 to-slate-900">
           <div class="flex items-center justify-between gap-3">
             <div class="min-w-0">
               <span class="text-[10px] font-bold uppercase text-cyan-300 block">👨‍👩‍👧‍👦 Familia y Hogar</span>
-              <strong id="homeFamilyStatus" class="text-sm font-extrabold text-white block mt-1">Configura tu hogar</strong>
+              <strong id="homeFamilyStatus" class="text-sm font-extrabold text-white block mt-1">Configura tu
+                hogar</strong>
               <span id="homeFamilySub" class="text-[10px] text-slate-400">Comparte solo lo que tú decidas</span>
             </div>
-            <button onclick="openFamilyModal()" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-cyan-400/15 border border-cyan-400/30 text-[10px] font-extrabold text-cyan-200 hover:bg-cyan-400/25">Abrir</button>
+            <button onclick="openFamilyModal()"
+              class="shrink-0 px-2.5 py-1.5 rounded-lg bg-cyan-400/15 border border-cyan-400/30 text-[10px] font-extrabold text-cyan-200 hover:bg-cyan-400/25">Abrir</button>
           </div>
         </div>
 
-        <div onclick="switchTab('bikemap')" data-card-scope="CLUB" class="home-summary-card studio-card rounded-2xl p-3 cursor-pointer hover:border-cyan-500/40 transition">
+        <div onclick="switchTab('bikemap')" data-card-scope="CLUB"
+          class="home-summary-card studio-card rounded-2xl p-3 cursor-pointer hover:border-cyan-500/40 transition">
           <span class="text-[10px] font-bold uppercase text-cyan-400 block">👣 Pasos & Bici</span>
           <span id="homeStepsStat" class="text-sm sm:text-base font-extrabold text-white block mt-0.5">0 pasos</span>
           <span id="homeBikeSub" class="text-[10px] text-slate-500">0.0 km bici</span>
         </div>
 
-        <div onclick="switchTab('hogar')" data-card-scope="HOME" class="home-summary-card studio-card rounded-2xl p-3 cursor-pointer hover:border-amber-500/40 transition">
+        <div onclick="switchTab('hogar')" data-card-scope="HOME"
+          class="home-summary-card studio-card rounded-2xl p-3 cursor-pointer hover:border-amber-500/40 transition">
           <span class="text-[10px] font-bold uppercase text-amber-400 block">🧡 Cuidados</span>
-          <span id="homeTurkeysStat" class="text-sm sm:text-base font-extrabold text-white block mt-0.5">0/3 tareas</span>
+          <span id="homeTurkeysStat" class="text-sm sm:text-base font-extrabold text-white block mt-0.5">0/3
+            tareas</span>
           <span id="homeShopSub" class="text-[10px] text-slate-500">Ver lista ➔</span>
         </div>
 
-        <div onclick="switchTab('journal')" data-card-scope="ALL" class="home-summary-card studio-card rounded-2xl p-3 cursor-pointer hover:border-violet-500/40 transition">
+        <div onclick="switchTab('journal')" data-card-scope="ALL"
+          class="home-summary-card studio-card rounded-2xl p-3 cursor-pointer hover:border-violet-500/40 transition">
           <span class="text-[10px] font-bold uppercase text-violet-400 block">📚 Estudio & Coche</span>
           <span id="homeStudyStat" class="text-sm sm:text-base font-extrabold text-white block mt-0.5">0 min</span>
           <span id="homeCarSub" class="text-[10px] text-slate-500">0 min coche</span>
@@ -341,37 +407,49 @@
       <!-- Registro Rápido de Estudio, Coche y Comida del Día Seleccionado -->
       <div class="home-time-card studio-card rounded-2xl p-4 space-y-3">
         <div class="flex items-center justify-between">
-          <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-300">⏱️ Tiempo y Comidas de este Día</h3>
-          <button onclick="switchTab('weekly')" class="text-[11px] text-emerald-400 font-bold">Balance 7 Días 📊</button>
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-300">⏱️ Tiempo y Comidas de este Día
+          </h3>
+          <button onclick="switchTab('weekly')" class="text-[11px] text-emerald-400 font-bold">Balance 7 Días
+            📊</button>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <div class="home-time-row bg-slate-900/90 p-3 rounded-xl border border-slate-800 flex items-center justify-between">
+          <div
+            class="home-time-row bg-slate-900/90 p-3 rounded-xl border border-slate-800 flex items-center justify-between">
             <div>
               <span class="text-[10px] font-bold uppercase text-violet-400 block">📚 Estudio</span>
               <span id="studyMinHome" class="text-base font-extrabold font-mono text-white">0 min</span>
             </div>
             <div class="flex gap-1">
-              <button onclick="addMinutes('study', 30)" class="home-time-action px-2.5 py-1.5 rounded-lg bg-slate-800 text-xs font-bold text-violet-300">+30m</button>
-              <button onclick="addMinutes('study', 60)" class="home-time-action px-2.5 py-1.5 rounded-lg bg-slate-800 text-xs font-bold text-violet-300">+1h</button>
+              <button onclick="addMinutes('study', 30)"
+                class="home-time-action px-2.5 py-1.5 rounded-lg bg-slate-800 text-xs font-bold text-violet-300">+30m</button>
+              <button onclick="addMinutes('study', 60)"
+                class="home-time-action px-2.5 py-1.5 rounded-lg bg-slate-800 text-xs font-bold text-violet-300">+1h</button>
             </div>
           </div>
 
-          <div class="home-time-row bg-slate-900/90 p-3 rounded-xl border border-slate-800 flex items-center justify-between">
+          <div
+            class="home-time-row bg-slate-900/90 p-3 rounded-xl border border-slate-800 flex items-center justify-between">
             <div>
               <span class="text-[10px] font-bold uppercase text-amber-400 block">🚗 Coche</span>
               <span id="carMinHome" class="text-base font-extrabold font-mono text-white">0 min</span>
             </div>
             <div class="flex gap-1">
-              <button onclick="addMinutes('car', 15)" class="home-time-action px-2.5 py-1.5 rounded-lg bg-slate-800 text-xs font-bold text-amber-300">+15m</button>
-              <button onclick="addMinutes('car', 30)" class="home-time-action px-2.5 py-1.5 rounded-lg bg-slate-800 text-xs font-bold text-amber-300">+30m</button>
+              <button onclick="addMinutes('car', 15)"
+                class="home-time-action px-2.5 py-1.5 rounded-lg bg-slate-800 text-xs font-bold text-amber-300">+15m</button>
+              <button onclick="addMinutes('car', 30)"
+                class="home-time-action px-2.5 py-1.5 rounded-lg bg-slate-800 text-xs font-bold text-amber-300">+30m</button>
             </div>
           </div>
         </div>
 
         <div class="home-quick-entry flex gap-1.5">
-          <input type="text" id="quickMealInput" onkeydown="if(event.key==='Enter') addQuickMeal()" placeholder="🥗 Anotar comida (ej. Pollo con arroz, Huevos revueltos)..." class="flex-1 studio-input rounded-xl px-3 py-2 text-xs">
-          <button onclick="addQuickMeal()" class="home-meal-action px-3.5 py-2 rounded-xl bg-emerald-500 text-slate-950 text-xs font-extrabold">+ Comida</button>
+          <input type="text" id="quickMealInput" onkeydown="if(event.key==='Enter') addQuickMeal()"
+            placeholder="🥗 Anotar comida (ej. Pollo con arroz, Huevos revueltos)..."
+            class="flex-1 studio-input rounded-xl px-3 py-2 text-xs">
+          <button onclick="addQuickMeal()"
+            class="home-meal-action px-3.5 py-2 rounded-xl bg-emerald-500 text-slate-950 text-xs font-extrabold">+
+            Comida</button>
         </div>
         <div id="homeMealsPills" class="flex flex-wrap gap-1.5"></div>
       </div>
@@ -380,7 +458,8 @@
       <div class="space-y-3" data-card-scope="CLUB">
         <div class="flex items-center justify-between px-1">
           <h3 class="text-sm font-extrabold text-white">🏆 Sesiones de Entrenamiento (Tú y Amigos)</h3>
-          <button onclick="switchTab('gym')" class="home-workout-link inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/35 text-[10px] font-extrabold text-emerald-300 hover:bg-emerald-500/25 transition">
+          <button onclick="switchTab('gym')"
+            class="home-workout-link inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/35 text-[10px] font-extrabold text-emerald-300 hover:bg-emerald-500/25 transition">
             Ver entrenamientos <span aria-hidden="true">➔</span>
           </button>
         </div>
@@ -394,226 +473,278 @@
     <section id="view-gym" class="hidden space-y-4">
       <div id="forceLayout" class="force-layout">
         <nav id="gymSubnav" class="force-subnav" aria-label="Secciones de Fuerza">
-          <button id="gymSubnavDragHandle" type="button" class="force-subnav-drag-handle" aria-label="Arrastrar el menú de Fuerza" title="Arrastrar el menú">
-            <svg viewBox="0 0 24 12" aria-hidden="true"><circle cx="7" cy="3" r="1.5"></circle><circle cx="12" cy="3" r="1.5"></circle><circle cx="17" cy="3" r="1.5"></circle><circle cx="7" cy="9" r="1.5"></circle><circle cx="12" cy="9" r="1.5"></circle><circle cx="17" cy="9" r="1.5"></circle></svg>
+          <button id="gymSubnavDragHandle" type="button" class="force-subnav-drag-handle"
+            aria-label="Arrastrar el menú de Fuerza" title="Arrastrar el menú">
+            <svg viewBox="0 0 24 12" aria-hidden="true">
+              <circle cx="7" cy="3" r="1.5"></circle>
+              <circle cx="12" cy="3" r="1.5"></circle>
+              <circle cx="17" cy="3" r="1.5"></circle>
+              <circle cx="7" cy="9" r="1.5"></circle>
+              <circle cx="12" cy="9" r="1.5"></circle>
+              <circle cx="17" cy="9" r="1.5"></circle>
+            </svg>
           </button>
-          <button type="button" class="force-subnav-button is-active" data-gym-target="hub" aria-label="Rutinas" title="Rutinas" onclick="navigateGymSection('hub')">
-            <span class="force-subnav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"></rect><path d="M8 2v4m8-4v4M3 9h18m-13 4h3m-3 4h3m3-4h3"></path></svg></span><span class="force-subnav-label">Rutinas</span>
+          <button type="button" class="force-subnav-button is-active" data-gym-target="hub" aria-label="Rutinas"
+            title="Rutinas" onclick="navigateGymSection('hub')">
+            <span class="force-subnav-icon" aria-hidden="true"><svg viewBox="0 0 24 24">
+                <rect x="3" y="4" width="18" height="17" rx="3"></rect>
+                <path d="M8 2v4m8-4v4M3 9h18m-13 4h3m-3 4h3m3-4h3"></path>
+              </svg></span><span class="force-subnav-label">Rutinas</span>
           </button>
-          <button type="button" class="force-subnav-button" data-gym-target="library" aria-label="Ejercicios" title="Ejercicios" onclick="navigateGymSection('library')">
-            <span class="force-subnav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 8v8m-3-6v4m18-4v4m-3-6v8M6 12h12m-9-4v8m6-8v8"></path></svg></span><span class="force-subnav-label">Ejercicios</span>
+          <button type="button" class="force-subnav-button" data-gym-target="library" aria-label="Ejercicios"
+            title="Ejercicios" onclick="navigateGymSection('library')">
+            <span class="force-subnav-icon" aria-hidden="true"><svg viewBox="0 0 24 24">
+                <path d="M6 8v8m-3-6v4m18-4v4m-3-6v8M6 12h12m-9-4v8m6-8v8"></path>
+              </svg></span><span class="force-subnav-label">Ejercicios</span>
           </button>
-          <button type="button" class="force-subnav-button" data-gym-target="history" aria-label="Historial" title="Historial" onclick="navigateGymSection('history')">
-            <span class="force-subnav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span><span class="force-subnav-label">Historial</span>
+          <button type="button" class="force-subnav-button" data-gym-target="history" aria-label="Historial"
+            title="Historial" onclick="navigateGymSection('history')">
+            <span class="force-subnav-icon" aria-hidden="true"><svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M12 7v5l3 2"></path>
+              </svg></span><span class="force-subnav-label">Historial</span>
           </button>
-          <button type="button" class="force-subnav-button" data-gym-target="progress" aria-label="Progreso" title="Progreso" onclick="navigateGymSection('progress')">
-            <span class="force-subnav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 20h18M5 16l5-5 4 3 6-8"></path><path d="M15 6h5v5"></path></svg></span><span class="force-subnav-label">Progreso</span>
+          <button type="button" class="force-subnav-button" data-gym-target="progress" aria-label="Progreso"
+            title="Progreso" onclick="navigateGymSection('progress')">
+            <span class="force-subnav-icon" aria-hidden="true"><svg viewBox="0 0 24 24">
+                <path d="M3 20h18M5 16l5-5 4 3 6-8"></path>
+                <path d="M15 6h5v5"></path>
+              </svg></span><span class="force-subnav-label">Progreso</span>
           </button>
         </nav>
         <div class="force-content">
-      <!-- SUB-VISTA A: PANEL DE PLANES DE ENTRENAMIENTO (RUTINAS) -->
-      <div id="gym-subview-hub" class="space-y-4">
-        <div class="force-hub-header">
-          <div class="force-hub-heading">
-            <span class="force-hub-icon" aria-hidden="true">▮▮▮</span>
-            <div>
-              <h2>Mis Planes de <span>Entrenamiento</span></h2>
-              <p>Gestiona tus planes, empieza a entrenar y alcanza tus objetivos.</p>
+          <!-- SUB-VISTA A: PANEL DE PLANES DE ENTRENAMIENTO (RUTINAS) -->
+          <div id="gym-subview-hub" class="space-y-4">
+            <div class="force-hub-header">
+              <div class="force-hub-heading">
+                <span class="force-hub-icon" aria-hidden="true">▮▮▮</span>
+                <div>
+                  <h2>Mis Planes de <span>Entrenamiento</span></h2>
+                  <p>Gestiona tus planes, empieza a entrenar y alcanza tus objetivos.</p>
+                </div>
+              </div>
+              <button onclick="startEmptyWorkout()" class="force-free-session">⚡ Sesión Libre</button>
             </div>
-          </div>
-          <button onclick="startEmptyWorkout()" class="force-free-session">⚡ Sesión Libre</button>
-        </div>
 
-        <div class="grid grid-cols-2 gap-2.5">
-          <button onclick="openCreateRoutineModal()" class="gym-action-button gym-action-button-template">
-            <span class="gym-action-icon">✚</span> <span>Crear plantilla</span><span class="gym-action-arrow">›</span>
-          </button>
-          <button onclick="openExercisePickerModal('ROUTINE')" class="gym-action-button gym-action-button-exercise">
-            <span class="gym-action-icon gym-action-bars">▮▮▮</span> <span>Añadir ejercicio</span><span class="gym-action-arrow">›</span>
-          </button>
-        </div>
-
-        <!-- Tarjetas de Días de Entrenamiento -->
-        <div id="hevyRoutinesList" class="space-y-3"></div>
-      </div>
-
-      <div id="gym-subview-library" class="hidden space-y-4">
-        <div class="force-section-heading">
-          <div>
-            <h2>Biblioteca de <span>ejercicios</span></h2>
-            <p>Busca por nombre, grupo muscular o equipamiento.</p>
-          </div>
-          <span id="exerciseLibraryCount" class="force-library-count"></span>
-        </div>
-        <div class="force-library-filters">
-          <input id="exerciseLibrarySearch" type="search" class="studio-input" placeholder="Buscar ejercicio..." oninput="renderExerciseLibrary()">
-          <select id="exerciseLibraryMuscle" class="studio-input" onchange="renderExerciseLibrary()">
-            <option value="ALL">Todos los músculos</option>
-          </select>
-          <select id="exerciseLibraryEquipment" class="studio-input" onchange="renderExerciseLibrary()">
-            <option value="ALL">Todo el equipamiento</option>
-          </select>
-        </div>
-        <div id="exerciseLibraryList" class="force-library-list"></div>
-      </div>
-
-      <div id="gym-subview-history" class="hidden space-y-4">
-        <div class="force-section-heading">
-          <div>
-            <h2>Historial de <span>entrenamientos</span></h2>
-            <p>Tus sesiones guardadas, con sus ejercicios y marcas.</p>
-          </div>
-        </div>
-        <div id="workoutHistoryList" class="force-history-list"></div>
-      </div>
-
-      <div id="gym-subview-progress" class="hidden space-y-4">
-        <div class="force-progress-card">
-          <div class="force-progress-heading">
-            <div>
-              <h3>📈 Progreso de fuerza</h3>
-              <p>Mira cómo avanzan tus marcas por ejercicio</p>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button onclick="openCreateRoutineModal()" class="gym-action-button gym-action-button-template">
+                <span class="gym-action-icon">✚</span> <span>Crear plantilla</span><span
+                  class="gym-action-arrow">›</span>
+              </button>
+              <button onclick="openExercisePickerModal('ROUTINE')" class="gym-action-button gym-action-button-exercise">
+                <span class="gym-action-icon gym-action-bars">▮▮▮</span> <span>Añadir ejercicio</span><span
+                  class="gym-action-arrow">›</span>
+              </button>
             </div>
-          </div>
-          <select id="clearProgressExerciseSelect" onchange="renderClearStrengthProgress()" class="force-progress-select"></select>
-          <div id="clearProgressSummaryBanner" class="force-progress-summary"></div>
-          <div id="clearProgressHistoryRows" class="force-progress-history"></div>
-        </div>
-      </div>
 
-      <!-- SUB-VISTA B: SESIÓN DE ENTRENAMIENTO EN VIVO (SOFISTICADA Y ORIGINAL) -->
-      <div id="gym-subview-active" class="hidden space-y-4">
-        <div class="studio-card rounded-2xl p-4 sticky top-2 z-30 shadow-2xl border-t-2 border-t-emerald-500">
-          <div class="flex items-center justify-between mb-2.5">
-            <div class="flex items-center gap-2">
-              <button onclick="switchTab('home')" class="w-8 h-8 rounded-xl bg-slate-800 text-slate-300 flex items-center justify-center text-xs" title="Minimizar">⌄</button>
+            <!-- Tarjetas de Días de Entrenamiento -->
+            <div id="hevyRoutinesList" class="space-y-3"></div>
+          </div>
+
+          <div id="gym-subview-library" class="hidden space-y-4">
+            <div class="force-section-heading">
               <div>
-                <span class="text-[10px] font-bold uppercase text-emerald-400 block">Sesión Activa</span>
-                <span class="text-sm font-extrabold text-white" id="activeWorkoutHeaderTitle">Día de Pecho</span>
+                <h2>Biblioteca de <span>ejercicios</span></h2>
+                <p>Busca por nombre, grupo muscular o equipamiento.</p>
+              </div>
+              <span id="exerciseLibraryCount" class="force-library-count"></span>
+            </div>
+            <div class="force-library-filters">
+              <input id="exerciseLibrarySearch" type="search" class="studio-input" placeholder="Buscar ejercicio..."
+                oninput="renderExerciseLibrary()">
+              <select id="exerciseLibraryMuscle" class="studio-input" onchange="renderExerciseLibrary()">
+                <option value="ALL">Todos los músculos</option>
+              </select>
+              <select id="exerciseLibraryEquipment" class="studio-input" onchange="renderExerciseLibrary()">
+                <option value="ALL">Todo el equipamiento</option>
+              </select>
+            </div>
+            <div id="exerciseLibraryList" class="force-library-list"></div>
+          </div>
+
+          <div id="gym-subview-history" class="hidden space-y-4">
+            <div class="force-section-heading">
+              <div>
+                <h2>Historial de <span>entrenamientos</span></h2>
+                <p>Tus sesiones guardadas, con sus ejercicios y marcas.</p>
               </div>
             </div>
-            <div class="flex items-center gap-2">
-              <button onclick="startRestCountdown(90)" class="px-2.5 py-1.5 rounded-xl bg-slate-800 text-xs font-mono font-bold text-amber-300">
-                ⏳ <span id="restTimerText">Descanso</span>
+            <div id="workoutHistoryList" class="force-history-list"></div>
+          </div>
+
+          <div id="gym-subview-progress" class="hidden space-y-4">
+            <div class="force-progress-card">
+              <div class="force-progress-heading">
+                <div>
+                  <h3>📈 Progreso de fuerza</h3>
+                  <p>Mira cómo avanzan tus marcas por ejercicio</p>
+                </div>
+              </div>
+              <select id="clearProgressExerciseSelect" onchange="renderClearStrengthProgress()"
+                class="force-progress-select"></select>
+              <div id="clearProgressSummaryBanner" class="force-progress-summary"></div>
+              <div id="clearProgressHistoryRows" class="force-progress-history"></div>
+            </div>
+          </div>
+
+          <!-- SUB-VISTA B: SESIÓN DE ENTRENAMIENTO EN VIVO (SOFISTICADA Y ORIGINAL) -->
+          <div id="gym-subview-active" class="hidden space-y-4">
+            <div class="studio-card rounded-2xl p-4 sticky top-2 z-30 shadow-2xl border-t-2 border-t-emerald-500">
+              <div class="flex items-center justify-between mb-2.5">
+                <div class="flex items-center gap-2">
+                  <button onclick="switchTab('home')"
+                    class="w-8 h-8 rounded-xl bg-slate-800 text-slate-300 flex items-center justify-center text-xs"
+                    title="Minimizar">⌄</button>
+                  <div>
+                    <span class="text-[10px] font-bold uppercase text-emerald-400 block">Sesión Activa</span>
+                    <span class="text-sm font-extrabold text-white" id="activeWorkoutHeaderTitle">Día de Pecho</span>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button onclick="startRestCountdown(90)"
+                    class="px-2.5 py-1.5 rounded-xl bg-slate-800 text-xs font-mono font-bold text-amber-300">
+                    ⏳ <span id="restTimerText">Descanso</span>
+                  </button>
+                  <button onclick="openSaveWorkoutScreen()"
+                    class="px-4 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold shadow-md">
+                    Terminar ✓
+                  </button>
+                </div>
+              </div>
+
+              <!-- Barra de Progreso que avanza con cada Check ✓ -->
+              <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden mb-3">
+                <div id="activeWorkoutProgressBar"
+                  class="h-full bg-gradient-to-r from-emerald-500 to-cyan-400 transition-all duration-300"
+                  style="width: 0%"></div>
+              </div>
+
+              <!-- Métricas en vivo: Tiempo | Tonelaje | Series Completadas | 1RM Pico -->
+              <div class="grid grid-cols-4 gap-2 text-center bg-slate-900/90 p-2.5 rounded-xl border border-slate-800">
+                <div>
+                  <span class="text-[9px] uppercase text-slate-400 block">Tiempo</span>
+                  <span id="liveWorkoutDuration"
+                    class="text-xs sm:text-sm font-extrabold font-mono text-emerald-400">0s</span>
+                </div>
+                <div>
+                  <span class="text-[9px] uppercase text-slate-400 block">Tonelaje</span>
+                  <span id="liveWorkoutVolume" class="text-xs sm:text-sm font-extrabold font-mono text-white">0
+                    kg</span>
+                </div>
+                <div>
+                  <span class="text-[9px] uppercase text-slate-400 block">Series OK</span>
+                  <span id="liveWorkoutSets" class="text-xs sm:text-sm font-extrabold font-mono text-cyan-400">0</span>
+                </div>
+                <div class="flex items-center justify-center" id="miniBodyMapTop"></div>
+              </div>
+            </div>
+
+            <!-- Ejercicios de la Sesión con Anterior | KG | Repes | 1RM | Check ✓ -->
+            <div id="activeWorkoutExercisesContainer" class="space-y-3.5"></div>
+
+            <!-- Botón para abrir el Selector Multi-Check con Filtros Iluminados -->
+            <button onclick="openExercisePickerModal('ACTIVE')"
+              class="w-full py-3.5 rounded-2xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 font-extrabold text-xs transition">
+              + Añadir Ejercicios (Selector Visual Multi-Check)
+            </button>
+
+            <div class="grid grid-cols-2 gap-3">
+              <button type="button" onclick="openSaveRoutineModal()"
+                class="py-3 rounded-xl studio-card text-slate-300 font-bold text-xs">
+                📌 Guardar plantilla
               </button>
-              <button onclick="openSaveWorkoutScreen()" class="px-4 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold shadow-md">
-                Terminar ✓
+              <button type="button" onclick="discardActiveWorkout()"
+                class="py-3 rounded-xl studio-card text-rose-400 hover:bg-rose-500/10 font-extrabold text-xs">
+                🗑️ Descartar Sesión
+              </button>
+            </div>
+            <p id="activeWorkoutRoutineFeedback" class="min-h-4 text-center text-xs text-emerald-300"
+              aria-live="polite"></p>
+          </div>
+
+          <!-- SUB-VISTA C: PANTALLA DE CIERRE Y FOTO DE PROGRESO -->
+          <div id="gym-subview-save" class="hidden studio-card rounded-2xl p-4 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+              <button onclick="backToActiveWorkout()"
+                class="w-8 h-8 rounded-xl bg-slate-800 text-white flex items-center justify-center">←</button>
+              <span class="text-sm font-extrabold text-white">Guardar Entrenamiento</span>
+              <button onclick="confirmAndSaveHevyWorkout()"
+                class="px-4 py-1.5 rounded-xl bg-emerald-500 text-slate-950 text-xs font-extrabold">
+                Publicar ✓
+              </button>
+            </div>
+
+            <input type="text" id="saveWorkoutTitleInput"
+              class="w-full bg-transparent text-lg font-extrabold text-white border-b border-slate-800 pb-2 focus:outline-none"
+              value="Día de Pecho">
+
+            <div class="grid grid-cols-3 gap-2 text-center bg-slate-900 p-3 rounded-xl border border-slate-800">
+              <div>
+                <span class="text-[10px] text-slate-400 block">Duración</span>
+                <span id="saveScreenDuration" class="text-sm font-extrabold text-emerald-400">25min</span>
+              </div>
+              <div>
+                <span class="text-[10px] text-slate-400 block">Volumen Total</span>
+                <span id="saveScreenVolume" class="text-sm font-extrabold text-white">7,471 kg</span>
+              </div>
+              <div>
+                <span class="text-[10px] text-slate-400 block">Series</span>
+                <span id="saveScreenSets" class="text-sm font-extrabold text-cyan-400">12</span>
+              </div>
+            </div>
+
+            <label
+              class="border-2 border-dashed border-slate-700 hover:border-emerald-500 rounded-2xl p-5 flex flex-col items-center justify-center cursor-pointer transition bg-slate-900/50">
+              <span class="text-2xl mb-1">📸</span>
+              <span class="text-xs font-bold text-white" id="photoUploadLabelText">Subir o hacer Foto de Progreso</span>
+              <input type="file" accept="image/*" capture="environment" onchange="handleHevyPhotoSelect(event)"
+                class="hidden">
+            </label>
+            <div id="savePhotoPreviewBox" class="hidden"></div>
+
+            <textarea id="saveWorkoutDescInput" rows="3"
+              placeholder="Notas del entrenamiento (cómo te sentiste, récords, molestias)..."
+              class="w-full studio-input rounded-xl p-3 text-xs"></textarea>
+          </div>
+
+          <!-- SUB-VISTA D: TARJETA DE TROFEO PROPIA LIFEOS -->
+          <div id="gym-subview-goodjob" class="hidden studio-card rounded-3xl p-6 text-center space-y-5">
+            <div>
+              <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-extrabold">¡SESIÓN
+                COMPLETADA! 🏆</span>
+              <h2 class="text-2xl font-black text-white mt-2">¡Gran Trabajo!</h2>
+              <p class="text-xs text-slate-400 mt-0.5" id="goodJobCountSubtitle">Sesión #19 registrada en tu historial
+              </p>
+            </div>
+
+            <div
+              class="bg-gradient-to-br from-[#0d1f1d] via-[#0f172a] to-[#090d16] border border-emerald-500/40 rounded-3xl p-5 text-left flex items-center justify-between gap-4 shadow-2xl">
+              <div class="space-y-2 flex-1 min-w-0">
+                <h3 class="text-lg font-black text-white truncate" id="goodJobCardTitle">Día de Pecho</h3>
+                <div id="goodJobCardExercisesList" class="space-y-1 text-xs"></div>
+                <div class="pt-3 flex items-center justify-between text-[11px] text-slate-400 font-bold">
+                  <span>⚡ LIFEOS STUDIO</span>
+                  <span id="goodJobCardVolBadge" class="text-emerald-400 font-mono">0 kg</span>
+                </div>
+              </div>
+              <div class="w-24 sm:w-28 shrink-0 flex flex-col items-center" id="goodJobAnatomyBox"></div>
+            </div>
+
+            <div class="rounded-2xl border border-amber-400/25 bg-amber-400/5 p-4 text-left">
+              <h3 class="text-sm font-extrabold text-amber-200">🏆 Récords personales</h3>
+              <ul id="goodJobRecords" class="mt-2 space-y-1 text-xs text-slate-300"></ul>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="openSavedWorkoutHistory()"
+                class="rounded-2xl border border-emerald-500/40 bg-emerald-500/10 px-3 py-3.5 text-xs font-extrabold text-emerald-200">
+                Ver historial
+              </button>
+              <button type="button" onclick="finishGoodJobAndGoHome()"
+                class="rounded-2xl bg-emerald-500 px-3 py-3.5 text-xs font-extrabold text-slate-950 shadow-lg">
+                Ir al resumen ➔
               </button>
             </div>
           </div>
-
-          <!-- Barra de Progreso que avanza con cada Check ✓ -->
-          <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden mb-3">
-            <div id="activeWorkoutProgressBar" class="h-full bg-gradient-to-r from-emerald-500 to-cyan-400 transition-all duration-300" style="width: 0%"></div>
-          </div>
-
-          <!-- Métricas en vivo: Tiempo | Tonelaje | Series Completadas | 1RM Pico -->
-          <div class="grid grid-cols-4 gap-2 text-center bg-slate-900/90 p-2.5 rounded-xl border border-slate-800">
-            <div>
-              <span class="text-[9px] uppercase text-slate-400 block">Tiempo</span>
-              <span id="liveWorkoutDuration" class="text-xs sm:text-sm font-extrabold font-mono text-emerald-400">0s</span>
-            </div>
-            <div>
-              <span class="text-[9px] uppercase text-slate-400 block">Tonelaje</span>
-              <span id="liveWorkoutVolume" class="text-xs sm:text-sm font-extrabold font-mono text-white">0 kg</span>
-            </div>
-            <div>
-              <span class="text-[9px] uppercase text-slate-400 block">Series OK</span>
-              <span id="liveWorkoutSets" class="text-xs sm:text-sm font-extrabold font-mono text-cyan-400">0</span>
-            </div>
-            <div class="flex items-center justify-center" id="miniBodyMapTop"></div>
-          </div>
-        </div>
-
-        <!-- Ejercicios de la Sesión con Anterior | KG | Repes | 1RM | Check ✓ -->
-        <div id="activeWorkoutExercisesContainer" class="space-y-3.5"></div>
-
-        <!-- Botón para abrir el Selector Multi-Check con Filtros Iluminados -->
-        <button onclick="openExercisePickerModal('ACTIVE')" class="w-full py-3.5 rounded-2xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 font-extrabold text-xs transition">
-          + Añadir Ejercicios (Selector Visual Multi-Check)
-        </button>
-
-        <div class="grid grid-cols-2 gap-3">
-          <button type="button" onclick="openSaveRoutineModal()" class="py-3 rounded-xl studio-card text-slate-300 font-bold text-xs">
-            📌 Guardar plantilla
-          </button>
-          <button type="button" onclick="discardActiveWorkout()" class="py-3 rounded-xl studio-card text-rose-400 hover:bg-rose-500/10 font-extrabold text-xs">
-            🗑️ Descartar Sesión
-          </button>
-        </div>
-        <p id="activeWorkoutRoutineFeedback" class="min-h-4 text-center text-xs text-emerald-300" aria-live="polite"></p>
-      </div>
-
-      <!-- SUB-VISTA C: PANTALLA DE CIERRE Y FOTO DE PROGRESO -->
-      <div id="gym-subview-save" class="hidden studio-card rounded-2xl p-4 space-y-4">
-        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-          <button onclick="backToActiveWorkout()" class="w-8 h-8 rounded-xl bg-slate-800 text-white flex items-center justify-center">←</button>
-          <span class="text-sm font-extrabold text-white">Guardar Entrenamiento</span>
-          <button onclick="confirmAndSaveHevyWorkout()" class="px-4 py-1.5 rounded-xl bg-emerald-500 text-slate-950 text-xs font-extrabold">
-            Publicar ✓
-          </button>
-        </div>
-
-        <input type="text" id="saveWorkoutTitleInput" class="w-full bg-transparent text-lg font-extrabold text-white border-b border-slate-800 pb-2 focus:outline-none" value="Día de Pecho">
-
-        <div class="grid grid-cols-3 gap-2 text-center bg-slate-900 p-3 rounded-xl border border-slate-800">
-          <div>
-            <span class="text-[10px] text-slate-400 block">Duración</span>
-            <span id="saveScreenDuration" class="text-sm font-extrabold text-emerald-400">25min</span>
-          </div>
-          <div>
-            <span class="text-[10px] text-slate-400 block">Volumen Total</span>
-            <span id="saveScreenVolume" class="text-sm font-extrabold text-white">7,471 kg</span>
-          </div>
-          <div>
-            <span class="text-[10px] text-slate-400 block">Series</span>
-            <span id="saveScreenSets" class="text-sm font-extrabold text-cyan-400">12</span>
-          </div>
-        </div>
-
-        <label class="border-2 border-dashed border-slate-700 hover:border-emerald-500 rounded-2xl p-5 flex flex-col items-center justify-center cursor-pointer transition bg-slate-900/50">
-          <span class="text-2xl mb-1">📸</span>
-          <span class="text-xs font-bold text-white" id="photoUploadLabelText">Subir o hacer Foto de Progreso</span>
-          <input type="file" accept="image/*" capture="environment" onchange="handleHevyPhotoSelect(event)" class="hidden">
-        </label>
-        <div id="savePhotoPreviewBox" class="hidden"></div>
-
-        <textarea id="saveWorkoutDescInput" rows="3" placeholder="Notas del entrenamiento (cómo te sentiste, récords, molestias)..." class="w-full studio-input rounded-xl p-3 text-xs"></textarea>
-      </div>
-
-      <!-- SUB-VISTA D: TARJETA DE TROFEO PROPIA LIFEOS -->
-      <div id="gym-subview-goodjob" class="hidden studio-card rounded-3xl p-6 text-center space-y-5">
-        <div>
-          <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-extrabold">¡SESIÓN COMPLETADA! 🏆</span>
-          <h2 class="text-2xl font-black text-white mt-2">¡Gran Trabajo!</h2>
-          <p class="text-xs text-slate-400 mt-0.5" id="goodJobCountSubtitle">Sesión #19 registrada en tu historial</p>
-        </div>
-
-        <div class="bg-gradient-to-br from-[#0d1f1d] via-[#0f172a] to-[#090d16] border border-emerald-500/40 rounded-3xl p-5 text-left flex items-center justify-between gap-4 shadow-2xl">
-          <div class="space-y-2 flex-1 min-w-0">
-            <h3 class="text-lg font-black text-white truncate" id="goodJobCardTitle">Día de Pecho</h3>
-            <div id="goodJobCardExercisesList" class="space-y-1 text-xs"></div>
-            <div class="pt-3 flex items-center justify-between text-[11px] text-slate-400 font-bold">
-              <span>⚡ LIFEOS STUDIO</span>
-              <span id="goodJobCardVolBadge" class="text-emerald-400 font-mono">0 kg</span>
-            </div>
-          </div>
-          <div class="w-24 sm:w-28 shrink-0 flex flex-col items-center" id="goodJobAnatomyBox"></div>
-        </div>
-
-        <div class="rounded-2xl border border-amber-400/25 bg-amber-400/5 p-4 text-left">
-          <h3 class="text-sm font-extrabold text-amber-200">🏆 Récords personales</h3>
-          <ul id="goodJobRecords" class="mt-2 space-y-1 text-xs text-slate-300"></ul>
-        </div>
-        <div class="grid grid-cols-2 gap-2">
-          <button type="button" onclick="openSavedWorkoutHistory()" class="rounded-2xl border border-emerald-500/40 bg-emerald-500/10 px-3 py-3.5 text-xs font-extrabold text-emerald-200">
-            Ver historial
-          </button>
-          <button type="button" onclick="finishGoodJobAndGoHome()" class="rounded-2xl bg-emerald-500 px-3 py-3.5 text-xs font-extrabold text-slate-950 shadow-lg">
-            Ir al resumen ➔
-          </button>
-        </div>
-      </div>
         </div>
       </div>
     </section>
@@ -641,20 +772,25 @@
           </div>
           <div class="steps-day-shoe" aria-hidden="true">
             <svg viewBox="0 0 170 100" role="presentation">
-              <path d="M22 72c18-4 30-18 39-39l13-8c8 2 19 14 29 22 17 13 34 14 50 16 7 1 11 6 8 12-4 8-20 11-43 10l-62-2c-22-1-36-3-34-11Z" fill="#061a2a" stroke="#38f2c0" stroke-width="2"/>
-              <path d="M63 31c18 13 27 30 55 38 12 4 25 4 39 5" fill="none" stroke="#16e0b0" stroke-width="5"/>
-              <path d="M76 25c15 7 23 17 29 26M91 21c13 6 22 15 28 24M106 22c11 5 18 12 24 20" fill="none" stroke="#67f7da" stroke-width="2"/>
-              <path d="M25 75c31 7 80 7 127 4" fill="none" stroke="#0bd9b0" stroke-width="4"/>
+              <path
+                d="M22 72c18-4 30-18 39-39l13-8c8 2 19 14 29 22 17 13 34 14 50 16 7 1 11 6 8 12-4 8-20 11-43 10l-62-2c-22-1-36-3-34-11Z"
+                fill="#061a2a" stroke="#38f2c0" stroke-width="2" />
+              <path d="M63 31c18 13 27 30 55 38 12 4 25 4 39 5" fill="none" stroke="#16e0b0" stroke-width="5" />
+              <path d="M76 25c15 7 23 17 29 26M91 21c13 6 22 15 28 24M106 22c11 5 18 12 24 20" fill="none"
+                stroke="#67f7da" stroke-width="2" />
+              <path d="M25 75c31 7 80 7 127 4" fill="none" stroke="#0bd9b0" stroke-width="4" />
             </svg>
           </div>
         </div>
         <div class="steps-day-actions">
-          <button onclick="toggleMotionPedometer()" id="btnMotionPedometer" class="steps-mobile-button">📱&nbsp; Sensor Móvil</button>
+          <button onclick="toggleMotionPedometer()" id="btnMotionPedometer" class="steps-mobile-button">📱&nbsp; Sensor
+            Móvil</button>
           <button onclick="openWatchSyncModal()" class="steps-sync-button">🔄&nbsp; Sincronizar Reloj / Salud</button>
         </div>
         <div class="steps-day-entry">
           <span class="steps-input-icon" aria-hidden="true">✎</span>
-          <input type="number" id="manualStepsInput" placeholder="Escribir pasos exactos de tu reloj..." class="steps-day-input">
+          <input type="number" id="manualStepsInput" placeholder="Escribir pasos exactos de tu reloj..."
+            class="steps-day-input">
           <button onclick="saveManualSteps()" class="steps-save-button">Guardar</button>
           <button onclick="addStepsQuick(1000)" class="steps-add-button">+1k</button>
         </div>
@@ -673,11 +809,14 @@
                 </svg>
                 GPS Bici
               </h3>
-              <span id="gpsLiveStatusBadge" class="bike-gps-status text-[10px] font-mono px-2 py-0.5 rounded">● GPS en espera</span>
+              <span id="gpsLiveStatusBadge" class="bike-gps-status text-[10px] font-mono px-2 py-0.5 rounded">● GPS en
+                espera</span>
             </div>
-            <p class="bike-gps-subtitle text-[11px] text-slate-400">Usa el GPS de tu móvil para pintar tu velocidad real (km/h) en cada tramo.</p>
+            <p class="bike-gps-subtitle text-[11px] text-slate-400">Usa el GPS de tu móvil para pintar tu velocidad real
+              (km/h) en cada tramo.</p>
           </div>
-          <select id="mapLayerStyleSelect" onchange="changeBikeMapStyle(this.value)" class="bike-map-select studio-input rounded-xl px-2.5 py-1.5 text-xs font-bold">
+          <select id="mapLayerStyleSelect" onchange="changeBikeMapStyle(this.value)"
+            class="bike-map-select studio-input rounded-xl px-2.5 py-1.5 text-xs font-bold">
             <option value="esri_sat" selected>✦ Satélite</option>
             <option value="esri_street">Callejero</option>
           </select>
@@ -709,13 +848,16 @@
 
         <!-- Botones de Control GPS Real -->
         <div class="bike-gps-actions flex flex-wrap gap-2">
-          <button onclick="startRealGPSTracking()" id="btnStartLiveGPS" class="bike-start-button flex-1 py-3 rounded-xl font-extrabold text-xs shadow-lg transition">
+          <button onclick="startRealGPSTracking()" id="btnStartLiveGPS"
+            class="bike-start-button flex-1 py-3 rounded-xl font-extrabold text-xs shadow-lg transition">
             ▶　Iniciar Ruta GPS Real
           </button>
-          <button onclick="finishAndSaveLiveRide()" id="btnStopSaveGPS" class="bike-stop-button hidden flex-1 py-3 rounded-xl text-white font-extrabold text-xs shadow-lg transition">
+          <button onclick="finishAndSaveLiveRide()" id="btnStopSaveGPS"
+            class="bike-stop-button hidden flex-1 py-3 rounded-xl text-white font-extrabold text-xs shadow-lg transition">
             ⏹ Finalizar y Guardar Ruta en este Día
           </button>
-          <button onclick="centerMapOnMe()" class="bike-location-button px-3.5 py-3 rounded-xl font-bold text-xs" title="Centrar en mi ubicación actual">
+          <button onclick="centerMapOnMe()" class="bike-location-button px-3.5 py-3 rounded-xl font-bold text-xs"
+            title="Centrar en mi ubicación actual">
             📍 Mi Ubicación
           </button>
         </div>
@@ -734,7 +876,8 @@
         <!-- HISTORIAL DE RUTAS GUARDADAS (PUEDES VER LAS DE CUALQUIER DÍA CON SUS KM, MINUTOS Y VELOCIDAD) -->
         <div class="pt-4 mt-2 border-t border-slate-800 space-y-3">
           <div class="flex items-center justify-between">
-            <h4 class="text-xs font-extrabold uppercase text-slate-300">🗺️ Historial de Rutas Guardadas (Toca una para verla en el mapa)</h4>
+            <h4 class="text-xs font-extrabold uppercase text-slate-300">🗺️ Historial de Rutas Guardadas (Toca una para
+              verla en el mapa)</h4>
           </div>
           <div id="savedBikeRoutesHistoryList" class="space-y-2 max-h-80 overflow-y-auto pr-1"></div>
         </div>
@@ -759,25 +902,34 @@
             <strong>🔔 Avisos familiares</strong>
             <span>Recibe un aviso cuando otro miembro complete un cuidado.</span>
           </div>
-          <button id="carePushToggle" type="button" class="care-push-button" onclick="toggleCarePushNotifications()" disabled>Preparando…</button>
-          <p id="carePushStatus" class="care-push-status" aria-live="polite">Comprobando compatibilidad del dispositivo…</p>
+          <button id="carePushToggle" type="button" class="care-push-button" onclick="toggleCarePushNotifications()"
+            disabled>Preparando…</button>
+          <p id="carePushStatus" class="care-push-status" aria-live="polite">Comprobando compatibilidad del dispositivo…
+          </p>
         </div>
         <div id="careProfilesContainer" class="care-profiles-grid"></div>
-        <p id="careProfilesEmpty" class="hidden text-xs text-slate-500 italic">No tienes cuidados configurados. Añade una mascota, planta o tarea personalizada.</p>
+        <p id="careProfilesEmpty" class="hidden text-xs text-slate-500 italic">No tienes cuidados configurados. Añade
+          una mascota, planta o tarea personalizada.</p>
       </div>
 
       <div class="studio-card shop-expenses-shell rounded-2xl p-4 space-y-3">
         <div class="flex items-center justify-between gap-2">
           <h3 class="text-base font-extrabold text-white">🛒 Lista de la Compra</h3>
-          <button id="deleteCompletedShoppingItemsButton" type="button" onclick="deleteCompletedShoppingItems()" class="shop-delete-completed hidden shrink-0 px-3 py-1.5 text-[10px] font-extrabold disabled:opacity-50">
+          <button id="deleteCompletedShoppingItemsButton" type="button" onclick="deleteCompletedShoppingItems()"
+            class="shop-delete-completed hidden shrink-0 px-3 py-1.5 text-[10px] font-extrabold disabled:opacity-50">
             🗑️ Eliminar marcados (<span id="completedShoppingItemsCount">0</span>)
           </button>
         </div>
         <div class="flex gap-2">
-          <input type="text" id="shopItemInput" onkeydown="if(event.key==='Enter') addShoppingItem()" placeholder="Añadir producto (ej. Leche, Huevos, Pienso)..." class="flex-1 studio-input rounded-xl px-3 py-2 text-xs">
-          <button onclick="addShoppingItem()" class="shop-expenses-action px-2.5 py-1.5 rounded-lg bg-emerald-500 text-slate-950 font-extrabold text-[10px]">+ Añadir</button>
+          <input type="text" id="shopItemInput" onkeydown="if(event.key==='Enter') addShoppingItem()"
+            placeholder="Añadir producto (ej. Leche, Huevos, Pienso)..."
+            class="flex-1 studio-input rounded-xl px-3 py-2 text-xs">
+          <button onclick="addShoppingItem()"
+            class="shop-expenses-action px-2.5 py-1.5 rounded-lg bg-emerald-500 text-slate-950 font-extrabold text-[10px]">+
+            Añadir</button>
         </div>
-        <p id="shopItemFeedback" class="hidden rounded-lg border px-3 py-2 text-[11px]" role="status" aria-live="polite"></p>
+        <p id="shopItemFeedback" class="hidden rounded-lg border px-3 py-2 text-[11px]" role="status"
+          aria-live="polite"></p>
         <div id="shoppingListContainer" class="space-y-1.5"></div>
       </div>
 
@@ -787,9 +939,13 @@
           <span id="todaySpentTotalLabel" class="text-sm font-extrabold font-mono text-emerald-400">0.00 €</span>
         </div>
         <div class="expense-entry-row flex gap-2">
-          <input type="number" step="0.01" id="expenseAmountInput" placeholder="€" class="w-24 studio-input rounded-xl px-3 py-2 text-xs font-mono">
-          <input type="text" id="expenseDescInput" placeholder="Concepto (ej. Mercadona, Gasolina)..." class="flex-1 studio-input rounded-xl px-3 py-2 text-xs">
-          <button onclick="addExpense()" class="shop-expenses-action px-2.5 py-1.5 rounded-lg bg-emerald-500 text-slate-950 font-extrabold text-[10px]">+ Gasto</button>
+          <input type="number" step="0.01" id="expenseAmountInput" placeholder="€"
+            class="w-24 studio-input rounded-xl px-3 py-2 text-xs font-mono">
+          <input type="text" id="expenseDescInput" placeholder="Concepto (ej. Mercadona, Gasolina)..."
+            class="flex-1 studio-input rounded-xl px-3 py-2 text-xs">
+          <button onclick="addExpense()"
+            class="shop-expenses-action px-2.5 py-1.5 rounded-lg bg-emerald-500 text-slate-950 font-extrabold text-[10px]">+
+            Gasto</button>
         </div>
         <div id="expensesListContainer" class="space-y-1.5"></div>
       </div>
@@ -802,7 +958,8 @@
       <div class="studio-card rounded-2xl p-4 space-y-4">
         <div class="flex items-center justify-between">
           <div>
-            <span class="text-[10px] font-bold uppercase text-emerald-400">Últimos 7 días hasta la fecha seleccionada</span>
+            <span class="text-[10px] font-bold uppercase text-emerald-400">Últimos 7 días hasta la fecha
+              seleccionada</span>
             <h3 class="text-lg font-extrabold text-white" id="weeklyVerdictTitle">Balance de tu Semana</h3>
           </div>
           <span id="weeklyGlobalScore" class="text-2xl font-black font-mono text-emerald-400">85%</span>
@@ -818,12 +975,14 @@
       <div class="studio-card shop-expenses-shell journal-editor-shell rounded-2xl p-4 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 class="journal-title font-extrabold text-white">📓 Diario Personal (<span id="journalDateLabel">Hoy</span>)</h3>
+            <h3 class="journal-title font-extrabold text-white">📓 Diario Personal (<span
+                id="journalDateLabel">Hoy</span>)</h3>
             <p class="journal-subtitle">Escribe o pulsa el micrófono para dictar lo que has hecho hoy</p>
           </div>
           <div class="flex items-center gap-2">
             <!-- NUEVO BOTÓN DE MICRÓFONO DIRECTO PARA DICTAR EL DIARIO -->
-            <button onclick="startJournalVoiceDictation()" id="btnJournalMic" class="journal-mic-button px-3 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 text-xs font-extrabold flex items-center gap-1.5">
+            <button onclick="startJournalVoiceDictation()" id="btnJournalMic"
+              class="journal-mic-button px-3 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 text-xs font-extrabold flex items-center gap-1.5">
               <span>🎙️</span> <span id="journalMicLabel">Dictar mi Día</span>
             </button>
             <div class="flex gap-1" id="moodSelectorRow"></div>
@@ -832,20 +991,26 @@
 
         <div id="journalTodayAttachedBadges" class="journal-metric-pills"></div>
 
-        <textarea id="personalJournalTextarea" rows="4" placeholder="Escribe o dicta con el micrófono cómo te has sentido hoy, qué has aprendido o tus reflexiones..." class="journal-textarea w-full studio-input rounded-xl p-3 text-xs"></textarea>
+        <textarea id="personalJournalTextarea" rows="4"
+          placeholder="Escribe o dicta con el micrófono cómo te has sentido hoy, qué has aprendido o tus reflexiones..."
+          class="journal-textarea w-full studio-input rounded-xl p-3 text-xs"></textarea>
 
         <div class="journal-actions flex gap-2">
-          <button onclick="saveJournalEntryToHistory()" class="journal-save-button flex-1 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs">
+          <button onclick="saveJournalEntryToHistory()"
+            class="journal-save-button flex-1 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs">
             💾 Guardar
           </button>
-          <button onclick="speakDaySummaryAloud()" class="journal-summary-button px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 font-bold text-xs" title="Que la aplicación me lea en voz alta el resumen de mi día">
+          <button onclick="speakDaySummaryAloud()"
+            class="journal-summary-button px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 font-bold text-xs"
+            title="Que la aplicación me lea en voz alta el resumen de mi día">
             🔊 Escuchar Resumen
           </button>
         </div>
       </div>
 
       <div class="space-y-2.5">
-        <h4 class="journal-archive-title font-extrabold uppercase px-1">📚 Archivo de Días (Diario + Lo que hiciste cada día)</h4>
+        <h4 class="journal-archive-title font-extrabold uppercase px-1">📚 Archivo de Días (Diario + Lo que hiciste cada
+          día)</h4>
         <div id="journalCombinedHistoryList" class="space-y-3"></div>
       </div>
     </section>
@@ -855,26 +1020,33 @@
   <!-- ========================================================================= -->
   <!-- MODAL MULTI-CHECK DE EJERCICIOS (CON PESTAÑAS QUE SE ILUMINAN DE VERDAD)  -->
   <!-- ========================================================================= -->
-  <div id="exercisePickerModal" class="fixed inset-0 bg-black/90 backdrop-blur-sm hidden items-center justify-center z-50 p-3">
-    <div class="studio-card rounded-3xl max-w-lg w-full max-h-[88vh] flex flex-col overflow-hidden border border-slate-700">
+  <div id="exercisePickerModal"
+    class="fixed inset-0 bg-black/90 backdrop-blur-sm hidden items-center justify-center z-50 p-3">
+    <div
+      class="studio-card rounded-3xl max-w-lg w-full max-h-[88vh] flex flex-col overflow-hidden border border-slate-700">
       <div class="p-4 border-b border-slate-800 flex items-center justify-between">
-        <button onclick="closeExercisePickerModal()" class="px-3 py-1.5 rounded-xl bg-slate-800 text-xs font-bold text-slate-300">Cancelar</button>
+        <button onclick="closeExercisePickerModal()"
+          class="px-3 py-1.5 rounded-xl bg-slate-800 text-xs font-bold text-slate-300">Cancelar</button>
         <span class="text-sm font-extrabold text-white">Seleccionar Ejercicios</span>
-        <button onclick="confirmMultiCheckedExercises()" id="btnConfirmMultiEx" class="px-4 py-1.5 rounded-xl bg-emerald-500 text-xs font-extrabold text-slate-950">
+        <button onclick="confirmMultiCheckedExercises()" id="btnConfirmMultiEx"
+          class="px-4 py-1.5 rounded-xl bg-emerald-500 text-xs font-extrabold text-slate-950">
           Añadir (0)
         </button>
       </div>
 
       <div class="p-3 space-y-2.5 border-b border-slate-800">
         <div id="pickerRoutineTarget" class="hidden">
-          <label for="pickerRoutineSelect" class="mb-1.5 block text-[11px] font-bold text-slate-300">Añadir a esta rutina</label>
+          <label for="pickerRoutineSelect" class="mb-1.5 block text-[11px] font-bold text-slate-300">Añadir a esta
+            rutina</label>
           <select id="pickerRoutineSelect" class="studio-input w-full rounded-xl px-3 py-2 text-xs">
             <option value="">Elige una rutina</option>
           </select>
         </div>
         <p id="pickerTargetSummary" class="hidden text-[11px] font-bold text-emerald-300"></p>
         <p id="pickerFeedback" class="hidden text-[11px] text-amber-300" aria-live="polite"></p>
-        <input type="text" id="pickerSearchInput" oninput="renderPickerExercisesList()" placeholder="🔍 Buscar ejercicio (ej. banca, sentadilla, remo, bíceps)..." class="w-full studio-input rounded-xl px-3.5 py-2 text-xs">
+        <input type="text" id="pickerSearchInput" oninput="renderPickerExercisesList()"
+          placeholder="🔍 Buscar ejercicio (ej. banca, sentadilla, remo, bíceps)..."
+          class="w-full studio-input rounded-xl px-3.5 py-2 text-xs">
         <!-- Botones de Músculo que SE ILUMINAN al seleccionarlos y muestran cuántos llevas marcados -->
         <div class="flex gap-1.5 overflow-x-auto pb-1" id="pickerMusclePills"></div>
       </div>
@@ -883,14 +1055,16 @@
     </div>
   </div>
 
-  <div id="exerciseDetailModal" class="fixed inset-0 bg-black/90 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+  <div id="exerciseDetailModal"
+    class="fixed inset-0 bg-black/90 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
     <div class="studio-card w-full max-w-md rounded-3xl border border-slate-700 p-5 space-y-4">
       <div class="flex items-start justify-between gap-3">
         <div>
           <h3 id="exerciseDetailTitle" class="text-lg font-extrabold text-white"></h3>
           <p id="exerciseDetailMeta" class="mt-1 text-xs text-emerald-300"></p>
         </div>
-        <button type="button" onclick="closeExerciseDetails()" class="rounded-xl bg-slate-800 px-3 py-1.5 text-slate-300" aria-label="Cerrar ficha">✕</button>
+        <button type="button" onclick="closeExerciseDetails()"
+          class="rounded-xl bg-slate-800 px-3 py-1.5 text-slate-300" aria-label="Cerrar ficha">✕</button>
       </div>
       <div class="force-exercise-detail">
         <span>Última marca de referencia</span>
@@ -902,10 +1076,12 @@
       </label>
       <p id="exerciseDetailFeedback" class="min-h-4 text-xs text-emerald-300" aria-live="polite"></p>
       <div class="grid grid-cols-2 gap-2">
-        <button type="button" onclick="addLibraryExerciseToRoutine()" class="rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-3 py-2.5 text-xs font-extrabold text-emerald-300">
+        <button type="button" onclick="addLibraryExerciseToRoutine()"
+          class="rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-3 py-2.5 text-xs font-extrabold text-emerald-300">
           Añadir a rutina
         </button>
-        <button type="button" onclick="startLibraryExerciseWorkout()" class="rounded-xl bg-emerald-500 px-3 py-2.5 text-xs font-extrabold text-slate-950">
+        <button type="button" onclick="startLibraryExerciseWorkout()"
+          class="rounded-xl bg-emerald-500 px-3 py-2.5 text-xs font-extrabold text-slate-950">
           Entrenar ahora
         </button>
       </div>
@@ -913,7 +1089,8 @@
   </div>
 
   <!-- MODAL SINCRONIZAR RELOJ / SALUD (MI FIT, ZEPP LIFE, WEB BLUETOOTH, APPLE HEALTH) -->
-  <div id="watchSyncModal" class="fixed inset-0 bg-black/85 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+  <div id="watchSyncModal"
+    class="fixed inset-0 bg-black/85 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
     <div class="studio-card rounded-2xl p-5 max-w-md w-full space-y-4 border border-orange-500/40">
       <div class="flex justify-between items-center">
         <div class="flex items-center gap-2">
@@ -929,7 +1106,8 @@
       </div>
 
       <div class="space-y-2 text-xs">
-        <button onclick="connectRealBluetoothWatch()" class="w-full p-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-cyan-500/40 flex items-center justify-between text-left">
+        <button onclick="connectRealBluetoothWatch()"
+          class="w-full p-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-cyan-500/40 flex items-center justify-between text-left">
           <div>
             <b class="text-cyan-300 block">📡 Buscar Reloj por Bluetooth (Web BLE)</b>
             <span class="text-[11px] text-slate-400">Conecta directo si tu pulsera/reloj tiene Bluetooth abierto</span>
@@ -937,7 +1115,8 @@
           <span class="font-bold text-cyan-400">Conectar ➔</span>
         </button>
 
-        <button onclick="syncSimulatedWatchSteps()" class="w-full p-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-orange-500/40 flex items-center justify-between text-left">
+        <button onclick="syncSimulatedWatchSteps()"
+          class="w-full p-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-orange-500/40 flex items-center justify-between text-left">
           <div>
             <b class="text-orange-300 block">⚡ Importar Lectura de Mi Fit / Zepp Life</b>
             <span class="text-[11px] text-slate-400">Sincroniza los pasos registrados hoy en tu cuenta</span>
@@ -945,7 +1124,8 @@
           <span class="font-bold text-orange-400">Importar ➔</span>
         </button>
 
-        <label class="w-full p-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 flex items-center justify-between text-left cursor-pointer block">
+        <label
+          class="w-full p-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 flex items-center justify-between text-left cursor-pointer block">
           <div>
             <b class="text-white block">📂 Subir archivo exportado (.CSV / .JSON)</b>
             <span class="text-[11px] text-slate-400">Exportación de Zepp Life, Mi Fitness o Salud</span>
@@ -958,15 +1138,18 @@
   </div>
 
   <!-- MODAL PARA CREAR UN CUIDADO PERSONALIZADO -->
-  <div id="careProfileModal" class="fixed inset-0 bg-black/85 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+  <div id="careProfileModal"
+    class="fixed inset-0 bg-black/85 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
     <div class="studio-card rounded-2xl p-5 max-w-md w-full space-y-4 border border-emerald-500/40">
       <div class="flex items-center justify-between">
         <h3 id="careProfileModalTitle" class="text-base font-extrabold text-white">Añadir cuidado</h3>
         <button onclick="closeCareProfileModal()" class="text-slate-400" aria-label="Cerrar">✕</button>
       </div>
       <div class="grid grid-cols-[56px_1fr] gap-2">
-        <input id="careProfileEmojiInput" class="studio-input rounded-xl px-3 py-2 text-center text-lg" value="🐾" maxlength="2" aria-label="Emoji del cuidado">
-        <input id="careProfileNameInput" class="studio-input rounded-xl px-3 py-2 text-xs" placeholder="Nombre (ej. Luna, Plantas, Medicación)">
+        <input id="careProfileEmojiInput" class="studio-input rounded-xl px-3 py-2 text-center text-lg" value="🐾"
+          maxlength="2" aria-label="Emoji del cuidado">
+        <input id="careProfileNameInput" class="studio-input rounded-xl px-3 py-2 text-xs"
+          placeholder="Nombre (ej. Luna, Plantas, Medicación)">
       </div>
       <select id="careProfileTypeInput" class="studio-input rounded-xl px-3 py-2 text-xs w-full">
         <option value="pet">Mascota</option>
@@ -975,76 +1158,97 @@
         <option value="home">Casa</option>
         <option value="other">Otro</option>
       </select>
-      <input id="careProfileTasksInput" class="studio-input rounded-xl px-3 py-2 text-xs w-full" placeholder="Tareas separadas por comas (ej. Comida, Agua, Paseo)">
-      <button onclick="saveCareProfile()" class="w-full py-2.5 rounded-xl bg-emerald-500 text-slate-950 text-xs font-extrabold">Guardar cuidado</button>
+      <input id="careProfileTasksInput" class="studio-input rounded-xl px-3 py-2 text-xs w-full"
+        placeholder="Tareas separadas por comas (ej. Comida, Agua, Paseo)">
+      <button onclick="saveCareProfile()"
+        class="w-full py-2.5 rounded-xl bg-emerald-500 text-slate-950 text-xs font-extrabold">Guardar cuidado</button>
     </div>
   </div>
 
   <!-- MODAL CREAR NUEVA RUTINA -->
-  <div id="routineEditorModal" class="fixed inset-0 bg-black/90 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
-    <div class="studio-card flex max-h-[88vh] w-full max-w-lg flex-col overflow-hidden rounded-3xl border border-slate-700">
+  <div id="routineEditorModal"
+    class="fixed inset-0 bg-black/90 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+    <div
+      class="studio-card flex max-h-[88vh] w-full max-w-lg flex-col overflow-hidden rounded-3xl border border-slate-700">
       <div class="flex items-center justify-between border-b border-slate-800 p-4">
         <div>
           <h3 class="text-sm font-extrabold text-white">Editar rutina</h3>
           <p class="mt-1 text-[11px] text-slate-400">Cambia el nombre, orden o ejercicios.</p>
         </div>
-        <button type="button" onclick="closeRoutineEditor()" class="rounded-xl bg-slate-800 px-3 py-1.5 text-slate-300" aria-label="Cerrar editor de rutina">✕</button>
+        <button type="button" onclick="closeRoutineEditor()" class="rounded-xl bg-slate-800 px-3 py-1.5 text-slate-300"
+          aria-label="Cerrar editor de rutina">✕</button>
       </div>
       <div class="space-y-3 overflow-y-auto p-4">
         <label for="routineEditorName" class="block text-xs font-bold text-slate-300">Nombre de la rutina</label>
-        <input id="routineEditorName" type="text" maxlength="60" class="studio-input w-full rounded-xl px-3 py-2.5 text-sm" placeholder="Ej. Día de Pierna">
+        <input id="routineEditorName" type="text" maxlength="60"
+          class="studio-input w-full rounded-xl px-3 py-2.5 text-sm" placeholder="Ej. Día de Pierna">
         <div id="routineEditorExerciseList" class="force-routine-editor-list"></div>
         <p id="routineEditorFeedback" class="min-h-4 text-xs text-amber-300" aria-live="polite"></p>
         <div class="grid grid-cols-2 gap-2">
-          <button type="button" onclick="addExerciseToActiveRoutine()" class="rounded-xl border border-cyan-500/40 bg-cyan-500/10 px-3 py-2.5 text-xs font-extrabold text-cyan-200">
+          <button type="button" onclick="addExerciseToActiveRoutine()"
+            class="rounded-xl border border-cyan-500/40 bg-cyan-500/10 px-3 py-2.5 text-xs font-extrabold text-cyan-200">
             + Añadir ejercicios
           </button>
-          <button type="button" onclick="saveRoutineEditor()" class="rounded-xl bg-emerald-500 px-3 py-2.5 text-xs font-extrabold text-slate-950">
+          <button type="button" onclick="saveRoutineEditor()"
+            class="rounded-xl bg-emerald-500 px-3 py-2.5 text-xs font-extrabold text-slate-950">
             Guardar cambios
           </button>
         </div>
-        <button type="button" onclick="deleteRoutineFromEditor()" class="w-full rounded-xl border border-rose-500/30 bg-rose-500/10 px-3 py-2.5 text-xs font-bold text-rose-300">
+        <button type="button" onclick="deleteRoutineFromEditor()"
+          class="w-full rounded-xl border border-rose-500/30 bg-rose-500/10 px-3 py-2.5 text-xs font-bold text-rose-300">
           Eliminar rutina
         </button>
       </div>
     </div>
   </div>
 
-  <div id="saveRoutineFromWorkoutModal" class="fixed inset-0 bg-black/90 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+  <div id="saveRoutineFromWorkoutModal"
+    class="fixed inset-0 bg-black/90 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
     <div class="studio-card w-full max-w-md space-y-4 rounded-3xl border border-emerald-500/30 p-5">
       <div class="flex items-start justify-between gap-3">
         <div>
           <h3 class="text-base font-extrabold text-white">Guardar plantilla</h3>
-          <p class="mt-1 text-xs text-slate-400">Guarda los ejercicios y el número de series para volver a empezar desde ellos.</p>
+          <p class="mt-1 text-xs text-slate-400">Guarda los ejercicios y el número de series para volver a empezar desde
+            ellos.</p>
         </div>
-        <button type="button" onclick="closeSaveRoutineModal()" class="rounded-xl bg-slate-800 px-3 py-1.5 text-slate-300" aria-label="Cerrar">✕</button>
+        <button type="button" onclick="closeSaveRoutineModal()"
+          class="rounded-xl bg-slate-800 px-3 py-1.5 text-slate-300" aria-label="Cerrar">✕</button>
       </div>
       <label for="saveRoutineFromWorkoutName" class="block text-xs font-bold text-slate-300">Nombre</label>
-      <input id="saveRoutineFromWorkoutName" type="text" maxlength="60" class="studio-input w-full rounded-xl px-3 py-2.5 text-sm">
+      <input id="saveRoutineFromWorkoutName" type="text" maxlength="60"
+        class="studio-input w-full rounded-xl px-3 py-2.5 text-sm">
       <p id="saveRoutineFromWorkoutFeedback" class="min-h-4 text-xs text-amber-300" aria-live="polite"></p>
-      <button id="updateWorkoutRoutineButton" type="button" onclick="saveWorkoutAsRoutine(true)" class="hidden w-full rounded-xl border border-cyan-400/40 bg-cyan-400/10 px-3 py-2.5 text-xs font-extrabold text-cyan-200">
+      <button id="updateWorkoutRoutineButton" type="button" onclick="saveWorkoutAsRoutine(true)"
+        class="hidden w-full rounded-xl border border-cyan-400/40 bg-cyan-400/10 px-3 py-2.5 text-xs font-extrabold text-cyan-200">
         Actualizar rutina original
       </button>
-      <button type="button" onclick="saveWorkoutAsRoutine(false)" class="w-full rounded-xl bg-emerald-500 px-3 py-2.5 text-xs font-extrabold text-slate-950">
+      <button type="button" onclick="saveWorkoutAsRoutine(false)"
+        class="w-full rounded-xl bg-emerald-500 px-3 py-2.5 text-xs font-extrabold text-slate-950">
         Guardar como plantilla nueva
       </button>
-      <button type="button" onclick="closeSaveRoutineModal()" class="w-full rounded-xl bg-slate-800 px-3 py-2.5 text-xs font-bold text-slate-300">
+      <button type="button" onclick="closeSaveRoutineModal()"
+        class="w-full rounded-xl bg-slate-800 px-3 py-2.5 text-xs font-bold text-slate-300">
         Cancelar
       </button>
     </div>
   </div>
 
-  <div id="routineUpdatePromptModal" class="fixed inset-0 bg-black/90 backdrop-blur-sm hidden items-center justify-center p-4">
+  <div id="routineUpdatePromptModal"
+    class="fixed inset-0 bg-black/90 backdrop-blur-sm hidden items-center justify-center p-4">
     <div class="studio-card w-full max-w-sm space-y-4 rounded-3xl border border-cyan-400/35 p-5">
       <div>
         <h3 class="text-base font-extrabold text-white">¿Actualizar la plantilla?</h3>
-        <p class="mt-1 text-xs leading-relaxed text-slate-300">Has cambiado ejercicios u orden/series respecto a <strong id="routineUpdatePromptName" class="text-cyan-200"></strong>. Puedes actualizarla o conservarla como estaba.</p>
+        <p class="mt-1 text-xs leading-relaxed text-slate-300">Has cambiado ejercicios u orden/series respecto a <strong
+            id="routineUpdatePromptName" class="text-cyan-200"></strong>. Puedes actualizarla o conservarla como estaba.
+        </p>
       </div>
       <p id="routineUpdatePromptFeedback" class="min-h-4 text-xs text-amber-300" aria-live="polite"></p>
-      <button type="button" onclick="applyPendingRoutineUpdate()" class="w-full rounded-xl bg-cyan-400 px-3 py-2.5 text-xs font-extrabold text-slate-950">
+      <button type="button" onclick="applyPendingRoutineUpdate()"
+        class="w-full rounded-xl bg-cyan-400 px-3 py-2.5 text-xs font-extrabold text-slate-950">
         Actualizar rutina
       </button>
-      <button type="button" onclick="closeRoutineUpdatePrompt()" class="w-full rounded-xl bg-slate-800 px-3 py-2.5 text-xs font-bold text-slate-300">
+      <button type="button" onclick="closeRoutineUpdatePrompt()"
+        class="w-full rounded-xl bg-slate-800 px-3 py-2.5 text-xs font-bold text-slate-300">
         Mantener rutina original
       </button>
     </div>
@@ -1056,23 +1260,29 @@
         <h3 class="text-sm font-extrabold text-white">➕ Crear Nuevo Día de Entreno</h3>
         <button onclick="closeCreateRoutineModal()" class="text-slate-400">✕</button>
       </div>
-      <input type="text" id="newRoutineNameInput" placeholder="Ej. Día de Pecho, Pierna Completa, Brazos..." class="w-full studio-input rounded-xl px-3 py-2 text-xs">
-      <button onclick="createNewHevyRoutine()" class="w-full py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-extrabold text-xs">Crear y Elegir Ejercicios</button>
+      <input type="text" id="newRoutineNameInput" placeholder="Ej. Día de Pecho, Pierna Completa, Brazos..."
+        class="w-full studio-input rounded-xl px-3 py-2 text-xs">
+      <button onclick="createNewHevyRoutine()"
+        class="w-full py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-extrabold text-xs">Crear y Elegir
+        Ejercicios</button>
     </div>
   </div>
 
   <!-- MODAL DE ASISTENTE DE VOZ REAL (CON INDICADOR ROJO EN VIVO) -->
   <div id="voiceModal" class="fixed inset-0 bg-black/85 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
-    <div class="studio-card rounded-2xl p-5 max-w-md w-full space-y-4 text-center border border-emerald-500/40" id="voiceModalCard">
+    <div class="studio-card rounded-2xl p-5 max-w-md w-full space-y-4 text-center border border-emerald-500/40"
+      id="voiceModalCard">
 
       <!-- Icono central que cambia de Verde a ROJO parpadeante al grabar -->
-      <div id="voiceMicCircle" class="w-14 h-14 rounded-full bg-emerald-500/20 border-2 border-emerald-500/40 text-emerald-300 flex items-center justify-center text-2xl mx-auto transition-all duration-300">
+      <div id="voiceMicCircle"
+        class="w-14 h-14 rounded-full bg-emerald-500/20 border-2 border-emerald-500/40 text-emerald-300 flex items-center justify-center text-2xl mx-auto transition-all duration-300">
         🎙️
       </div>
 
       <div>
         <h3 class="text-base font-extrabold text-white" id="voiceModalStatusTitle">Control por Voz</h3>
-        <p class="text-[11px] text-slate-400" id="voiceModalStatusSub">Pulsa el botón para hablar (se pondrá en rojo al escuchar)</p>
+        <p class="text-[11px] text-slate-400" id="voiceModalStatusSub">Pulsa el botón para hablar (se pondrá en rojo al
+          escuchar)</p>
       </div>
 
       <p id="voiceTranscriptBox" class="voice-status-panel voice-status-panel-idle">
@@ -1080,7 +1290,8 @@
       </p>
 
       <div class="voice-action-row">
-        <button onclick="toggleRealVoiceRecognition()" id="btnStartMicListen" class="voice-record-button voice-record-button-idle">
+        <button onclick="toggleRealVoiceRecognition()" id="btnStartMicListen"
+          class="voice-record-button voice-record-button-idle">
           🎙️ Empezar a Hablar
         </button>
         <button onclick="speakDaySummaryAloud()" class="voice-summary-button">
@@ -1091,16 +1302,20 @@
       <div class="voice-examples">
         <span class="voice-examples-title">Ejemplos de cosas que puedes decirle:</span>
         <button onclick="processSpokenText('He dado agua y comida a los pavos')" class="voice-example-button">
-          <span class="voice-example-avatar">🧑‍🦱</span><span class="voice-example-bubble">🗣</span><span>"He dado agua y comida a los pavos"</span>
+          <span class="voice-example-avatar">🧑‍🦱</span><span class="voice-example-bubble">🗣</span><span>"He dado agua
+            y comida a los pavos"</span>
         </button>
         <button onclick="processSpokenText('Apunta en la compra pechuga de pollo')" class="voice-example-button">
-          <span class="voice-example-avatar">👩‍🦰</span><span class="voice-example-bubble">🗣</span><span>"Apunta en la compra pechuga de pollo"</span>
+          <span class="voice-example-avatar">👩‍🦰</span><span class="voice-example-bubble">🗣</span><span>"Apunta en la
+            compra pechuga de pollo"</span>
         </button>
         <button onclick="processSpokenText('He gastado 15 euros en gasolina')" class="voice-example-button">
-          <span class="voice-example-avatar">🧑‍🦱</span><span class="voice-example-bubble">🗣</span><span>"He gastado 15 euros en gasolina"</span>
+          <span class="voice-example-avatar">🧑‍🦱</span><span class="voice-example-bubble">🗣</span><span>"He gastado
+            15 euros en gasolina"</span>
         </button>
         <button onclick="processSpokenText('He hecho 8500 pasos y 40 minutos de estudio')" class="voice-example-button">
-          <span class="voice-example-avatar">👩‍🦰</span><span class="voice-example-bubble">🗣</span><span>"He hecho 8500 pasos y 40 minutos de estudio"</span>
+          <span class="voice-example-avatar">👩‍🦰</span><span class="voice-example-bubble">🗣</span><span>"He hecho
+            8500 pasos y 40 minutos de estudio"</span>
         </button>
       </div>
       <button onclick="closeVoiceModal()" class="voice-close-button">Cerrar</button>
@@ -1119,45 +1334,69 @@
       </div>
 
       <div id="authSignedOutForm" class="space-y-3">
-        <input type="email" id="authEmailInput" autocomplete="email" placeholder="Tu email" class="w-full studio-input rounded-xl px-3 py-2.5 text-xs">
-        <input type="password" id="authPasswordInput" autocomplete="current-password" placeholder="Contraseña (mínimo 6 caracteres)" class="w-full studio-input rounded-xl px-3 py-2.5 text-xs">
-        <p id="authFeedback" class="hidden rounded-xl bg-slate-900 border border-slate-800 p-3 text-xs leading-relaxed"></p>
+        <input type="email" id="authEmailInput" autocomplete="email" placeholder="Tu email"
+          class="w-full studio-input rounded-xl px-3 py-2.5 text-xs">
+        <input type="password" id="authPasswordInput" autocomplete="current-password"
+          placeholder="Contraseña (mínimo 6 caracteres)" class="w-full studio-input rounded-xl px-3 py-2.5 text-xs">
+        <p id="authFeedback" class="hidden rounded-xl bg-slate-900 border border-slate-800 p-3 text-xs leading-relaxed">
+        </p>
         <div class="flex gap-2">
-          <button onclick="signInWithEmail()" class="flex-1 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs">Entrar</button>
-          <button onclick="signUpWithEmail()" class="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-extrabold text-xs">Crear cuenta</button>
+          <button onclick="signInWithEmail()"
+            class="flex-1 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs">Entrar</button>
+          <button onclick="signUpWithEmail()"
+            class="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-extrabold text-xs">Crear
+            cuenta</button>
         </div>
-        <button onclick="sendPasswordReset()" class="w-full text-[11px] text-emerald-300 hover:text-emerald-200">He olvidado mi contraseña</button>
+        <button onclick="sendPasswordReset()" class="w-full text-[11px] text-emerald-300 hover:text-emerald-200">He
+          olvidado mi contraseña</button>
       </div>
 
       <div id="authSignedInPanel" class="hidden space-y-3">
-        <p class="text-xs text-slate-300">Sesión iniciada como <b id="authCurrentEmail" class="text-emerald-300 break-all"></b></p>
-        <input type="text" id="profileUsernameInput" autocomplete="username" maxlength="24" placeholder="Usuario único (ej. carlos_2004)" class="w-full studio-input rounded-xl px-3 py-2.5 text-xs">
-        <input type="text" id="profileDisplayNameInput" autocomplete="name" maxlength="60" placeholder="Nombre visible (opcional)" class="w-full studio-input rounded-xl px-3 py-2.5 text-xs">
-        <button onclick="saveUserProfile()" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs">Guardar perfil</button>
-        <button onclick="openFamilyModal()" class="w-full py-2.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/30 text-cyan-200 font-extrabold text-xs">👨‍👩‍👧‍👦 Familia y privacidad</button>
-        <p id="authSignedInFeedback" class="hidden rounded-xl bg-slate-900 border border-slate-800 p-3 text-xs leading-relaxed"></p>
-        <button onclick="signOutFromLifeOS()" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-extrabold text-xs">Cerrar sesión</button>
+        <p class="text-xs text-slate-300">Sesión iniciada como <b id="authCurrentEmail"
+            class="text-emerald-300 break-all"></b></p>
+        <input type="text" id="profileUsernameInput" autocomplete="username" maxlength="24"
+          placeholder="Usuario único (ej. carlos_2004)" class="w-full studio-input rounded-xl px-3 py-2.5 text-xs">
+        <input type="text" id="profileDisplayNameInput" autocomplete="name" maxlength="60"
+          placeholder="Nombre visible (opcional)" class="w-full studio-input rounded-xl px-3 py-2.5 text-xs">
+        <button onclick="saveUserProfile()"
+          class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs">Guardar
+          perfil</button>
+        <button onclick="openFamilyModal()"
+          class="w-full py-2.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/30 text-cyan-200 font-extrabold text-xs">👨‍👩‍👧‍👦
+          Familia y privacidad</button>
+        <p id="authSignedInFeedback"
+          class="hidden rounded-xl bg-slate-900 border border-slate-800 p-3 text-xs leading-relaxed"></p>
+        <button onclick="signOutFromLifeOS()"
+          class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-extrabold text-xs">Cerrar
+          sesión</button>
       </div>
 
     </div>
   </div>
 
   <div id="familyModal" class="fixed inset-0 bg-black/85 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
-    <div class="studio-card rounded-2xl p-5 max-w-md w-full max-h-[88vh] overflow-y-auto space-y-4 border border-cyan-400/30">
+    <div
+      class="studio-card rounded-2xl p-5 max-w-md w-full max-h-[88vh] overflow-y-auto space-y-4 border border-cyan-400/30">
       <div class="flex items-start justify-between gap-3">
         <div>
           <h3 class="text-base font-extrabold text-white">👨‍👩‍👧‍👦 Familia y privacidad</h3>
           <p class="text-[11px] text-slate-400 mt-1">Únete a un hogar y controla exactamente qué compartes.</p>
         </div>
-        <button onclick="closeFamilyModal()" class="text-slate-400 hover:text-white" aria-label="Cerrar familia">✕</button>
+        <button onclick="closeFamilyModal()" class="text-slate-400 hover:text-white"
+          aria-label="Cerrar familia">✕</button>
       </div>
       <div id="familySetupPanel" class="space-y-3">
-        <input id="familyNameInput" maxlength="60" placeholder="Nombre del hogar (ej. Familia García)" class="w-full studio-input rounded-xl px-3 py-2.5 text-xs">
-        <button onclick="createFamilyHousehold()" class="w-full py-2.5 rounded-xl bg-cyan-400 text-slate-950 font-extrabold text-xs">Crear hogar</button>
-        <div class="flex items-center gap-2 text-[10px] text-slate-500"><span class="h-px bg-slate-800 flex-1"></span>o únete con código<span class="h-px bg-slate-800 flex-1"></span></div>
+        <input id="familyNameInput" maxlength="60" placeholder="Nombre del hogar (ej. Familia García)"
+          class="w-full studio-input rounded-xl px-3 py-2.5 text-xs">
+        <button onclick="createFamilyHousehold()"
+          class="w-full py-2.5 rounded-xl bg-cyan-400 text-slate-950 font-extrabold text-xs">Crear hogar</button>
+        <div class="flex items-center gap-2 text-[10px] text-slate-500"><span class="h-px bg-slate-800 flex-1"></span>o
+          únete con código<span class="h-px bg-slate-800 flex-1"></span></div>
         <div class="flex gap-2">
-          <input id="familyCodeInput" maxlength="10" placeholder="FAM-1A2B3C" class="flex-1 studio-input rounded-xl px-3 py-2.5 text-xs uppercase">
-          <button onclick="joinFamilyHousehold()" class="px-3 rounded-xl bg-slate-800 border border-slate-700 text-cyan-200 text-xs font-extrabold">Unirse</button>
+          <input id="familyCodeInput" maxlength="10" placeholder="FAM-1A2B3C"
+            class="flex-1 studio-input rounded-xl px-3 py-2.5 text-xs uppercase">
+          <button onclick="joinFamilyHousehold()"
+            class="px-3 rounded-xl bg-slate-800 border border-slate-700 text-cyan-200 text-xs font-extrabold">Unirse</button>
         </div>
       </div>
       <div id="familyDetailsPanel" class="hidden space-y-4">
@@ -1165,7 +1404,8 @@
           <span class="text-[10px] uppercase font-bold text-slate-500">Tu código de hogar</span>
           <div class="flex items-center justify-between gap-2 mt-1">
             <strong id="familyInviteCode" class="font-mono text-lg text-cyan-300 tracking-wider"></strong>
-            <button onclick="copyFamilyCode()" class="px-2 py-1 rounded-lg bg-cyan-400/15 text-[10px] font-bold text-cyan-200">Copiar</button>
+            <button onclick="copyFamilyCode()"
+              class="px-2 py-1 rounded-lg bg-cyan-400/15 text-[10px] font-bold text-cyan-200">Copiar</button>
           </div>
         </div>
         <div>
@@ -1177,23 +1417,30 @@
           <p class="text-[10px] text-slate-500 mb-2">Todo empieza desactivado. Puedes cambiarlo cuando quieras.</p>
           <div id="familySharingOptions" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5"></div>
         </div>
-        <button onclick="leaveFamilyHousehold()" class="w-full py-2 rounded-xl bg-rose-500/10 border border-rose-500/25 text-rose-300 text-xs font-bold">Salir del hogar</button>
+        <button onclick="leaveFamilyHousehold()"
+          class="w-full py-2 rounded-xl bg-rose-500/10 border border-rose-500/25 text-rose-300 text-xs font-bold">Salir
+          del hogar</button>
       </div>
       <p id="familyFeedback" class="hidden rounded-xl p-3 text-xs leading-relaxed"></p>
     </div>
   </div>
 
   <!-- MODAL RESTABLECER CONTRASEÑA -->
-  <div id="passwordRecoveryModal" class="fixed inset-0 bg-black/85 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+  <div id="passwordRecoveryModal"
+    class="fixed inset-0 bg-black/85 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
     <div class="studio-card rounded-2xl p-5 max-w-sm w-full space-y-4 border border-emerald-500/30">
       <div>
         <h3 class="text-base font-extrabold text-white">Nueva contraseña</h3>
         <p class="text-[11px] text-slate-400 mt-1">Elige una contraseña nueva para tu cuenta de LifeOS.</p>
       </div>
-      <input type="password" id="newPasswordInput" autocomplete="new-password" placeholder="Nueva contraseña (mínimo 6 caracteres)" class="w-full studio-input rounded-xl px-3 py-2.5 text-xs">
-      <input type="password" id="confirmPasswordInput" autocomplete="new-password" placeholder="Repite la nueva contraseña" class="w-full studio-input rounded-xl px-3 py-2.5 text-xs">
+      <input type="password" id="newPasswordInput" autocomplete="new-password"
+        placeholder="Nueva contraseña (mínimo 6 caracteres)" class="w-full studio-input rounded-xl px-3 py-2.5 text-xs">
+      <input type="password" id="confirmPasswordInput" autocomplete="new-password"
+        placeholder="Repite la nueva contraseña" class="w-full studio-input rounded-xl px-3 py-2.5 text-xs">
       <p id="passwordRecoveryFeedback" class="hidden rounded-xl p-3 text-xs leading-relaxed"></p>
-      <button onclick="updateRecoveredPassword()" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs">Guardar nueva contraseña</button>
+      <button onclick="updateRecoveredPassword()"
+        class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs">Guardar
+        nueva contraseña</button>
     </div>
   </div>
 
@@ -1206,6 +1453,7 @@
   <script src="js/voice.js?v=20261209-2002"></script>
   <script src="js/views.js?v=20261209-2029"></script>
 </body>
+
 </html>
 
 <!-- This is a comment -->
