@@ -1714,13 +1714,23 @@ const EXERCISE_CATALOG = [
     function formatHumanDate(isoStr) {
       try {
         const d = new Date(isoStr + 'T12:00:00');
-        return d.toLocaleDateString('es-ES', { weekday: 'short', day: 'numeric', month: 'short' });
+        const formatted = d.toLocaleDateString('es-ES', { weekday: 'short', day: 'numeric', month: 'short' });
+        return formatted.charAt(0).toUpperCase() + formatted.slice(1);
       } catch(e) { return isoStr; }
+    }
+
+    function formatNumericDate(isoStr) {
+      if (!isoStr || typeof isoStr !== 'string') return '';
+      const parts = isoStr.split('-');
+      if (parts.length !== 3) return isoStr;
+      return `${parts[2]}/${parts[1]}/${parts[0]}`;
     }
 
     // --- ACTUALIZAR TODAS LAS VISTAS AL CAMBIAR DE FECHA ---
     function refreshCurrentActiveView() {
       document.getElementById('currentDatePicker').value = currentDate;
+      const dateDisplayEl = document.getElementById('currentDateDisplay');
+      if (dateDisplayEl) dateDisplayEl.textContent = formatNumericDate(currentDate);
       const isToday = currentDate === getTodayISO();
       document.getElementById('headerReadableDate').textContent = isToday
         ? `Hoy (${formatHumanDate(currentDate)})`
@@ -1756,7 +1766,7 @@ const EXERCISE_CATALOG = [
         const b1 = document.getElementById('mode-btn-' + m);
         const b2 = document.getElementById('top-mode-' + m);
         if (b1) b1.className = m === mode ? 'py-1.5 rounded-lg bg-emerald-500 text-slate-950 font-extrabold' : 'py-1.5 rounded-lg text-slate-400 hover:text-white';
-        if (b2) b2.className = m === mode ? 'px-2.5 py-1 rounded-lg bg-emerald-500 text-slate-950 font-extrabold transition' : 'px-2.5 py-1 rounded-lg text-slate-400 transition';
+        if (b2) b2.classList.toggle('is-active', m === mode);
       });
       document.querySelectorAll('[data-scope]').forEach(el => {
         const sc = el.getAttribute('data-scope');
@@ -1861,11 +1871,7 @@ const EXERCISE_CATALOG = [
       const uses = getGhostUsesThisWeek();
       const canActivate = (day.steps || 0) >= 5000 && uses < 2;
       button.classList.toggle('ghost-mode-ready', canActivate && !day.ghostMode);
-      button.classList.toggle('bg-emerald-500/20', !!day.ghostMode);
-      button.classList.toggle('border-emerald-500/40', !!day.ghostMode);
-      button.classList.toggle('text-emerald-300', !!day.ghostMode);
-      button.classList.toggle('border-slate-800', !day.ghostMode);
-      button.classList.toggle('text-slate-400', !day.ghostMode);
+      button.classList.toggle('ghost-mode-active', !!day.ghostMode);
       button.disabled = !day.ghostMode && !canActivate;
       button.title = day.ghostMode
         ? `Modo fantasma activo para ${formatHumanDate(currentDate)}: este día protege tu racha`
