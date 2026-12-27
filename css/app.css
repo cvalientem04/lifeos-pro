@@ -3324,27 +3324,27 @@ header.is-scrolled .lifeos-header-brand p {
 
 .bottom-dock {
   position: fixed;
-  background: rgba(13, 17, 23, 0.45) !important;
-  backdrop-filter: blur(30px) saturate(200%) !important;
-  -webkit-backdrop-filter: blur(30px) saturate(200%) !important;
-  border: 1px solid rgba(255, 255, 255, 0.18) !important;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
   background: rgba(11, 17, 30, 0.68) !important;
   backdrop-filter: blur(18px) saturate(180%) !important;
   -webkit-backdrop-filter: blur(18px) saturate(180%) !important;
-  border: 1px solid rgba(255, 255, 255, 0.16) !important;
-  box-shadow: 0 18px 42px rgba(2, 6, 23, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.2), inset 0 -1px 0 rgba(52, 211, 153, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -1px 0 rgba(52, 211, 153, 0.08) !important;
   border-radius: 9999px !important;
-  padding: 4px 6px !important;
-  margin-left: 4px;
-  margin-right: 4px;
+  padding: 4px !important;
+  margin-left: auto;
+  margin-right: auto;
   width: auto !important;
-  left: 0;
-  right: 0;
-  bottom: 4px !important;
+  max-width: 440px;
+  left: 12px !important;
+  right: 12px !important;
+  bottom: max(22px, calc(env(safe-area-inset-bottom) + 12px)) !important;
   display: flex;
-  justify-content: flex-start;
+  justify-content: space-between;
   align-items: center;
+  overflow: visible;
   touch-action: none;
 }
 
@@ -3356,8 +3356,6 @@ header.is-scrolled .lifeos-header-brand p {
   z-index: 2;
   flex: 1;
   text-align: center;
-  color: #a0a8b5 !important;
-  transition: color 0.1s ease, transform 0.2s ease !important;
   color: #94a3b8 !important;
   transition: color 0.16s ease, transform 0.2s ease !important;
 }
@@ -3368,7 +3366,6 @@ header.is-scrolled .lifeos-header-brand p {
   height: 24px;
   flex: 0 0 24px;
   color: currentColor;
-  transition: color 0.1s ease, filter 0.1s ease;
   transform: scale(1);
   transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), color 0.16s ease, filter 0.16s ease;
 }
@@ -3393,35 +3390,30 @@ header.is-scrolled .lifeos-header-brand p {
   line-height: 1.15;
   font-weight: 700;
   color: currentColor;
-  transition: color 0.1s ease, text-shadow 0.1s ease;
   transition: color 0.16s ease, text-shadow 0.16s ease;
 }
 
 .dock-btn.active,
 .dock-dragging .dock-btn.dock-preview-active {
-  color: #fff !important;
   color: #6ee7b7 !important;
   transform: none;
 }
 
 .dock-btn.active .dock-icon,
 .dock-dragging .dock-btn.dock-preview-active .dock-icon {
-  filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.72));
   filter: drop-shadow(0 0 8px rgba(52, 211, 153, 0.55));
 }
 
 .dock-dragging .dock-btn.dock-preview-active .dock-icon {
-  transform: scale(1.12);
+  transform: scale(1.1);
 }
 
 .dock-btn.active .dock-label,
 .dock-dragging .dock-btn.dock-preview-active .dock-label {
-  text-shadow: 0 0 8px rgba(255, 255, 255, 0.55);
   text-shadow: 0 0 10px rgba(52, 211, 153, 0.45);
 }
 
 .dock-dragging .dock-btn.active:not(.dock-preview-active) {
-  color: #a0a8b5 !important;
   color: #94a3b8 !important;
 }
 
@@ -3447,86 +3439,42 @@ header.is-scrolled .lifeos-header-brand p {
   position: absolute;
   top: 4px;
   bottom: 4px;
-  width: 68px;
+  left: 0;
+  width: calc((100% - 8px) / 5);
   min-width: 0;
   border-radius: 9999px;
-  background: linear-gradient(110deg, rgba(16, 185, 129, 0.78), rgba(20, 184, 166, 0.68)) !important;
-  backdrop-filter: blur(15px) !important;
-  -webkit-backdrop-filter: blur(15px) !important;
-  border: 1px solid rgba(52, 211, 153, 0.7) !important;
-  box-shadow: 0 6px 25px rgba(16, 185, 129, 0.55), inset 0 0 14px rgba(236, 253, 245, 0.22) !important;
-  background: linear-gradient(135deg, rgba(52, 211, 153, 0.28), rgba(16, 185, 129, 0.16)) !important;
-  backdrop-filter: blur(14px) saturate(160%) !important;
-  -webkit-backdrop-filter: blur(14px) saturate(160%) !important;
-  border: 1px solid rgba(110, 231, 183, 0.46) !important;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(167, 243, 208, 0.32), transparent 65%),
+    linear-gradient(135deg, rgba(52, 211, 153, 0.34), rgba(16, 185, 129, 0.18)) !important;
+  border: 1px solid rgba(167, 243, 208, 0.52) !important;
   box-shadow:
-    0 6px 20px rgba(16, 185, 129, 0.26),
-    inset 0 1px 1px rgba(255, 255, 255, 0.34),
-    inset 0 -1px 4px rgba(52, 211, 153, 0.22) !important;
-  left: 0;
+    0 6px 20px rgba(16, 185, 129, 0.32),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.52),
+    inset 0 -1px 5px rgba(52, 211, 153, 0.28) !important;
   --dock-bubble-x: 0px;
   transform: translate3d(var(--dock-bubble-x), 0, 0) scale(1);
-  transform: translateX(var(--dock-bubble-x)) scale(1);
   will-change: transform;
-  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background 0.24s ease, backdrop-filter 0.24s ease, width 0.24s ease !important;
-  transition:
-    transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
-    background 0.22s ease,
-    border-color 0.22s ease,
-    box-shadow 0.22s ease,
-    backdrop-filter 0.22s ease,
-    -webkit-backdrop-filter 0.22s ease,
-    width 0.28s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1) !important;
   pointer-events: none;
   display: block;
   z-index: 1;
 }
 
 .dock-dragging #ios-floating-bubble {
-  transform: translate3d(var(--dock-bubble-x), 0, 0) scale(1.12) !important;
-  background: linear-gradient(110deg, rgba(16, 185, 129, 0.48), rgba(20, 184, 166, 0.38)) !important;
-  backdrop-filter: blur(24px) !important;
-  -webkit-backdrop-filter: blur(24px) !important;
-  border-color: rgba(52, 211, 153, 0.4) !important;
-  transform: translateX(var(--dock-bubble-x)) scale(1.16) !important;
-  background: linear-gradient(135deg, rgba(110, 231, 183, 0.24), rgba(52, 211, 153, 0.14)) !important;
-  backdrop-filter: blur(18px) saturate(180%) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(180%) !important;
-  border-color: rgba(167, 243, 208, 0.72) !important;
+  transform: translate3d(var(--dock-bubble-x), 0, 0) scale(1.1) !important;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(209, 250, 229, 0.42), transparent 65%),
+    linear-gradient(135deg, rgba(110, 231, 183, 0.30), rgba(52, 211, 153, 0.18)) !important;
+  border-color: rgba(167, 243, 208, 0.78) !important;
   box-shadow:
-    0 10px 28px rgba(16, 185, 129, 0.34),
+    0 8px 24px rgba(16, 185, 129, 0.40),
     inset 0 1.5px 2px rgba(255, 255, 255, 0.65),
-    inset 0 -1.5px 6px rgba(110, 231, 183, 0.35),
-    inset 0 0 14px rgba(255, 255, 255, 0.22) !important;
-  transition:
-    background 0.16s ease,
-    border-color 0.16s ease,
-    box-shadow 0.16s ease,
-    backdrop-filter 0.16s ease,
-    -webkit-backdrop-filter 0.16s ease !important;
+    inset 0 -1.5px 6px rgba(110, 231, 183, 0.35) !important;
+  transition: none !important;
 }
 
 .dock-dragging .dock-btn {
   transform: none !important;
-}
-
-.ghost-mode-ready,
-.header-floating-left .header-icon.header-glass-orb.ghost-mode-ready {
-  background:
-    radial-gradient(circle at 36% 14%, rgba(209, 250, 229, 0.34) 0%, rgba(16, 185, 129, 0.24) 55%, rgba(6, 78, 59, 0.5) 100%) !important;
-  border-color: rgba(110, 231, 183, 0.72) !important;
-  color: #a7f3d0 !important;
-  animation: ghostGlow 2s ease-in-out infinite;
-}
-
-.header-floating-left .header-icon.header-glass-orb.ghost-mode-active {
-  background:
-    radial-gradient(circle at 36% 14%, rgba(209, 250, 229, 0.42) 0%, rgba(16, 185, 129, 0.38) 58%, rgba(6, 95, 70, 0.62) 100%) !important;
-  border-color: rgba(167, 243, 208, 0.85) !important;
-  box-shadow:
-    0 0 18px rgba(16, 185, 129, 0.42),
-    inset 0 1.5px 2px rgba(255, 255, 255, 0.42),
-    inset 0 -2px 6px rgba(52, 211, 153, 0.32) !important;
 }
 
 @keyframes ghostGlow {
