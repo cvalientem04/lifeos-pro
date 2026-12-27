@@ -687,11 +687,19 @@
       const bubble = document.getElementById('ios-floating-bubble');
       const dockButtons = dock.querySelectorAll('.dock-btn');
       let isDragging = false;
+      let activePointerId = null;
+      let suppressNextClick = false;
       let targetTabMatch = null;
       let dockRefreshFrame = 0;
       let dragFrame = 0;
       let pendingDragX = null;
       let dragGeometry = null;
+
+      function getButtonTabId(button) {
+        const onclickAttr = button.getAttribute('onclick');
+        const match = onclickAttr && onclickAttr.match(/switchTab\(['"]([^'"]+)['"]\)/);
+        return match ? match[1] : null;
+      }
 
       function scheduleDockBubbleRefresh() {
         cancelAnimationFrame(dockRefreshFrame);
@@ -702,14 +710,18 @@
       }
 
       function updateBubblePosition(clientX) {
+        if (!bubble) return;
         if (!dragGeometry) {
           dragGeometry = {
             dockRect: dock.getBoundingClientRect(),
             bubbleWidth: bubble.offsetWidth,
-            buttons: [...dockButtons].map(btn => ({
-              element: btn,
-              rect: btn.getBoundingClientRect()
-            }))
+            buttons: [...dockButtons]
+              .map(btn => ({
+                element: btn,
+                tabId: getButtonTabId(btn),
+                rect: btn.getBoundingClientRect()
+              }))
+              .filter(item => item.tabId && item.rect.width > 0)
           };
         }
         let offsetX = clientX - dragGeometry.dockRect.left;
@@ -719,65 +731,86 @@
         bubble.style.setProperty('--dock-bubble-x', `${offsetX}px`);
 
         const bubbleCenter = dragGeometry.dockRect.left + offsetX + (dragGeometry.bubbleWidth / 2);
-        let hoveredTab = null;
-        dragGeometry.buttons.forEach(({ element, rect }) => {
-          if (bubbleCenter >= rect.left && bubbleCenter <= rect.right) {
-            const onclickAttr = element.getAttribute('onclick');
-            const match = onclickAttr && onclickAttr.match(/switchTab\(['"]([^'"]+)['"]\)/);
-            if (match && match[1]) {
-              hoveredTab = match[1];
-            }
+        let closestTab = null;
+        let closestDistance = Infinity;
+        dragGeometry.buttons.forEach(({ tabId, rect }) => {
+          const btnCenter = rect.left + (rect.width / 2);
+          const dist = Math.abs(bubbleCenter - btnCenter);
+          if (dist < closestDistance) {
+            closestDistance = dist;
+            closestTab = tabId;
           }
         });
-        targetTabMatch = hoveredTab;
+        targetTabMatch = closestTab;
         dockButtons.forEach(button => {
-          const onclickAttr = button.getAttribute('onclick');
-          const match = onclickAttr && onclickAttr.match(/switchTab\(['"]([^'"]+)['"]\)/);
-          button.classList.toggle('dock-preview-active', Boolean(hoveredTab && match && match[1] === hoveredTab));
+          const tabId = getButtonTabId(button);
+          button.classList.toggle('dock-preview-active', Boolean(closestTab && tabId === closestTab));
         });
       }
 
-      dock.addEventListener('touchstart', event => {
+      dock.addEventListener('click', event => {
+        if (suppressNextClick) {
+          suppressNextClick = false;
+          event.preventDefault();
+          event.stopPropagation();
+        }
+      }, true);
+
+      dock.addEventListener('pointerdown', event => {
+        if (!event.isPrimary || (event.pointerType === 'mouse' && event.button !== 0)) return;
         isDragging = true;
+        activePointerId = event.pointerId;
         targetTabMatch = null;
         dragGeometry = null;
         dockButtons.forEach(button => button.classList.remove('dock-preview-active'));
         dock.classList.add('dock-dragging');
-        const touch = event.touches[0];
-        if (touch) updateBubblePosition(touch.clientX);
-      }, { passive: true });
+        if (typeof dock.setPointerCapture === 'function') {
+          try {
+            dock.setPointerCapture(event.pointerId);
+          } catch (_) {}
+        }
+        updateBubblePosition(event.clientX);
+      });
 
-      dock.addEventListener('touchmove', event => {
-        if (!isDragging) return;
-        const touch = event.touches[0];
-        if (!touch) return;
-        pendingDragX = touch.clientX;
+      dock.addEventListener('pointermove', event => {
+        if (!isDragging || event.pointerId !== activePointerId) return;
+        pendingDragX = event.clientX;
         if (dragFrame) return;
         dragFrame = requestAnimationFrame(() => {
           dragFrame = 0;
           if (pendingDragX !== null) updateBubblePosition(pendingDragX);
         });
-      }, { passive: true });
+      });
 
-      const endDrag = () => {
-        if (!isDragging) return;
+      const endDrag = event => {
+        if (!isDragging || (event && event.pointerId !== undefined && event.pointerId !== activePointerId)) return;
         isDragging = false;
+        activePointerId = null;
         dragGeometry = null;
         pendingDragX = null;
         if (dragFrame) {
           cancelAnimationFrame(dragFrame);
           dragFrame = 0;
         }
+        if (event && event.pointerId !== undefined && typeof dock.releasePointerCapture === 'function') {
+          try {
+            if (dock.hasPointerCapture && dock.hasPointerCapture(event.pointerId)) {
+              dock.releasePointerCapture(event.pointerId);
+            }
+          } catch (_) {}
+        }
         dock.classList.remove('dock-dragging');
         dockButtons.forEach(button => button.classList.remove('dock-preview-active'));
         if (targetTabMatch) {
+          suppressNextClick = true;
+          window.setTimeout(() => { suppressNextClick = false; }, 80);
           window.switchTab(targetTabMatch);
           targetTabMatch = null;
         }
       };
 
-      dock.addEventListener('touchend', endDrag);
-      dock.addEventListener('touchcancel', endDrag);
+      dock.addEventListener('pointerup', endDrag);
+      dock.addEventListener('pointercancel', endDrag);
 
       loadFromStorage();
       refreshCurrentActiveView();
