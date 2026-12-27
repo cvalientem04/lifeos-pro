@@ -1781,40 +1781,53 @@ function setAppMode(mode) {
   requestAnimationFrame(() => moveDockBubbleToActiveTab(currentActiveTab));
 }
 
+let pendingTabSwitchFrame = 0;
+
 function switchTab(tabId) {
   currentActiveTab = tabId;
   const tabs = ['home', 'gym', 'bikemap', 'hogar', 'weekly', 'journal'];
   tabs.forEach(t => {
-    const view = document.getElementById('view-' + t);
     const dbtn = document.getElementById('dtab-' + t);
     const mbtn = document.getElementById('mtab-' + t);
-    if (view) view.classList.toggle('hidden', t !== tabId);
     if (dbtn) dbtn.classList.toggle('active', t === tabId);
     if (mbtn) mbtn.classList.toggle('active', t === tabId);
   });
   moveDockBubbleToActiveTab(tabId);
 
-  const minBanner = document.getElementById('minimizedWorkoutBanner');
-  if (minBanner) minBanner.classList.toggle('hidden', !(activeWorkout.running && tabId !== 'gym'));
+  cancelAnimationFrame(pendingTabSwitchFrame);
+  pendingTabSwitchFrame = requestAnimationFrame(() => {
+    pendingTabSwitchFrame = requestAnimationFrame(() => {
+      pendingTabSwitchFrame = 0;
+      if (currentActiveTab !== tabId) return;
 
-  refreshCurrentActiveView();
-  if (tabId === 'bikemap') {
-    setTimeout(() => {
-      initBikeMapIfNeeded();
-      if (bikeMap) bikeMap.invalidateSize();
-      renderSavedBikeRoutesHistory();
-    }, 120);
-  }
-  if (tabId === 'hogar' && currentAuthSession?.user) {
-    Promise.all([
-      loadShoppingItemsFromSupabase(),
-      loadCareProfilesFromSupabase(),
-      loadFamilyState()
-    ]).catch(error => {
-      setAuthFeedback(`No se pudo actualizar el hogar: ${error.message}`, 'error', true);
+      tabs.forEach(t => {
+        const view = document.getElementById('view-' + t);
+        if (view) view.classList.toggle('hidden', t !== tabId);
+      });
+
+      const minBanner = document.getElementById('minimizedWorkoutBanner');
+      if (minBanner) minBanner.classList.toggle('hidden', !(activeWorkout.running && tabId !== 'gym'));
+
+      refreshCurrentActiveView();
+      if (tabId === 'bikemap') {
+        setTimeout(() => {
+          initBikeMapIfNeeded();
+          if (bikeMap) bikeMap.invalidateSize();
+          renderSavedBikeRoutesHistory();
+        }, 120);
+      }
+      if (tabId === 'hogar' && currentAuthSession?.user) {
+        Promise.all([
+          loadShoppingItemsFromSupabase(),
+          loadCareProfilesFromSupabase(),
+          loadFamilyState()
+        ]).catch(error => {
+          setAuthFeedback(`No se pudo actualizar el hogar: ${error.message}`, 'error', true);
+        });
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     });
-  }
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
 }
 
 function getWeekKey(dateStr = currentDate) {
@@ -1902,8 +1915,12 @@ function moveDockBubbleToActiveTab(tabId) {
   const buttonRect = activeButton.getBoundingClientRect();
   if (!buttonRect.width || !buttonRect.height) return;
   const pad = 4;
-  const bubbleWidth = buttonRect.width + 2;
-  bubble.style.width = `${bubbleWidth}px`;
+  const bubbleWidth = Math.round(buttonRect.width + 2);
+  const widthPx = `${bubbleWidth}px`;
+  if (bubble.dataset.bubbleWidth !== widthPx) {
+    bubble.style.width = widthPx;
+    bubble.dataset.bubbleWidth = widthPx;
+  }
   let x = buttonRect.left - dockRect.left - dock.clientLeft - (bubbleWidth - buttonRect.width) / 2;
   const minX = pad;
   const maxX = dock.clientWidth - bubbleWidth - pad;

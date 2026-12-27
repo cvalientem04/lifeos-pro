@@ -3461,7 +3461,7 @@ header.is-scrolled .lifeos-header-brand p {
 }
 
 .dock-dragging #ios-floating-bubble {
-  transform: translate3d(var(--dock-bubble-x), 0, 0) scale(1.1) !important;
+  transform: translate3d(var(--dock-bubble-x), 0, 0) scale(1.18) !important;
   background:
     radial-gradient(circle at 50% 0%, rgba(209, 250, 229, 0.42), transparent 65%),
     linear-gradient(135deg, rgba(110, 231, 183, 0.30), rgba(52, 211, 153, 0.18)) !important;
