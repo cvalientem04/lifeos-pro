@@ -1796,37 +1796,35 @@ function switchTab(tabId) {
 
   cancelAnimationFrame(pendingTabSwitchFrame);
   pendingTabSwitchFrame = requestAnimationFrame(() => {
-    pendingTabSwitchFrame = requestAnimationFrame(() => {
-      pendingTabSwitchFrame = 0;
-      if (currentActiveTab !== tabId) return;
+    pendingTabSwitchFrame = 0;
+    if (currentActiveTab !== tabId) return;
 
-      tabs.forEach(t => {
-        const view = document.getElementById('view-' + t);
-        if (view) view.classList.toggle('hidden', t !== tabId);
-      });
-
-      const minBanner = document.getElementById('minimizedWorkoutBanner');
-      if (minBanner) minBanner.classList.toggle('hidden', !(activeWorkout.running && tabId !== 'gym'));
-
-      refreshCurrentActiveView();
-      if (tabId === 'bikemap') {
-        setTimeout(() => {
-          initBikeMapIfNeeded();
-          if (bikeMap) bikeMap.invalidateSize();
-          renderSavedBikeRoutesHistory();
-        }, 120);
-      }
-      if (tabId === 'hogar' && currentAuthSession?.user) {
-        Promise.all([
-          loadShoppingItemsFromSupabase(),
-          loadCareProfilesFromSupabase(),
-          loadFamilyState()
-        ]).catch(error => {
-          setAuthFeedback(`No se pudo actualizar el hogar: ${error.message}`, 'error', true);
-        });
-      }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    tabs.forEach(t => {
+      const view = document.getElementById('view-' + t);
+      if (view) view.classList.toggle('hidden', t !== tabId);
     });
+
+    const minBanner = document.getElementById('minimizedWorkoutBanner');
+    if (minBanner) minBanner.classList.toggle('hidden', !(activeWorkout.running && tabId !== 'gym'));
+
+    refreshCurrentActiveView();
+    if (tabId === 'bikemap') {
+      setTimeout(() => {
+        initBikeMapIfNeeded();
+        if (bikeMap) bikeMap.invalidateSize();
+        renderSavedBikeRoutesHistory();
+      }, 120);
+    }
+    if (tabId === 'hogar' && currentAuthSession?.user) {
+      Promise.all([
+        loadShoppingItemsFromSupabase(),
+        loadCareProfilesFromSupabase(),
+        loadFamilyState()
+      ]).catch(error => {
+        setAuthFeedback(`No se pudo actualizar el hogar: ${error.message}`, 'error', true);
+      });
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 }
 
