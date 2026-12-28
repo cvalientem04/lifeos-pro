@@ -4,6 +4,7 @@
     let bikeMap = null, currentTileLayer = null, riderMarker = null, gpsWatchId = null, rideClockId = null;
     SafeStorage.remove('LIFEOS_BIKE_LAST_LOCATION');
     let previewRouteLayerGroup = null;
+    let routeLayerGroup = null;
     let liveRide = {
       active: false,
       startTimeMs: 0,
@@ -16,6 +17,81 @@
       segments: [], // { pts: [[lat,lng],[lat,lng]], color, speed }
       polylines: []
     };
+
+    const MIN_ROUTE_POINT_DISTANCE_M = 8;
+
+    function roundCoord5(value) {
+      const num = Number(value);
+      return Number.isFinite(num) ? Number(num.toFixed(5)) : null;
+    }
+
+    function cleanBikeRoutePoints(points) {
+      const cleaned = [];
+      for (const point of Array.isArray(points) ? points : []) {
+        if (!point || !Number.isFinite(Number(point.lat)) || !Number.isFinite(Number(point.lng))) continue;
+        if (cleaned.length === 0) {
+          cleaned.push({
+            lat: roundCoord5(point.lat),
+            lng: roundCoord5(point.lng),
+            timeMs: Number.isFinite(Number(point.timeMs)) ? Number(point.timeMs) : Date.now()
+          });
+          continue;
+        }
+        const prev = cleaned[cleaned.length - 1];
+        const distM = L.latLng(prev.lat, prev.lng).distanceTo(L.latLng(point.lat, point.lng));
+        if (distM > MIN_ROUTE_POINT_DISTANCE_M) {
+          cleaned.push({
+            lat: roundCoord5(point.lat),
+            lng: roundCoord5(point.lng),
+            timeMs: Number.isFinite(Number(point.timeMs)) ? Number(point.timeMs) : Date.now()
+          });
+        }
+      }
+      return cleaned;
+    }
+
+    function computeBikeRouteMetrics(points) {
+      if (!Array.isArray(points) || points.length < 2) {
+        return { totalDistKm: 0, durationSec: 0, avgSpeed: 0, maxSpeed: 0 };
+      }
+      let totalDistM = 0;
+      let maxSpeed = 0;
+      for (let i = 1; i < points.length; i++) {
+        const prev = points[i - 1];
+        const curr = points[i];
+        const distM = L.latLng(prev.lat, prev.lng).distanceTo(L.latLng(curr.lat, curr.lng));
+        const dtSec = Math.max(0.001, (curr.timeMs - prev.timeMs) / 1000);
+        const speed = (distM / dtSec) * 3.6;
+        if (speed > maxSpeed) maxSpeed = speed;
+        totalDistM += distM;
+      }
+      const totalDistKm = totalDistM / 1000;
+      const durationSec = Math.max(0, points[points.length - 1].timeMs - points[0].timeMs);
+      const avgSpeed = durationSec > 0 ? totalDistKm / (durationSec / 3600) : 0;
+      return {
+        totalDistKm,
+        durationSec,
+        avgSpeed: Number(avgSpeed.toFixed(1)),
+        maxSpeed: Number(maxSpeed.toFixed(1))
+      };
+    }
+
+    function buildBikeRouteSegmentsFromPoints(points) {
+      const segments = [];
+      for (let i = 1; i < points.length; i++) {
+        const prev = points[i - 1];
+        const curr = points[i];
+        const distM = L.latLng(prev.lat, prev.lng).distanceTo(L.latLng(curr.lat, curr.lng));
+        const dtSec = Math.max(0.001, (curr.timeMs - prev.timeMs) / 1000);
+        const speed = (distM / dtSec) * 3.6;
+        segments.push({
+          pts: [[prev.lat, prev.lng], [curr.lat, curr.lng]],
+          color: getSpeedColor(speed),
+          speed: Number(speed.toFixed(1))
+        });
+      }
+      return segments;
+    }
 
     function isUsableGpsPosition(pos) {
       const accuracy = Number(pos.coords.accuracy);
@@ -30,6 +106,7 @@
       if (!el) return;
       bikeMap = L.map('bike-map').setView([39.5696, 2.6502], 14);
       previewRouteLayerGroup = L.layerGroup().addTo(bikeMap);
+      routeLayerGroup = L.layerGroup().addTo(bikeMap);
       changeBikeMapStyle('esri_sat');
     }
 
@@ -213,18 +290,20 @@
         return;
       }
 
-      const km = Number(liveRide.totalDistKm.toFixed(2));
-      const mins = Math.max(1, Math.round(liveRide.elapsedSeconds / 60));
-      const avgSpeed = liveRide.speedSamples.length > 0
-        ? Number((liveRide.speedSamples.reduce((a, b) => a + b, 0) / liveRide.speedSamples.length).toFixed(1))
-        : 0;
-      const maxSpeed = Number(liveRide.maxSpeedKmh.toFixed(1));
-      const fallbackPoints = liveRide.points.map(point => [point.lat, point.lng]);
-      const savedSegments = liveRide.segments.length > 0
-        ? liveRide.segments
-        : fallbackPoints.length > 1
-          ? [{ pts: fallbackPoints, color: '#10b981', speed: 0 }]
-          : [];
+      const cleanedPoints = cleanBikeRoutePoints(liveRide.points);
+      if (cleanedPoints.length < 2) {
+        document.getElementById('gpsLiveStatusBadge').textContent =
+          '⚠️ Ruta no guardada: quedan menos de dos puntos GPS válidos.';
+        return;
+      }
+
+      const metrics = computeBikeRouteMetrics(cleanedPoints);
+      const savedSegments = buildBikeRouteSegmentsFromPoints(cleanedPoints);
+      const fallbackPoints = cleanedPoints.map(point => [point.lat, point.lng]);
+      const km = Number(metrics.totalDistKm.toFixed(2));
+      const mins = Math.max(0, Math.round(metrics.durationSec / 60));
+      const avgSpeed = metrics.avgSpeed;
+      const maxSpeed = metrics.maxSpeed;
 
       const day = getDayData(currentDate);
       if (!day.bikeRoutes) day.bikeRoutes = [];
@@ -239,6 +318,7 @@
         maxSpeed,
         segments: savedSegments,
         points: fallbackPoints,
+        durationSec: Math.max(0, Math.round(metrics.durationSec)),
         syncPending: true
       };
       day.bikeRoutes.unshift(savedRoute);
@@ -258,6 +338,69 @@
     }
 
     // Mostrar historial de rutas guardadas (del día actual y de otros días) y poder pintarlas al tocarlas
+    function getBikeRoutePoints(route) {
+      const points = Array.isArray(route?.points) ? route.points : [];
+      if (points.length >= 2) {
+        return points.filter(point => Array.isArray(point) && point.length >= 2).map(point => [Number(point[0]), Number(point[1])]);
+      }
+      const segmentPoints = [];
+      (Array.isArray(route?.segments) ? route.segments : []).forEach(segment => {
+        if (Array.isArray(segment?.pts)) {
+          segment.pts.forEach(point => {
+            if (Array.isArray(point) && point.length >= 2) segmentPoints.push([Number(point[0]), Number(point[1])]);
+          });
+        }
+      });
+      return segmentPoints;
+    }
+
+    function bikeRouteThumbnail(route) {
+      const points = getBikeRoutePoints(route);
+      if (points.length < 2) {
+        return `<svg viewBox="0 0 100 100" class="route-thumb-svg" aria-hidden="true"><rect width="100" height="100" rx="10" fill="#0f172a"/><text x="50" y="52" text-anchor="middle" font-size="9" fill="#64748b">Sin GPS</text></svg>`;
+      }
+
+      let minLng = Infinity;
+      let maxLng = -Infinity;
+      let minLat = Infinity;
+      let maxLat = -Infinity;
+      points.forEach(point => {
+        minLng = Math.min(minLng, point[1]);
+        maxLng = Math.max(maxLng, point[1]);
+        minLat = Math.min(minLat, point[0]);
+        maxLat = Math.max(maxLat, point[0]);
+      });
+
+      if (maxLng === minLng || maxLat === minLat) {
+        return `<svg viewBox="0 0 100 100" class="route-thumb-svg" aria-hidden="true"><rect width="100" height="100" rx="10" fill="#0f172a"/></svg>`;
+      }
+
+      const xScale = (lng) => ((lng - minLng) / (maxLng - minLng)) * 100;
+      const yScale = (lat) => ((maxLat - lat) / (maxLat - minLat)) * 100;
+      const linePoints = points.map((point, index) => `${index === 0 ? 'M' : 'L'}${xScale(point[1]).toFixed(2)},${yScale(point[0]).toFixed(2)}`).join(' ');
+      const start = points[0];
+      const end = points[points.length - 1];
+
+      return `<svg viewBox="0 0 100 100" class="route-thumb-svg" aria-hidden="true" preserveAspectRatio="none"><polyline points="${linePoints}" fill="none" stroke="#94a3b8" stroke-width="1.5" vector-effect="non-scaling-stroke"/><circle cx="${xScale(start[1]).toFixed(2)}" cy="${yScale(start[0]).toFixed(2)}" r="2.5" fill="#3b82f6"/><circle cx="${xScale(end[1]).toFixed(2)}" cy="${yScale(end[0]).toFixed(2)}" r="2.5" fill="#f97316"/></svg>`;
+    }
+
+    function safeNumber(value) {
+      const num = Number(value);
+      return Number.isFinite(num) ? num : 0;
+    }
+
+    function formatBikeRouteKm(value) {
+      return `${safeNumber(value).toFixed(1)} km`;
+    }
+
+    function formatBikeRouteSpeed(value) {
+      return `${safeNumber(value).toFixed(1)} km/h`;
+    }
+
+    function formatBikeRouteMins(value) {
+      return `${Math.max(0, Math.round(safeNumber(value)))} min`;
+    }
+
     function renderSavedBikeRoutesHistory() {
       const box = document.getElementById('savedBikeRoutesHistoryList');
       if (!box) return;
@@ -274,29 +417,37 @@
         return;
       }
 
-      box.innerHTML = allSaved.map(r => `
-        <div class="route-history-card bg-slate-900 border border-slate-800 rounded-2xl p-3 flex items-center justify-between gap-3 transition">
-          <div class="min-w-0">
-            <div class="flex items-center gap-2 pr-2">
-              <span class="route-history-date text-xs font-extrabold text-white capitalize">📅 ${formatHumanDate(r.date)}</span>
-              <span class="text-[10px] font-mono text-slate-400">${r.timeStr || 'Ruta GPS'}</span>
+      box.innerHTML = allSaved.map(r => {
+        const km = safeNumber(r.km);
+        const avg = safeNumber(r.avgSpeed);
+        const max = safeNumber(r.maxSpeed);
+        const mins = safeNumber(r.mins);
+        return `
+          <div class="route-history-card rounded-2xl p-3 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <span class="route-history-date text-xs font-extrabold text-white">${formatHumanDate(r.date)}</span>
+                <span class="route-history-tag">· Ruta GPS</span>
+              </div>
+              <span class="route-history-distance">${formatBikeRouteKm(km)}</span>
             </div>
-            <p class="text-[11px] font-mono text-emerald-400 mt-1">
-              <span>⚡ Media <b>${r.avgSpeed || 0}</b></span>
-              <span class="text-slate-500"> km/h</span>
-              <span class="text-slate-600"> • </span>
-              <span class="text-orange-300">Máx <b>${r.maxSpeed || 0}</b></span>
-              <span class="text-slate-500"> km/h</span>
-            </p>
+            <div class="flex items-start gap-3">
+              <div class="route-history-thumb">${bikeRouteThumbnail(r)}</div>
+              <div class="route-history-metrics">
+                <span class="route-history-avg">Media ${formatBikeRouteSpeed(avg)}</span>
+                <span class="route-history-sep">·</span>
+                <span class="route-history-max">Máx ${formatBikeRouteSpeed(max)}</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="route-history-duration">⏱ ${formatBikeRouteMins(mins)}</span>
+              <button type="button" onclick="replaySavedRouteOnMap(${JSON.stringify(r.id)}, ${JSON.stringify(r.date)})" class="route-view-button mt-1 inline-flex items-center justify-center gap-1 px-2 py-1 rounded-lg bg-emerald-400/10 border border-emerald-400/30 text-[10px] font-extrabold text-emerald-300 hover:bg-emerald-400/20">
+                Ver en Mapa
+              </button>
+            </div>
           </div>
-          <div class="text-right">
-            <span class="text-base font-extrabold font-mono text-cyan-300 block">${r.km} <small class="text-[10px]">km</small></span>
-            <button type="button" onclick="replaySavedRouteOnMap(${JSON.stringify(r.id)}, ${JSON.stringify(r.date)})" class="route-view-button mt-1 inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-cyan-400/10 border border-cyan-400/30 text-[10px] font-extrabold text-cyan-300 hover:bg-cyan-400/20">
-              ${r.mins} min <span class="text-slate-500">•</span> Ver 🗺️
-            </button>
-          </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
     function replaySavedRouteOnMap(routeId, dateStr) {
@@ -317,21 +468,29 @@
       }
       if (!r) return;
 
-      if (previewRouteLayerGroup) previewRouteLayerGroup.clearLayers();
+      if (!routeLayerGroup) initBikeMapIfNeeded();
+      if (routeLayerGroup) routeLayerGroup.clearLayers();
       const boundsPts = [];
       const segments = normalizeBikeRouteSegments(r);
 
       segments.forEach(seg => {
-        L.polyline(seg.pts, { color: seg.color || '#10b981', weight: 7, opacity: 0.98 }).addTo(previewRouteLayerGroup);
+        L.polyline(seg.pts, { color: seg.color || '#10b981', weight: 7, opacity: 0.98 }).addTo(routeLayerGroup);
         seg.pts.forEach(p => boundsPts.push(p));
       });
+
+      const routePoints = getBikeRoutePoints(r);
+      if (routePoints.length >= 2) {
+        L.circleMarker([routePoints[0][0], routePoints[0][1]], { radius: 6, color: '#3b82f6', weight: 2, fillColor: '#3b82f6' }).addTo(routeLayerGroup);
+        L.circleMarker([routePoints[routePoints.length - 1][0], routePoints[routePoints.length - 1][1]], { radius: 6, color: '#f97316', weight: 2, fillColor: '#f97316' }).addTo(routeLayerGroup);
+      }
+      routePoints.forEach(point => boundsPts.push(point));
 
       if (boundsPts.length > 0) {
         document.getElementById('bike-map')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
         window.setTimeout(() => {
           bikeMap.invalidateSize({ animate: false });
           bikeMap.fitBounds(boundsPts, { padding: [25, 25], animate: false });
-        }, 180);
+        }, 150);
       } else {
         document.getElementById('gpsLiveStatusBadge').textContent = '⚠️ Esta ruta no tiene trazado GPS guardado';
         document.getElementById('liveDistKmVal').textContent = r.km;

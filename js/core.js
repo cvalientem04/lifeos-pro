@@ -1356,6 +1356,17 @@ async function loadBikeRoutesFromSupabase() {
     if (knownIds.has(route.id)) return;
     const day = getDayData(route.route_date);
     if (!day.bikeRoutes) day.bikeRoutes = [];
+    let routePoints = Array.isArray(route.points) ? route.points.slice() : [];
+    if (routePoints.length === 0 && Array.isArray(route.segments)) {
+      routePoints = [];
+      route.segments.forEach(segment => {
+        if (Array.isArray(segment?.pts)) {
+          segment.pts.forEach(point => {
+            if (Array.isArray(point) && point.length >= 2) routePoints.push([Number(point[0]), Number(point[1])]);
+          });
+        }
+      });
+    }
     day.bikeRoutes.push({
       id: `supabase-${route.id}`,
       supabaseId: route.id,
@@ -1367,7 +1378,7 @@ async function loadBikeRoutesFromSupabase() {
       avgSpeed: Number(route.average_speed_kmh) || 0,
       maxSpeed: Number(route.max_speed_kmh) || 0,
       segments: Array.isArray(route.segments) ? route.segments : [],
-      points: Array.isArray(route.points) ? route.points : []
+      points: routePoints
     });
     day.bikeKm = Number(((day.bikeKm || 0) + (Number(route.distance_km) || 0)).toFixed(2));
     day.bikeMinutes = Number(((day.bikeMinutes || 0) + (Number(route.duration_minutes) || 0)).toFixed(2));

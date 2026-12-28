@@ -1,15 +1,106 @@
     // =========================================================================
     // --- INICIO, HOGAR, SEMANA Y DIARIO UNIDO ---
     // =========================================================================
+    const DAILY_STEPS_GOAL = 10000;
+    const STUDY_GOAL_MIN = 180;
+    const CAR_GOAL_MIN = 60;
+
+    function resolveHomeGoal(candidates, fallback) {
+      const match = candidates.find(value => Number.isFinite(Number(value)) && Number(value) > 0);
+      return match !== undefined ? Number(match) : fallback;
+    }
+
+    function formatHomeMinutes(totalMinutes) {
+      const minutes = Math.max(0, Math.round(Number(totalMinutes) || 0));
+      if (minutes < 60) return `${minutes} min`;
+      const hours = Math.floor(minutes / 60);
+      const remaining = minutes % 60;
+      return remaining ? `${hours}h ${remaining}m` : `${hours}h`;
+    }
+
+    function renderHomeGymBars() {
+      const container = document.getElementById('homeGymBars');
+      if (!container) return;
+      const bars = Array.from(container.querySelectorAll('span'));
+      if (!bars.length) return;
+
+      const dates = [];
+      for (let i = bars.length - 1; i >= 0; i--) {
+        const date = new Date(currentDate + 'T12:00:00');
+        date.setDate(date.getDate() - i);
+        dates.push(date.toISOString().split('T')[0]);
+      }
+
+      const volumes = dates.map(dateStr => appState.workoutFeed
+        .filter(workout => workout.date === dateStr && isOwnWorkoutFeedEntry(workout))
+        .reduce((sum, workout) => sum + (Number(workout.volumeKg) || 0), 0));
+
+      const maxVolume = Math.max(...volumes, 0);
+      bars.forEach((bar, index) => {
+        const volume = volumes[index] || 0;
+        const height = maxVolume > 0 && volume > 0
+          ? Math.max(10, Math.round((volume / maxVolume) * 100))
+          : 10;
+        bar.style.height = `${height}%`;
+        bar.classList.toggle('is-today', dates[index] === currentDate);
+      });
+    }
+
+    function renderHomeStepsRing(day) {
+      const card = document.getElementById('homeStepsCard');
+      const ring = document.getElementById('homeStepsRingValue');
+      if (!card || !ring) return;
+
+      const steps = Math.max(0, Number(day.steps) || 0);
+      const goal = resolveHomeGoal([
+        appState.profile?.dailyStepsGoal,
+        appState.settings?.dailyStepsGoal,
+        appState.dailyStepsGoal
+      ], DAILY_STEPS_GOAL);
+      const percent = Math.min(100, (steps / goal) * 100);
+      ring.style.strokeDasharray = `${percent} 100`;
+      card.classList.toggle('is-goal-met', steps === goal);
+      card.classList.toggle('is-goal-exceeded', steps > goal);
+    }
+
+    function renderHomeStudyCarProgress(day) {
+      const studyGoal = resolveHomeGoal([
+        appState.profile?.studyGoalMin,
+        appState.settings?.studyGoalMin,
+        appState.studyGoalMin
+      ], STUDY_GOAL_MIN);
+      const carGoal = resolveHomeGoal([
+        appState.profile?.carGoalMin,
+        appState.settings?.carGoalMin,
+        appState.carGoalMin
+      ], CAR_GOAL_MIN);
+      const studyMinutes = Math.max(0, Number(day.studyMinutes) || 0);
+      const carMinutes = Math.max(0, Number(day.carMinutes) || 0);
+
+      const studyBar = document.getElementById('homeStudyProgress');
+      if (studyBar) {
+        studyBar.style.width = `${Math.min(100, (studyMinutes / studyGoal) * 100)}%`;
+        studyBar.classList.toggle('is-goal-exceeded', studyMinutes > studyGoal);
+      }
+
+      const carBar = document.getElementById('homeCarProgress');
+      if (carBar) {
+        carBar.style.width = `${Math.min(100, (carMinutes / carGoal) * 100)}%`;
+        carBar.classList.toggle('is-goal-exceeded', carMinutes > carGoal);
+      }
+    }
+
     function renderHomeView() {
       const day = getDayData(currentDate);
       const myWorkoutsToday = appState.workoutFeed.filter(w => w.date === currentDate && isOwnWorkoutFeedEntry(w));
       document.getElementById('homeGymStat').textContent = myWorkoutsToday.length > 0
         ? `${(Number(myWorkoutsToday[0].volumeKg) || 0).toLocaleString()} kg`
         : '0 kg hoy';
+      renderHomeGymBars();
 
       document.getElementById('homeStepsStat').textContent = `${(day.steps || 0).toLocaleString()} pasos`;
       document.getElementById('homeBikeSub').textContent = `${(day.bikeKm || 0).toFixed(1)} km bici`;
+      renderHomeStepsRing(day);
 
       const careProfiles = Array.isArray(appState.careProfiles) ? appState.careProfiles : [];
       const careTasks = careProfiles.flatMap(profile => profile.tasks || []);
@@ -22,11 +113,12 @@
       renderHomeFamilySummary();
       renderFamilyActivityFeed();
 
-      document.getElementById('homeStudyStat').textContent = `${day.studyMinutes || 0} min`;
-      document.getElementById('homeCarSub').textContent = `${day.carMinutes || 0} min coche`;
+      document.getElementById('homeStudyStat').textContent = formatHomeMinutes(day.studyMinutes);
+      document.getElementById('homeCarSub').textContent = `${formatHomeMinutes(day.carMinutes)} coche`;
 
-      document.getElementById('studyMinHome').textContent = `${day.studyMinutes || 0} min`;
-      document.getElementById('carMinHome').textContent = `${day.carMinutes || 0} min`;
+      document.getElementById('studyMinHome').textContent = formatHomeMinutes(day.studyMinutes);
+      document.getElementById('carMinHome').textContent = formatHomeMinutes(day.carMinutes);
+      renderHomeStudyCarProgress(day);
 
       document.getElementById('homeMealsPills').innerHTML = (day.meals || []).map(m => `
         <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-xs text-slate-200">🥗 ${m.desc}</span>
